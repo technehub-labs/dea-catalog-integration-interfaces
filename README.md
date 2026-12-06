@@ -113,3 +113,13 @@ dea-catalog-integration-interfaces/
 ## Contributing
 
 Population requires an approved change request. See [docs/FOUNDATIONS.md](./docs/FOUNDATIONS.md) for admission criteria, evidence requirements, and the process a record must follow; see [docs/RECORD-STANDARD.md](./docs/RECORD-STANDARD.md) for what a populated record must contain.
+
+
+## Registration
+
+Registered 2026-12-06 as the canonical `dea:IntegrationInterface`
+catalogue home (metamodel `catalog_repo` pointer: dea-metamodel
+CR-MET-023; portfolio-register refresh in dea-governance CR-023).
+This resolves the CR-022F dual-home finding by re-allocation:
+api-contracts retains `dea:API`; this catalogue's 627 records are the
+home population (CR-IS-CAT-04A/04B).
