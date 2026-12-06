@@ -13,3 +13,4 @@ Every change to this catalogue lands through a change request. One CR per PR, wi
 
 - [CR-IS-CAT-04A: Integration Interface Catalogue Foundation](./CR-IS-CAT-04A-foundation.md)
 - [CR-IS-CAT-04B: Integration Interface Catalogue Population](./CR-IS-CAT-04B-population.md)
+| [CR-IS-CAT-04C](CR-IS-CAT-04C-registration.md) | Registration as the dea:IntegrationInterface Catalog Home | **Landed (this PR)** | CR-022F re-allocation companion: metamodel CR-MET-023 repoints here; register row follows in dea-governance CR-023. No record/layout changes. |
