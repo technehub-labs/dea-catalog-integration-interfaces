@@ -224,6 +224,7 @@ def projection_rows(records: list[tuple[Path, dict]], relationships: list[dict],
 
 
 def main() -> int:
+    global REPO
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=REPO,
                         help="catalogue checkout root (default: repository root)")
@@ -234,7 +235,6 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.root.resolve()
-    global REPO
     REPO = root
     try:
         records, relationships, snapshot = load_inputs(root)
