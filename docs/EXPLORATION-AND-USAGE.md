@@ -241,7 +241,18 @@ The presence of a record in the catalogue does not mean its `approval_status` is
 
 Vendor references corroborate substitutability. They do not make the vendor, product or vendor identifier the canonical interface.
 
-## 8. Validate changes locally
+## 8. Generate analytical outputs
+
+For repeatable catalogue profiling and downstream data consumption, use [`scripts/analyse_catalogue.py`](../scripts/analyse_catalogue.py). It emits a JSON catalogue profile or a CSV interface-to-exposer projection from the checked-in records, relationship registry and pinned source snapshots:
+
+```bash
+python3 scripts/analyse_catalogue.py --format json --output build/catalogue-profile.json
+python3 scripts/analyse_catalogue.py --format csv --output build/interface-exposure-index.csv
+```
+
+These are derived, non-authoritative views. They retain canonical IDs, record paths, relationship provenance and source pins. They do not establish runtime availability, named consumer identities or API specification relationships. See [Analytical Outputs](./ANALYTICAL-OUTPUTS.md) for the output contract and interpretation limits.
+
+## 9. Validate changes locally
 
 The CI workflow [validate-catalogue.yml](../.github/workflows/validate-catalogue.yml) runs eight gates on pushes and pull requests targeting `main`. From the repository root, run the same commands:
 
