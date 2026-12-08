@@ -89,10 +89,14 @@ def query_catalogue(root: Path, args: argparse.Namespace) -> dict[str, Any]:
             continue
         if args.binding_id and bind_id != args.binding_id:
             continue
-        if args.exposer_id and not any(edge.get("source_id") == args.exposer_id for edge in edges):
+        if args.exposer_id and not any(
+            edge.get("relationship_type") == "dea:exposes"
+            and edge.get("source_id") == args.exposer_id for edge in edges
+        ):
             continue
         if args.relationship_validity and not any(
-            edge.get("validity_status") == args.relationship_validity for edge in edges
+            edge.get("relationship_type") == "dea:exposes"
+            and edge.get("validity_status") == args.relationship_validity for edge in edges
         ):
             continue
 
