@@ -173,6 +173,7 @@ def main() -> int:
     parser.add_argument("--exposer-id", help="exact source_id in a dea:exposes assertion")
     parser.add_argument("--relationship-validity", help="exact relationship validity_status")
     parser.add_argument("--limit", type=int, help="maximum number of returned records")
+    parser.add_argument("--output", type=Path, help="write JSON to this path instead of standard output")
     args = parser.parse_args()
 
     if args.limit is not None and args.limit < 1:
