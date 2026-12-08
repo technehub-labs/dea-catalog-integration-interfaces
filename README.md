@@ -190,6 +190,7 @@ Engineers and tool builders can use the repository's structured assets directly:
 - Review pinned reference snapshots in `docs/is-semantic-architecture/`.
 - Run the repository validation scripts and CI workflow before proposing changes.
 - Follow the [Catalogue Exploration and Practical Usage guide](./docs/EXPLORATION-AND-USAGE.md) for record navigation, structured queries, relationship traversal, cross-catalogue resolution, impact analysis and local validation.
+- Review [Applied Reference Scenarios](./docs/REFERENCE-SCENARIOS.md) for worked service-bound and component-bound traces, classification comparisons, bounded impact analysis and governance interpretation.
 
 Consumers should preserve canonical identifiers, source provenance and relationship direction. Do not infer an asserted relationship merely because two records are related conceptually, and do not treat a vendor reference as a canonical entity.
 
@@ -226,6 +227,7 @@ A useful sequence for someone new to the concept is:
 | `docs/TAXONOMY.md` | Classification axes, controlled vocabularies and derivation rules |
 | `docs/RECORD-STANDARD.md` | Record structure, evidence and writing requirements |
 | `docs/EXPLORATION-AND-USAGE.md` | Practical navigation, query examples, relationship traversal, impact analysis and validation |
+| `docs/REFERENCE-SCENARIOS.md` | Worked architectural analyses grounded in current records and asserted relationships |
 | `docs/is-semantic-architecture/` | Pinned source snapshots used for deterministic cross-catalogue validation |
 | `schemas/integration-interface.schema.json` | Machine-readable catalogue record schema |
 | `entities/v1-alpha/interfaces/` | Admitted Integration Interface records |
