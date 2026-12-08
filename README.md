@@ -27,7 +27,7 @@ This repository serves several audiences. Choose the path that matches the quest
 | A business architect, process owner or analyst | [Business and operational uses](#business-and-operational-uses) and [Classification](#classification) | Relate service and process needs to the interfaces through which systems exchange information or functionality |
 | An enterprise, solution, domain or integration architect | [Position in OpenDEA](#position-in-opendea) and [Relationships to other catalogues](#relationships-to-other-catalogues) | Trace the boundary to its exposing service or component, its API specification, and its consumers |
 | An engineer, API designer or platform specialist | [Technical use and engineering](#technical-use-and-engineering), [Record standard](./docs/RECORD-STANDARD.md) and [Schemas](./schemas/) | Inspect records, bindings, classifications, evidence and machine-readable constraints |
-| A governance, security, risk or assurance practitioner | [Admission and assurance](#admission-and-assurance) and [Foundations](./docs/FOUNDATIONS.md) | Evaluate the evidence and controls supporting catalogue entries and their relationships |
+| A governance, security, risk or assurance practitioner | [Record anatomy and admission](#record-anatomy-and-admission) and [Foundations](./docs/FOUNDATIONS.md) | Evaluate the evidence and controls supporting catalogue entries and their relationships |
 | A researcher, educator or learner | [Learning path](#learning-path) and [Repository contents](#repository-contents) | Understand the concept, its boundaries and how the catalogue is structured |
 | An AI agent or machine consumer | [Machine consumption](#machine-consumption) and the [schema](./schemas/integration-interface.schema.json) | Consume structured records and relationship data with explicit identity, provenance and validation constraints |
 
@@ -59,6 +59,18 @@ These concepts are related, but they are not interchangeable.
 | Integration runtime or platform | Infrastructure that implements or operationalises an integration boundary, such as a broker, gateway or bus | Implementation and vendor evidence; not an IF entity record |
 
 **An API is not the interface itself.** The interface is the interaction boundary; the API contract specifies that boundary. This distinction follows the D-4 disposition in [metamodel CR-021](https://github.com/technehub-labs/dea-metamodel). Likewise, a broker or gateway may implement an interaction, but it is not thereby the canonical interface entity.
+
+
+## Visual guide
+
+The [Integration Interface Conceptual Models](./docs/CONCEPTUAL-MODEL.md) provide four complementary diagrams:
+
+1. **OpenDEA positioning and authority boundaries:** shows the separation between semantic definition, architecture allocation, governed catalogue instances and consuming tools.
+2. **Service, component, interface and API contract:** clarifies what exposes an interface, what specifies it, and what remains implementation infrastructure.
+3. **Cross-catalogue relationships:** shows the current asserted service/component exposure relationships separately from the API specification relationship.
+4. **Classification and admission:** explains the three classification axes, binding rules, evidence threshold and CI assurance path.
+
+The diagrams distinguish asserted relationships from conceptual or separately governed relationships. For example, this catalogue currently contains 627 asserted `dea:exposes` edges: 624 from Information System Services and 3 from Application Components. The API catalogue's `dea:specifies` relationship is semantically defined but is not represented as an asserted edge in this repository's relationship registry.
 
 ## Position in OpenDEA
 
@@ -105,7 +117,7 @@ The Integration Interface catalogue participates in a network of related, indepe
 
 | Related catalogue | Entity | Relationship to an interface | Current catalogue context |
 |---|---|---|---|
-| [Information System Services](https://github.com/technehub-labs/dea-catalog-information-system-services) | `dea:InformationSystemService` (ISS) | A service exposes an interface through `dea:exposes` | Populated; 623 service exposures are resolved in this catalogue |
+| [Information System Services](https://github.com/technehub-labs/dea-catalog-information-system-services) | `dea:InformationSystemService` (ISS) | A service exposes an interface through `dea:exposes` | Populated; 624 service-originating exposure edges are asserted in this catalogue |
 | [Application Components](https://github.com/technehub-labs/dea-catalog-application-components) | `dea:InformationSystemComponent` (ISC) | A component exposes an interface through `dea:exposes` | Populated; component-bound records and legacy anchors are represented |
 | [API Contracts](https://github.com/technehub-labs/dea-catalog-api-contracts) | `dea:API` | An API contract specifies an interface through `dea:specifies` | Separate populated catalogue; 627 API records are distinct from this catalogue's 627 interface records |
 | [System Functions](https://github.com/technehub-labs/dea-catalog-system-functions) | Information System Function | Provides a related system-function context for legacy interface references | Related semantic asset; not the owner of this catalogue's interface records |
