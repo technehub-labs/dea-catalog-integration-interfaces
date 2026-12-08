@@ -92,19 +92,45 @@ class CrossCatalogueTraceabilityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["verified_active_api_specifications"], 1)
 
     def test_function_execution_context_is_not_an_interface_assertion(self):
+        component_id = "dea:information-system-component-sample"
+        interface_id = "dea:integration-interface-component-sample"
+        self._write(self.ifi / "entities/v1-alpha/interfaces/component/interface.yaml", {
+            "id": interface_id,
+            "type": "IntegrationInterface",
+            "name": "Component Sample Interface",
+            "component_binding": {"component_id": component_id, "binding_status": "bound"},
+        })
+        registry_path = self.ifi / "relationships/v1-alpha/relationships.yaml"
+        registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+        registry["relationships"].append({
+            "id": "rel:component-sample-exposes",
+            "source_id": component_id,
+            "relationship_type": "dea:exposes",
+            "target_id": interface_id,
+            "validity_status": "active",
+        })
+        self._write(registry_path, registry)
+        snapshots_path = self.ifi / "docs/is-semantic-architecture/target-id-snapshots.yaml"
+        snapshots = yaml.safe_load(snapshots_path.read_text(encoding="utf-8"))
+        snapshots["snapshots"]["dea-catalog-application-components"][component_id] = {
+            "name": "Sample Component",
+            "source_file": "entities/sample/component.yaml",
+        }
+        self._write(snapshots_path, snapshots)
         self._write(self.isf / "entities/v1-alpha/functions/sample/function.yaml", {
             "id": "dea:information-system-function-sample",
             "type": "InformationSystemFunction",
             "name": "Sample Function",
-            "executing_components": ["dea:information-system-component-sample"],
+            "executing_components": [component_id],
         })
         report = build_report(self.ifi, isf_root=self.isf)
-        item = report["results"][0]
+        item = next(result for result in report["results"] if result["interface_id"] == interface_id)
         self.assertEqual(item["system_function_traceability"]["explicit_interface_assertions"], [])
         self.assertEqual(
-            item["system_function_traceability"]["contextual_component_execution"], []
+            len(item["system_function_traceability"]["contextual_component_execution"]), 1
         )
         self.assertEqual(report["counts"]["explicit_function_interface_assertions"], 0)
+        self.assertEqual(report["counts"]["contextual_function_component_associations"], 1)
 
     def test_no_api_source_is_reported_as_not_supplied(self):
         report = build_report(self.ifi)
