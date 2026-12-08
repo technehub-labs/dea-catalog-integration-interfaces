@@ -71,3 +71,24 @@ jobs:
           set -euo pipefail
           python3 examples/consumers/architecture-impact.py --exposer-id dea:information-system-component-agent-orchestrator --output /tmp/if-consumer-impact.json
           python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-consumer-impact.json').read_text()); assert r['schema']=='dea.if.consumer-impact.v1'; assert r['consumer_profile']=='dea.if.consumer.architecture-impact.v1'; assert r['exposer_id']=='dea:information-system-component-agent-orchestrator'; assert r['counts']['interfaces'] >= 1; assert all(any(e.get('relationship_type')=='dea:exposes' and e.get('source_id')==r['exposer_id'] for e in item['exposure_assertions']) for item in r['interfaces'])"
+
+      - name: "Checkout pinned API Contracts catalogue"
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-catalog-api-contracts
+          ref: 16ee57035065ae50e48fec5b7d8d66e75acdabb4
+          path: sibling-catalogues/dea-catalog-api-contracts
+
+      - name: "Checkout pinned System Functions catalogue"
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-catalog-system-functions
+          ref: 9a8847c5ad75c52f7897451bff94550e7e0242be
+          path: sibling-catalogues/dea-catalog-system-functions
+
+      - name: "Step 12: Cross-catalogue traceability smoke checks"
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 scripts/resolve_cross_catalogue.py --api-root sibling-catalogues/dea-catalog-api-contracts --isf-root sibling-catalogues/dea-catalog-system-functions --output /tmp/if-cross-catalogue-traceability.json
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-cross-catalogue-traceability.json').read_text()); assert r['schema']=='dea.if.cross-catalogue-traceability.v1'; assert r['scope']['interface_count']==627; assert r['counts']['exposure_assertion_count']==627; assert r['source_counts']['api_records_scanned']==627; assert r['counts']['api_specification_assertions'] > 0; assert not r['integrity_observations']['exposer_ids_not_resolved_by_pinned_snapshots']; assert not r['integrity_observations']['api_specification_targets_not_in_ifi_catalogue']; assert not r['integrity_observations']['api_relationship_source_mismatches']"

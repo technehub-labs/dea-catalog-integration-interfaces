@@ -193,6 +193,7 @@ Engineers and tool builders can use the repository's structured assets directly:
 - Use the [Consumer Integration Profiles](./docs/CONSUMER-INTEGRATION.md) and [reference consumer](./examples/consumers/architecture-impact.py) to apply the query and analytical contracts in architecture tools, AI agents, data pipelines and catalogue viewers.
 - Follow the [Query Interface](./docs/QUERY-INTERFACE.md) contract and [Catalogue Exploration and Practical Usage guide](./docs/EXPLORATION-AND-USAGE.md) for record navigation, structured queries, relationship traversal, cross-catalogue resolution, impact analysis and local validation.
 - Review [Applied Reference Scenarios](./docs/REFERENCE-SCENARIOS.md) for worked service-bound and component-bound traces, classification comparisons, bounded impact analysis and governance interpretation.
+- Use the [Cross-Catalogue Traceability resolver](./docs/CROSS-CATALOGUE-TRACEABILITY.md) to resolve exact exposure assertions, API specification assertions and separately labelled System Function context across pinned or explicitly supplied catalogue checkouts.
 
 Consumers should preserve canonical identifiers, source provenance and relationship direction. Do not infer an asserted relationship merely because two records are related conceptually, and do not treat a vendor reference as a canonical entity.
 
@@ -234,7 +235,9 @@ A useful sequence for someone new to the concept is:
 | `docs/ANALYTICAL-OUTPUTS.md` | Reproducible JSON profile and CSV interface-to-exposer projection |
 | `docs/QUERY-INTERFACE.md` | Read-only query CLI, filter semantics and versioned JSON response contract |
 | `docs/CONSUMER-INTEGRATION.md` | Consumer contracts, integration profiles, authority rules and reference implementation |
+| `docs/CROSS-CATALOGUE-TRACEABILITY.md` | Cross-catalogue resolution rules, source authority, output contract and usage |
 | `scripts/query_catalogue.py` | Local, read-only Integration Interface query CLI |
+| `scripts/resolve_cross_catalogue.py` | Read-only resolver for exposure, API specification and System Function traceability |
 | `examples/consumer-profiles/` | Declarative profiles for architecture, AI-agent, data-pipeline and viewer consumers |
 | `examples/consumers/architecture-impact.py` | Executable architecture-impact consumer over asserted exposure relationships |
 | `docs/REFERENCE-SCENARIOS.md` | Worked architectural analyses grounded in current records and asserted relationships |
