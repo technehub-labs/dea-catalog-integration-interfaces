@@ -1,0 +1,25 @@
+profile:
+  id: dea.if.consumer.architecture-impact.v1
+  consumer: enterprise-architecture-tool
+  purpose: Resolve interfaces exposed by a canonical service or component for bounded change-impact analysis.
+  entrypoint: python3 examples/consumers/architecture-impact.py --exposer-id <canonical-source-id>
+  inputs:
+    required:
+      - canonical_exposer_id
+  source_contract:
+    query_schema: dea.if.query-result.v1
+    relationship_type: dea:exposes
+    relationship_direction: source-to-interface
+  output_contract: dea.if.consumer-impact.v1
+  required_fields:
+    - id
+    - record_path
+    - classification
+    - lifecycle_status
+    - approval_status
+    - binding
+    - exposure_assertions
+  interpretation:
+    - Treat results as catalogue exposure scope, not runtime dependency evidence.
+    - Recheck each decision against the source record and relationship assertion.
+    - Do not infer consumers, deployed endpoints or operational reachability.

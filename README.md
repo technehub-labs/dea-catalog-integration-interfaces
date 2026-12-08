@@ -190,6 +190,7 @@ Engineers and tool builders can use the repository's structured assets directly:
 - Review pinned reference snapshots in `docs/is-semantic-architecture/`.
 - Run the repository validation scripts and CI workflow before proposing changes.
 - Run [scripts/query_catalogue.py](./scripts/query_catalogue.py) for canonical-ID, classification, binding and exposure queries with a versioned JSON response envelope.
+- Use the [Consumer Integration Profiles](./docs/CONSUMER-INTEGRATION.md) and [reference consumer](./examples/consumers/architecture-impact.py) to apply the query and analytical contracts in architecture tools, AI agents, data pipelines and catalogue viewers.
 - Follow the [Query Interface](./docs/QUERY-INTERFACE.md) contract and [Catalogue Exploration and Practical Usage guide](./docs/EXPLORATION-AND-USAGE.md) for record navigation, structured queries, relationship traversal, cross-catalogue resolution, impact analysis and local validation.
 - Review [Applied Reference Scenarios](./docs/REFERENCE-SCENARIOS.md) for worked service-bound and component-bound traces, classification comparisons, bounded impact analysis and governance interpretation.
 
@@ -207,6 +208,8 @@ The catalogue is designed to support both human inspection and deterministic mac
 - distinguish asserted relationships from conceptual possibilities, inferred links or incomplete coverage.
 
 AI agents may use these assets for architecture discovery, dependency analysis, impact assessment and evidence-oriented reasoning. They must not elevate an inferred edge, a vendor corroboration or an unverified external reference into a governed fact.
+
+The [Consumer Integration Profiles](./docs/CONSUMER-INTEGRATION.md) define repeatable consumption patterns and authority constraints for architecture tools, AI agents, data pipelines and catalogue viewers. The executable architecture-impact example demonstrates a bounded consumer report over asserted `dea:exposes` relationships.
 
 ## Learning path
 
@@ -230,7 +233,10 @@ A useful sequence for someone new to the concept is:
 | `docs/EXPLORATION-AND-USAGE.md` | Practical navigation, query examples, relationship traversal, impact analysis and validation |
 | `docs/ANALYTICAL-OUTPUTS.md` | Reproducible JSON profile and CSV interface-to-exposer projection |
 | `docs/QUERY-INTERFACE.md` | Read-only query CLI, filter semantics and versioned JSON response contract |
+| `docs/CONSUMER-INTEGRATION.md` | Consumer contracts, integration profiles, authority rules and reference implementation |
 | `scripts/query_catalogue.py` | Local, read-only Integration Interface query CLI |
+| `examples/consumer-profiles/` | Declarative profiles for architecture, AI-agent, data-pipeline and viewer consumers |
+| `examples/consumers/architecture-impact.py` | Executable architecture-impact consumer over asserted exposure relationships |
 | `docs/REFERENCE-SCENARIOS.md` | Worked architectural analyses grounded in current records and asserted relationships |
 | `docs/is-semantic-architecture/` | Pinned source snapshots used for deterministic cross-catalogue validation |
 | `schemas/integration-interface.schema.json` | Machine-readable catalogue record schema |

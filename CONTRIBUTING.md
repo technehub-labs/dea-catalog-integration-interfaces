@@ -29,7 +29,7 @@ API contract artefact belongs in the API catalogue.
 
 ## Local validation
 
-Run all eight gates before opening a pull request. These are the same commands used by the [catalogue validation workflow](./.github/workflows/validate-catalogue.yml).
+Run all eight normative validation gates, the two analytical/query smoke checks, and the consumer integration smoke check before opening a pull request. These are the same commands used by the [catalogue validation workflow](./.github/workflows/validate-catalogue.yml).
 
 ```bash
 python3 scripts/check_parse.py
@@ -42,7 +42,7 @@ python3 scripts/check_record_evidence.py
 python3 scripts/check_reference_integrity.py
 ```
 
-The scripts require Python 3 and PyYAML. The schema-projection gate implements the JSON Schema subset required by this catalogue and does not require the external `jsonschema` package. For non-authoritative JSON and CSV analytical views, run `python3 scripts/analyse_catalogue.py --format json` or `python3 scripts/analyse_catalogue.py --format csv`. See [Analytical Outputs](./docs/ANALYTICAL-OUTPUTS.md) for the output contract and [Catalogue Exploration and Practical Usage](./docs/EXPLORATION-AND-USAGE.md) for worked catalogue queries.
+The scripts require Python 3 and PyYAML. The schema-projection gate implements the JSON Schema subset required by this catalogue and does not require the external `jsonschema` package. For non-authoritative JSON and CSV analytical views, run `python3 scripts/analyse_catalogue.py --format json` or `python3 scripts/analyse_catalogue.py --format csv`. For the read-only query interface, run `python3 scripts/query_catalogue.py --id <canonical-interface-id>`. To exercise the reference consumer, run `python3 examples/consumers/architecture-impact.py --exposer-id <canonical-service-or-component-id>`. See [Analytical Outputs](./docs/ANALYTICAL-OUTPUTS.md), [Query Interface](./docs/QUERY-INTERFACE.md) and [Consumer Integration](./docs/CONSUMER-INTEGRATION.md) for the respective contracts and examples.
 
 ## Writing rules
 

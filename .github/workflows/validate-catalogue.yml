@@ -65,3 +65,9 @@ jobs:
           set -euo pipefail
           python3 scripts/query_catalogue.py --id dea:integration-interface-agent-orchestrator-internal --output /tmp/if-query-result.json
           python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-query-result.json').read_text()); assert r['schema']=='dea.if.query-result.v1'; assert r['result_count']==1 and r['returned_count']==1; item=r['results'][0]; assert item['id']=='dea:integration-interface-agent-orchestrator-internal'; assert item['binding']['type']=='component'; assert any(e.get('relationship_type')=='dea:exposes' for e in item['exposure_assertions'])"
+
+      - name: "Step 11: Consumer integration reference smoke check"
+        run: |
+          set -euo pipefail
+          python3 examples/consumers/architecture-impact.py --exposer-id dea:information-system-component-agent-orchestrator --output /tmp/if-consumer-impact.json
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-consumer-impact.json').read_text()); assert r['schema']=='dea.if.consumer-impact.v1'; assert r['consumer_profile']=='dea.if.consumer.architecture-impact.v1'; assert r['exposer_id']=='dea:information-system-component-agent-orchestrator'; assert r['counts']['interfaces'] >= 1; assert all(any(e.get('relationship_type')=='dea:exposes' and e.get('source_id')==r['exposer_id'] for e in item['exposure_assertions']) for item in r['interfaces'])"

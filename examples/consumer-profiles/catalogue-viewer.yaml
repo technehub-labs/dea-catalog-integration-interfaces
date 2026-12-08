@@ -1,0 +1,25 @@
+profile:
+  id: dea.if.consumer.catalogue-viewer.v1
+  consumer: catalogue-viewer
+  purpose: Present searchable Integration Interface records and their governed exposure assertions.
+  entrypoint: python3 scripts/query_catalogue.py --interface-kind rest-api --limit 25
+  source_contract:
+    query_schema: dea.if.query-result.v1
+    authority: read-only-query-over-governed-sources
+  presentation_fields:
+    - id
+    - name
+    - record_path
+    - classification
+    - lifecycle_status
+    - approval_status
+    - binding
+    - exposure_assertions
+  interaction_rules:
+    - Resolve detail views by canonical interface ID.
+    - Preserve relationship direction and relationship identifiers.
+    - Label analytical or filtered views as projections.
+    - Do not imply live endpoint status or operational availability.
+  limitations:
+    - The local CLI has no offset or cursor pagination.
+    - A viewer requiring hosted or live search needs a separately governed service.

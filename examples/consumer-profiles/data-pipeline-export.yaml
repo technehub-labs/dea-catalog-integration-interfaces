@@ -1,0 +1,29 @@
+profile:
+  id: dea.if.consumer.data-pipeline-export.v1
+  consumer: data-engineering-pipeline
+  purpose: Produce reproducible flat interface-to-exposer data for reporting, indexing or analytical joins.
+  entrypoint: python3 scripts/analyse_catalogue.py --format csv --output build/interface-exposure-index.csv
+  source_contract:
+    projection: interface-to-exposer
+    authority: derived-non-authoritative
+    source_pins_required: true
+  output:
+    format: csv
+    fields:
+      - interface_id
+      - record_path
+      - classification
+      - lifecycle_status
+      - approval_status
+      - binding_id
+      - relationship_id
+      - relationship_type
+      - relationship_validity
+      - exposer_id
+      - relationship_provenance
+      - iss_source_pin
+      - isc_source_pin
+  handling:
+    - Preserve canonical identifiers and source pins.
+    - Preserve one-row-per-relationship projection semantics.
+    - Do not load the projection back as authoritative catalogue data.

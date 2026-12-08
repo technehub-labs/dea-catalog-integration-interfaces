@@ -1,0 +1,23 @@
+profile:
+  id: dea.if.consumer.ai-agent-discovery.v1
+  consumer: ai-agent
+  purpose: Discover candidate interaction boundaries for an architecture question while retaining provenance and governance posture.
+  entrypoint: python3 scripts/query_catalogue.py --consumer-class internal-machine
+  source_contract:
+    query_schema: dea.if.query-result.v1
+    authority: governed-records-and-relationship-registry
+  required_fields:
+    - id
+    - record_path
+    - classification
+    - lifecycle_status
+    - approval_status
+    - binding
+    - exposure_assertions
+    - record
+  reasoning_constraints:
+    - Use canonical IDs when referring to catalogue entities.
+    - Distinguish active lifecycle from governance approval status.
+    - Distinguish asserted dea:exposes edges from conceptual or inferred relationships.
+    - Cite record paths and source pins in generated findings.
+    - Treat missing coverage as unknown, not proof that no integration exists.
