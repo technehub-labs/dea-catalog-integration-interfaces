@@ -81,6 +81,7 @@ def build_report(
 
     api_by_interface: dict[str, list[dict[str, Any]]] = defaultdict(list)
     orphan_api_targets: list[dict[str, str]] = []
+    api_source_mismatches: list[dict[str, str]] = []
     api_record_count = 0
     if api_root:
         for path, api in load_records(api_root.resolve(), API_GLOB, "API"):
@@ -90,6 +91,9 @@ def build_report(
                 if edge.get("relationship_type") != "specifies":
                     continue
                 target_id = str(edge.get("target_id", ""))
+                if str(edge.get("source_id", "")) != api_id:
+                    api_source_mismatches.append({\n                        "api_id": api_id,\n                        "relationship_id": str(edge.get("id", "")),\n                        "source_id": str(edge.get("source_id", "")),\n                    })
+                    continue
                 if target_id not in by_id:
                     orphan_api_targets.append({
                         "api_id": api_id,
@@ -118,7 +122,7 @@ def build_report(
     function_by_component: dict[str, list[dict[str, Any]]] = defaultdict(list)
     function_edges_by_interface: dict[str, list[dict[str, Any]]] = defaultdict(list)
     function_record_count = 0
-    orphan_function_targets: list[dict[str, str]] = []
+    orphan_function_targets: list[dict[str, str]] = []\n    function_source_mismatches: list[dict[str, str]] = []
     if isf_root:
         isf_root = isf_root.resolve()
         for path, function in load_records(isf_root, FUNCTION_GLOB, "InformationSystemFunction"):
@@ -138,6 +142,9 @@ def build_report(
                 })
             for edge in function.get("relationships") or []:
                 target_id = str(edge.get("target_id", ""))
+                if str(edge.get("source_id", "")) != function_id:
+                    function_source_mismatches.append({\n                        "function_id": function_id,\n                        "relationship_id": str(edge.get("id", "")),\n                        "source_id": str(edge.get("source_id", "")),\n                    })
+                    continue
                 if target_id not in by_id:
                     orphan_function_targets.append({
                         "function_id": function_id,
@@ -151,7 +158,7 @@ def build_report(
                         "function_name": function_name,
                         "function_record_path": path.relative_to(isf_root).as_posix(),
                         "relationship": edge,
-                        "resolution_status": "explicit_typed_assertion",
+                        "resolution_status": (\n                            "asserted_verified_active" if relationship_is_verified_active(edge)\n                            else "asserted_not_verified_or_inactive"\n                        ),
                     })
 
     results = []
@@ -271,7 +278,7 @@ def build_report(
         },
         "scope": {"interface_id": interface_id or "", "interface_count": len(results)},
         "counts": {
-            "interfaces_with_exposure_assertions": sum(bool(item["exposure_assertions"]) for item in results),
+            "interfaces_with_exposure_assertions": sum(bool(item["exposure_assertions"]) for item in results),\n            "exposure_assertion_count": sum(len(item["exposure_assertions"]) for item in results),
             "api_specification_assertions": sum(len(item["api_specification"]["assertions"]) for item in results),
             "verified_active_api_specifications": sum(
                 sum(assertion["resolution_status"] == "asserted_verified_active"
@@ -293,8 +300,8 @@ def build_report(
         },
         "integrity_observations": {
             "exposer_ids_not_resolved_by_pinned_snapshots": missing_exposers,
-            "api_specification_targets_not_in_ifi_catalogue": orphan_api_targets,
-            "function_relationship_targets_not_in_ifi_catalogue": orphan_function_targets,
+            "api_specification_targets_not_in_ifi_catalogue": orphan_api_targets,\n            "api_relationship_source_mismatches": api_source_mismatches,
+            "function_relationship_targets_not_in_ifi_catalogue": orphan_function_targets,\n            "function_relationship_source_mismatches": function_source_mismatches,
         },
         "results": results,
     }
