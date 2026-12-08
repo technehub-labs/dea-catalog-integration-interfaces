@@ -42,7 +42,7 @@ python3 scripts/check_record_evidence.py
 python3 scripts/check_reference_integrity.py
 ```
 
-The scripts require Python 3 and PyYAML. The schema-projection gate implements the JSON Schema subset required by this catalogue and does not require the external `jsonschema` package. See [Catalogue Exploration and Practical Usage](./docs/EXPLORATION-AND-USAGE.md) for examples of navigating records, querying classifications, traversing relationships and resolving pinned references.
+The scripts require Python 3 and PyYAML. The schema-projection gate implements the JSON Schema subset required by this catalogue and does not require the external `jsonschema` package. For non-authoritative JSON and CSV analytical views, run `python3 scripts/analyse_catalogue.py --format json` or `python3 scripts/analyse_catalogue.py --format csv`. See [Analytical Outputs](./docs/ANALYTICAL-OUTPUTS.md) for the output contract and [Catalogue Exploration and Practical Usage](./docs/EXPLORATION-AND-USAGE.md) for worked catalogue queries.
 
 ## Writing rules
 
