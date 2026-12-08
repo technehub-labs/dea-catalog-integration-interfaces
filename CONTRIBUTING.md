@@ -29,15 +29,20 @@ API contract artefact belongs in the API catalogue.
 
 ## Local validation
 
-Run the gates before opening a pull request. They are the same scripts CI runs.
+Run all eight gates before opening a pull request. These are the same commands used by the [catalogue validation workflow](./.github/workflows/validate-catalogue.yml).
 
-```
+```bash
 python3 scripts/check_parse.py
 python3 scripts/check_pointer.py
 python3 scripts/check_schema_projection.py
 python3 scripts/check_writing_rules.py
 python3 scripts/check_record_posture.py
+python3 scripts/check_record_taxonomy.py
+python3 scripts/check_record_evidence.py
+python3 scripts/check_reference_integrity.py
 ```
+
+The scripts require Python 3 and PyYAML. The schema-projection gate implements the JSON Schema subset required by this catalogue and does not require the external `jsonschema` package. See [Catalogue Exploration and Practical Usage](./docs/EXPLORATION-AND-USAGE.md) for examples of navigating records, querying classifications, traversing relationships and resolving pinned references.
 
 ## Writing rules
 
