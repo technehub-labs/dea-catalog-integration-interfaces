@@ -26,7 +26,7 @@ This repository serves several audiences. Choose the path that matches the quest
 | An executive, service owner or business stakeholder | [What the catalogue represents](#what-the-catalogue-represents) and [Business and operational uses](#business-and-operational-uses) | Understand where integration boundaries exist, what they connect, and why they matter to service delivery and change |
 | A business architect, process owner or analyst | [Business and operational uses](#business-and-operational-uses) and [Classification](#classification) | Relate service and process needs to the interfaces through which systems exchange information or functionality |
 | An enterprise, solution, domain or integration architect | [Position in OpenDEA](#position-in-opendea) and [Relationships to other catalogues](#relationships-to-other-catalogues) | Trace the boundary to its exposing service or component, its API specification, and its consumers |
-| An engineer, API designer or platform specialist | [Technical use and engineering](#technical-use-and-engineering), [Exploration and practical usage](./docs/EXPLORATION-AND-USAGE.md), [Analytical outputs](./docs/ANALYTICAL-OUTPUTS.md), [Record standard](./docs/RECORD-STANDARD.md) and [Schemas](./schemas/) | Navigate records, query classifications, resolve bindings, generate machine-readable projections and validate changes |
+| An engineer, API designer or platform specialist | [Technical use and engineering](#technical-use-and-engineering), [Exploration and practical usage](./docs/EXPLORATION-AND-USAGE.md), [Analytical outputs](./docs/ANALYTICAL-OUTPUTS.md), [Query interface](./docs/QUERY-INTERFACE.md), [Record standard](./docs/RECORD-STANDARD.md) and [Schemas](./schemas/) | Navigate records, query classifications, resolve bindings, generate machine-readable projections and validate changes |
 | A governance, security, risk or assurance practitioner | [Record anatomy and admission](#record-anatomy-and-admission) and [Foundations](./docs/FOUNDATIONS.md) | Evaluate the evidence and controls supporting catalogue entries and their relationships |
 | A researcher, educator or learner | [Learning path](#learning-path) and [Repository contents](#repository-contents) | Understand the concept, its boundaries and how the catalogue is structured |
 | An AI agent or machine consumer | [Machine consumption](#machine-consumption) and the [schema](./schemas/integration-interface.schema.json) | Consume structured records and relationship data with explicit identity, provenance and validation constraints |
@@ -189,7 +189,8 @@ Engineers and tool builders can use the repository's structured assets directly:
 - Review evidence expectations in [RECORD-STANDARD.md](./docs/RECORD-STANDARD.md).
 - Review pinned reference snapshots in `docs/is-semantic-architecture/`.
 - Run the repository validation scripts and CI workflow before proposing changes.
-- Follow the [Catalogue Exploration and Practical Usage guide](./docs/EXPLORATION-AND-USAGE.md) for record navigation, structured queries, relationship traversal, cross-catalogue resolution, impact analysis and local validation.
+- Run [scripts/query_catalogue.py](./scripts/query_catalogue.py) for canonical-ID, classification, binding and exposure queries with a versioned JSON response envelope.
+- Follow the [Query Interface](./docs/QUERY-INTERFACE.md) contract and [Catalogue Exploration and Practical Usage guide](./docs/EXPLORATION-AND-USAGE.md) for record navigation, structured queries, relationship traversal, cross-catalogue resolution, impact analysis and local validation.
 - Review [Applied Reference Scenarios](./docs/REFERENCE-SCENARIOS.md) for worked service-bound and component-bound traces, classification comparisons, bounded impact analysis and governance interpretation.
 
 Consumers should preserve canonical identifiers, source provenance and relationship direction. Do not infer an asserted relationship merely because two records are related conceptually, and do not treat a vendor reference as a canonical entity.
@@ -201,7 +202,7 @@ The catalogue is designed to support both human inspection and deterministic mac
 - treat the OpenDEA entity identifier and record identifier as stable semantic references within their declared scope;
 - validate records against the published schema and controlled taxonomy;
 - resolve cross-catalogue bindings against the pinned snapshots or an explicitly versioned source;
-- consume typed relationship edges from the relationship registry;
+- consume typed relationship edges from the relationship registry, or use the [read-only query CLI](./docs/QUERY-INTERFACE.md) to retrieve records and their matching exposure assertions;
 - preserve evidence, lifecycle and provenance fields when transforming or indexing records;
 - distinguish asserted relationships from conceptual possibilities, inferred links or incomplete coverage.
 
@@ -227,6 +228,9 @@ A useful sequence for someone new to the concept is:
 | `docs/TAXONOMY.md` | Classification axes, controlled vocabularies and derivation rules |
 | `docs/RECORD-STANDARD.md` | Record structure, evidence and writing requirements |
 | `docs/EXPLORATION-AND-USAGE.md` | Practical navigation, query examples, relationship traversal, impact analysis and validation |
+| `docs/ANALYTICAL-OUTPUTS.md` | Reproducible JSON profile and CSV interface-to-exposer projection |
+| `docs/QUERY-INTERFACE.md` | Read-only query CLI, filter semantics and versioned JSON response contract |
+| `scripts/query_catalogue.py` | Local, read-only Integration Interface query CLI |
 | `docs/REFERENCE-SCENARIOS.md` | Worked architectural analyses grounded in current records and asserted relationships |
 | `docs/is-semantic-architecture/` | Pinned source snapshots used for deterministic cross-catalogue validation |
 | `schemas/integration-interface.schema.json` | Machine-readable catalogue record schema |

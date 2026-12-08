@@ -59,3 +59,9 @@ jobs:
           python3 scripts/analyse_catalogue.py --format json --output /tmp/if-catalogue-profile.json
           python3 scripts/analyse_catalogue.py --format csv --output /tmp/if-interface-exposure-index.csv
           python3 -c "import csv, json; from pathlib import Path; p=json.loads(Path('/tmp/if-catalogue-profile.json').read_text()); assert p['schema']=='dea.if.catalogue-analysis.v1'; assert p['counts']['interface_records'] > 0; rows=list(csv.DictReader(Path('/tmp/if-interface-exposure-index.csv').open(encoding='utf-8', newline=''))); assert len(rows) >= p['counts']['interface_records']; assert rows and rows[0]['interface_id']"
+
+      - name: "Step 10: Query interface smoke checks"
+        run: |
+          set -euo pipefail
+          python3 scripts/query_catalogue.py --id dea:integration-interface-agent-orchestrator-internal --output /tmp/if-query-result.json
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-query-result.json').read_text()); assert r['schema']=='dea.if.query-result.v1'; assert r['result_count']==1 and r['returned_count']==1; item=r['results'][0]; assert item['id']=='dea:integration-interface-agent-orchestrator-internal'; assert item['binding']['type']=='component'; assert any(e.get('relationship_type')=='dea:exposes' for e in item['exposure_assertions'])"
