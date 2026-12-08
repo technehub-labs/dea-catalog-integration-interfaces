@@ -110,7 +110,13 @@ Pin the repository revision used by a consumer job. Record the query arguments, 
 
 The repository CI smoke test exercises the architecture impact example against the component-bound Agent Orchestrator interface. It verifies the output contract and that the report retains the expected canonical source and exposure assertion. This test checks the example's local data path; it does not claim runtime integration with an external architecture platform.
 
-## 6. Deliberate non-goals
+## 6. Cross-catalogue resolution
+
+For a reproducible trace beyond the IFI query envelope, use the [Cross-Catalogue Traceability guide](./CROSS-CATALOGUE-TRACEABILITY.md) and `scripts/resolve_cross_catalogue.py`. It resolves exact `dea:exposes` assertions and API catalogue `specifies` assertions, while keeping System Function execution context separate from interface relationships.
+
+Consumers must not infer an API specification from matching names or classifications. Function input/output declarations and `executing_components` are contextual evidence unless a typed relationship explicitly targets the canonical IFI ID.
+
+## 7. Deliberate non-goals
 
 This tranche does not add:
 
