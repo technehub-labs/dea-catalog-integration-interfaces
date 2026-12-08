@@ -71,3 +71,10 @@ jobs:
           set -euo pipefail
           python3 examples/consumers/architecture-impact.py --exposer-id dea:information-system-component-agent-orchestrator --output /tmp/if-consumer-impact.json
           python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-consumer-impact.json').read_text()); assert r['schema']=='dea.if.consumer-impact.v1'; assert r['consumer_profile']=='dea.if.consumer.architecture-impact.v1'; assert r['exposer_id']=='dea:information-system-component-agent-orchestrator'; assert r['counts']['interfaces'] >= 1; assert all(any(e.get('relationship_type')=='dea:exposes' and e.get('source_id')==r['exposer_id'] for e in item['exposure_assertions']) for item in r['interfaces'])"
+
+      - name: "Step 12: Cross-catalogue traceability smoke checks"
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 scripts/resolve_cross_catalogue.py --output /tmp/if-cross-catalogue-traceability.json
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-cross-catalogue-traceability.json').read_text()); assert r['schema']=='dea.if.cross-catalogue-traceability.v1'; assert r['scope']['interface_count']==r['counts']['interfaces_with_exposure_assertions']+sum(not x['exposure_assertions'] for x in r['results']); assert all(x['api_specification']['resolution_status']=='api_catalogue_not_supplied' for x in r['results'])"
