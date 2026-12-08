@@ -289,6 +289,10 @@ def build_report(
             },
         },
         "scope": {"interface_id": interface_id or "", "interface_count": len(results)},
+        "source_counts": {
+            "api_records_scanned": api_record_count,
+            "information_system_function_records_scanned": function_record_count,
+        },
         "counts": {
             "interfaces_with_exposure_assertions": sum(bool(item["exposure_assertions"]) for item in results),
             "exposure_assertion_count": sum(len(item["exposure_assertions"]) for item in results),
