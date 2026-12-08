@@ -252,7 +252,7 @@ python3 scripts/analyse_catalogue.py --format csv --output build/interface-expos
 
 These are derived, non-authoritative views. They retain canonical IDs, record paths, relationship provenance and source pins. They do not establish runtime availability, named consumer identities or API specification relationships. See [Analytical Outputs](./ANALYTICAL-OUTPUTS.md) for the output contract and interpretation limits.
 
-## 9. Validate changes locally
+## 10. Validate changes locally
 
 The CI workflow [validate-catalogue.yml](../.github/workflows/validate-catalogue.yml) runs eight gates on pushes and pull requests targeting `main`. From the repository root, run the same commands:
 
@@ -313,7 +313,7 @@ Filters combine with AND semantics. The result envelope includes the source reco
 
 This is a local read-only query facility, not a hosted API. It does not infer relationship assertions from record bindings or claim runtime availability.
 
-## 10. Guidance for AI agents and automated consumers
+## 11. Guidance for AI agents and automated consumers
 
 An agent or downstream tool consuming this repository should:
 
@@ -328,11 +328,11 @@ An agent or downstream tool consuming this repository should:
 
 For impact analysis, state the query criteria, source commit or snapshot pin, matching record IDs, relationship evidence and any coverage limitations. This makes the result reviewable and reproducible.
 
-## 11. Applied reference scenarios
+## 12. Applied reference scenarios
 
 Use [Applied Integration Interface Reference Scenarios](./REFERENCE-SCENARIOS.md) to see the usage patterns applied to actual catalogue records. The worked cases trace a service-bound interface, a component-bound interface, compare classification derivation, conduct a bounded system-class impact scan and distinguish lifecycle from approval posture.
 
-## 12. Related reading
+## 13. Related reading
 
 - [Applied Reference Scenarios](./REFERENCE-SCENARIOS.md).
 - [Query Interface](./QUERY-INTERFACE.md) for local machine-readable queries and the JSON response contract.
