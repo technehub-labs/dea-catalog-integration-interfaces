@@ -1,125 +1,251 @@
-# Integration Interface
+# Integration Interface Catalogue
 
-> A defined interaction boundary between an information system (or one of its components) and one or more internal or external consumers or providers, specifying the means, protocols, interaction patterns and contractual constraints through which information or functionality is exchanged.
+> The canonical OpenDEA catalogue of interaction boundaries through which information systems and their components exchange information or functionality with internal and external consumers.
 
-**Layer:** L5 : **Building block:** L5-integration : **Entity:** `dea:IntegrationInterface` (class alias `IFI`) : **Metamodel:** [v1.0.0](https://github.com/technehub-labs/dea-metamodel)
+An **Integration Interface** is a defined interaction boundary between an information system (or one of its components) and one or more internal or external consumers or providers. It describes the means and interaction pattern through which an exchange takes place, while remaining distinct from both the service or component that exposes the boundary and the API contract that may specify it.
 
-[![View in Metamodel Explorer](https://img.shields.io/badge/Metamodel%20Explorer-View%20Entity-2C3E50?style=shield)](https://technehub-labs.github.io/metamodel/?entity=IFI)
-
-## Status
-
-**Populated.** Established by `CR-IS-CAT-04A` (IF foundation) on 2026-11-11; populated by `CR-IS-CAT-04B` on 2026-11-11.
-
-This repository contains **627 admitted records** and the eight-gate CI that holds them to the method. Nothing in a record asserts that a vendor product exists as a canonical entity; vendor systems corroborate the boundary as evidence only.
-
-| Item | State |
+| Identity | Allocation |
 |---|---|
-| Repository | populated, 627 records, 37 system classes |
-| Metamodel pointer | pinned to OpenDEAM v0.7.0; catalog status `populated` |
-| Schema projection | landed; three classification axes promoted to first-class fields (`CR-IS-CAT-04B`) |
-| Taxonomy | ratified ([TAXONOMY.md](./docs/TAXONOMY.md)) |
-| Record documentation standard | established ([RECORD-STANDARD.md](./docs/RECORD-STANDARD.md)) |
-| Population | 627 records admitted (`CR-IS-CAT-04B`) |
-| Cross-catalogue integration | registry landed; 627 `dea:exposes` edges; every ISS exposure resolved (`CR-IS-CAT-04B`) |
-
-## What this catalogue is
-
-The catalogue of **interaction boundaries**, not of contracts and not of implementations. An IF record specifies the means and shape through which a service contract (ISS) or a component exposure (ISC) is exchanged with consumers. Per the CR-021 D-4 disposition, the interface is distinct from the API contract (`dea:API`) that may specify it via `dea:specifies`.
-
-## What this catalogue is not
-
-| Not this | Why | Where it lives |
-|---|---|---|
-| A service catalogue | A service names the contract; an interface specifies the means that operationalise it | `dea-catalog-information-system-services` (ISS) |
-| A component catalogue | A component encapsulates structure and responsibility; the interface is the boundary it exposes | `dea-catalog-application-components` (ISC) |
-| An API catalogue | The API contract artefact specifies a boundary; it is not the boundary itself | API catalogue (pending) |
-| An integration runtime | Brokers, gateways and buses are implementations | Vendor evidence only, per G-12 |
-
-## Entity definition
-
-| Field | Value |
-|---|---|
-| Entity ID | `dea:IntegrationInterface` |
-| OpenDEAM entity id | `dea:entity-integration-interface` |
+| OpenDEA entity | `dea:IntegrationInterface` |
+| Entity identifier | `dea:entity-integration-interface` |
 | Class alias | `IFI` |
-| Layer | L5 |
-| Building block | L5-integration |
-| Profile | `dea:digital` |
-| Metamodel version | v1.0.0 |
-| Status | normative |
-| Introducing CR | `dea-metamodel` `CR-021` (D-4 disposition) |
-| Legacy ids | `dea:entity-integration-interface` |
+| Architecture layer | L5 |
+| Building block | `L5-integration` |
+| Metamodel | [dea-metamodel](https://github.com/technehub-labs/dea-metamodel) |
+| Canonical catalogue repository | `technehub-labs/dea-catalog-integration-interfaces` |
+| Catalogue state | Populated |
 
-## Key tenets
+[Explore the entity in the Metamodel Explorer](https://technehub-labs.github.io/metamodel/?entity=IFI).
 
-1. **An interface is a boundary, not a contract and not an artefact.** The service contract belongs to ISS; the API contract belongs to the API catalogue. The IF record binds to the contract and specifies the means.
-2. **Exactly one binding.** A record carries one `service_binding` or one `component_binding`, never both and never neither. An interface nobody exposes is not a boundary.
-3. **The API is a separate entity.** No endpoint, operation or protocol detail appears on a record (D-4/D-6). The API catalogue will relate its records here via `dea:specifies`.
-4. **Vendors corroborate, never canonise.** At least 3 distinct vendor systems evidence each boundary; no vendor product is canonical (G-12).
-5. **Resolution is against pinned snapshots.** Bindings resolve against vendored ISS and ISC snapshots pinned to a commit (D4); CI never fetches.
+## Start here
 
-## Relationships
+This repository serves several audiences. Choose the path that matches the question you are trying to answer.
 
-| Relationship | IF role | Notes |
+| If you are... | Start with... | You should be able to... |
 |---|---|---|
-| `dea:exposes` | target | A service (ISS) or component (ISC) exposes the interface; asserted in the registry by this catalogue at population |
-| `dea:specifies` | target | An API contract specifies the interface; owned by the API catalogue |
-| `dea:uses` | target | A consumer uses the interface |
-| `dea:exchanges` | context | The information or functionality exchanged across the boundary |
+| An executive, service owner or business stakeholder | [What the catalogue represents](#what-the-catalogue-represents) and [Business and operational uses](#business-and-operational-uses) | Understand where integration boundaries exist, what they connect, and why they matter to service delivery and change |
+| A business architect, process owner or analyst | [Business and operational uses](#business-and-operational-uses) and [Classification](#classification) | Relate service and process needs to the interfaces through which systems exchange information or functionality |
+| An enterprise, solution, domain or integration architect | [Position in OpenDEA](#position-in-opendea) and [Relationships to other catalogues](#relationships-to-other-catalogues) | Trace the boundary to its exposing service or component, its API specification, and its consumers |
+| An engineer, API designer or platform specialist | [Technical use and engineering](#technical-use-and-engineering), [Record standard](./docs/RECORD-STANDARD.md) and [Schemas](./schemas/) | Inspect records, bindings, classifications, evidence and machine-readable constraints |
+| A governance, security, risk or assurance practitioner | [Admission and assurance](#admission-and-assurance) and [Foundations](./docs/FOUNDATIONS.md) | Evaluate the evidence and controls supporting catalogue entries and their relationships |
+| A researcher, educator or learner | [Learning path](#learning-path) and [Repository contents](#repository-contents) | Understand the concept, its boundaries and how the catalogue is structured |
+| An AI agent or machine consumer | [Machine consumption](#machine-consumption) and the [schema](./schemas/integration-interface.schema.json) | Consume structured records and relationship data with explicit identity, provenance and validation constraints |
 
-Relationship connections are expressed through the relationship registry (`relationships/v1-alpha/relationships.yaml`), not as inline state on the record, per metamodel CR-3.
+## What the catalogue represents
 
-## Cross-catalogue references
+The catalogue describes **interaction boundaries**, not every technology or artefact involved in integration.
 
-| Catalogue | Allocates | Repository | State |
+An interface is the boundary through which a service contract or component is made available for interaction. It captures the kind and pattern of exchange at a level that remains meaningful when the underlying vendor products or implementation technologies change.
+
+The catalogue therefore helps answer questions such as:
+
+- Which interfaces are exposed by a particular information system service?
+- Which interfaces are exposed by a system component?
+- What kinds of interactions are supported: request-response, event-driven, streaming or batch?
+- Are the consumers internal applications, internal analysts, internal machines, external partners or external customers?
+- What integration boundaries may be affected when a service or component changes?
+- Which records have sufficient evidence and valid references to be relied upon?
+
+### Distinguishing the related concepts
+
+These concepts are related, but they are not interchangeable.
+
+| Concept | What it represents | Catalogue or authority |
+|---|---|---|
+| Information System Service (ISS) | A service contract or externally meaningful service offering | [Information System Services](https://github.com/technehub-labs/dea-catalog-information-system-services) |
+| Information System Component (ISC) | A component with defined structure and responsibility | [Application Components](https://github.com/technehub-labs/dea-catalog-application-components) |
+| Integration Interface (IFI) | The interaction boundary exposed by a service or component | **This repository** |
+| API | A contract artefact that specifies an interface, such as its request and response structure | [API Contracts](https://github.com/technehub-labs/dea-catalog-api-contracts) |
+| Integration runtime or platform | Infrastructure that implements or operationalises an integration boundary, such as a broker, gateway or bus | Implementation and vendor evidence; not an IF entity record |
+
+**An API is not the interface itself.** The interface is the interaction boundary; the API contract specifies that boundary. This distinction follows the D-4 disposition in [metamodel CR-021](https://github.com/technehub-labs/dea-metamodel). Likewise, a broker or gateway may implement an interaction, but it is not thereby the canonical interface entity.
+
+## Position in OpenDEA
+
+OpenDEA separates semantic definition, architectural allocation, governed catalogue instances and tools that present or consume those instances. This repository is the **instance catalogue** for `dea:IntegrationInterface`; it does not redefine the metamodel or act as the general OpenDEA architecture framework.
+
+| OpenDEA concern | Responsibility | Relevant asset |
+|---|---|---|
+| Semantic definition | Defines the meaning, identity and relationships of the entity | [dea-metamodel](https://github.com/technehub-labs/dea-metamodel) |
+| Architecture and allocation | Establishes the architecture context and allocation of concepts to architectural building blocks | [dea-architecture-framework](https://github.com/technehub-labs/dea-architecture-framework) |
+| Governed instances | Maintains the admitted Integration Interface records and their typed relationships | **This repository** |
+| Exploration and presentation | Makes published OpenDEA assets easier to browse and navigate; it does not replace their source authority | [dea-web-viewer](https://github.com/technehub-labs/dea-web-viewer) |
+
+The repository is therefore authoritative for its own admitted Integration Interface catalogue records and the relationship registry it maintains. The metamodel remains authoritative for the entity's semantics; the architecture framework remains authoritative for framework-level allocation; and consuming tools remain projections of the governed source assets.
+
+OpenDEA catalogues are separate governed assets. They are not subdirectories of this repository, and this catalogue does not claim ownership of the records held by its sibling catalogues.
+
+## Value and practical use
+
+An integration-interface catalogue provides a consistent view of the boundaries across which systems interact. This is useful beyond interface inventory: it provides a traceable basis for architecture analysis, delivery planning and governance.
+
+### Business and operational uses
+
+- **Service dependency understanding:** identify the interaction boundaries through which a service is consumed or made available.
+- **Operational impact assessment:** understand which interfaces may be affected by service or component lifecycle changes.
+- **Partner and customer integration visibility:** distinguish externally oriented interaction boundaries from internal ones.
+- **Process and information-flow analysis:** connect business activity and information exchange to the system boundaries that support them.
+- **Change and investment planning:** establish a more complete view of integration scope before modernisation, replacement or consolidation.
+- **Assurance and accountability:** inspect the evidence and lifecycle posture behind catalogue entries rather than relying on informal inventories.
+
+### Architecture and engineering uses
+
+- **Integration architecture:** compare interface kinds and interaction patterns across systems.
+- **Solution design:** identify existing boundaries that may be reused, extended or retired.
+- **API and contract alignment:** trace the distinction and relationship between an interface and the API contract that specifies it.
+- **Dependency and change analysis:** follow typed relationships from services and components to interfaces.
+- **Platform planning:** understand the boundaries that integration platforms and runtime technologies need to operationalise.
+- **Architecture analysis automation:** use structured records and registries as inputs to repeatable queries and tools.
+
+The catalogue is an architectural reference, not a substitute for runtime observability, operational monitoring, security assessment or a detailed API specification.
+
+## Relationships to other catalogues
+
+The Integration Interface catalogue participates in a network of related, independently governed OpenDEA assets.
+
+| Related catalogue | Entity | Relationship to an interface | Current catalogue context |
 |---|---|---|---|
-| ISS | `dea:InformationSystemService` | `dea-catalog-information-system-services` | populated, 623 records |
-| ISC | `dea:InformationSystemComponent` | `dea-catalog-application-components` | populated, 276 records |
-| IF | `dea:IntegrationInterface` | `dea-catalog-integration-interfaces` | **populated, 627 records (this repository)** |
-| API | `dea:API` | API catalogue | pending |
+| [Information System Services](https://github.com/technehub-labs/dea-catalog-information-system-services) | `dea:InformationSystemService` (ISS) | A service exposes an interface through `dea:exposes` | Populated; 623 service exposures are resolved in this catalogue |
+| [Application Components](https://github.com/technehub-labs/dea-catalog-application-components) | `dea:InformationSystemComponent` (ISC) | A component exposes an interface through `dea:exposes` | Populated; component-bound records and legacy anchors are represented |
+| [API Contracts](https://github.com/technehub-labs/dea-catalog-api-contracts) | `dea:API` | An API contract specifies an interface through `dea:specifies` | Separate populated catalogue; 627 API records are distinct from this catalogue's 627 interface records |
+| [System Functions](https://github.com/technehub-labs/dea-catalog-system-functions) | Information System Function | Provides a related system-function context for legacy interface references | Related semantic asset; not the owner of this catalogue's interface records |
 
-The 623 exposures the ISS population forward-declared under `CR-IS-CAT-04B` are **resolved**: every one has an IF record binding back to the service that declared it. The ISF registry's `dea:integration-interface-identity-api` and the four ISC registry component exposures (`isc-rel-007`, `isc-rel-014`, `isc-rel-102`, `isc-rel-203`) are admitted as the five legacy anchors of the population. See section 5 of [FOUNDATIONS.md](./docs/FOUNDATIONS.md) for the repository reality reconciliation.
+The registration decision recorded in CR-IS-CAT-04C establishes this repository as the canonical home for `dea:IntegrationInterface`, while `dea-catalog-api-contracts` retains `dea:API`. The two catalogues' 627-record populations correspond at the boundary level but use different entity identities, identifier namespaces and record structures. They must not be treated as duplicate catalogues or merged populations.
 
-## Repository structure
+### Relationship semantics
 
-```
-dea-catalog-integration-interfaces/
-├── metamodel-pointer.yaml            : entity mapping (do not edit manually)
-├── README.md                         : this file
-├── CHANGELOG.md
-├── docs/
-│   ├── FOUNDATIONS.md                : catalogue method + decision-points register
-│   ├── TAXONOMY.md                   : the three classification axes (CR-IS-CAT-04B)
-│   ├── RECORD-STANDARD.md            : per-record template and evidence bar (CR-IS-CAT-04B)
-│   └── is-semantic-architecture/     : vendored snapshots (CR-IS-CAT-04B)
-├── schemas/
-│   └── integration-interface.schema.json   : catalogue-instance schema projection
-├── entities/v1-alpha/interfaces/     : records, one interface.yaml per record (CR-IS-CAT-04B)
-├── relationships/v1-alpha/           : relationship registry (CR-IS-CAT-04B)
-└── .github/workflows/                : CI gates
-```
+| Relationship | Meaning from the interface perspective | Authority and representation |
+|---|---|---|
+| `dea:exposes` | A service or component exposes the interface | Asserted in this catalogue's relationship registry |
+| `dea:specifies` | An API contract specifies the interface | Relationship owned by the API catalogue |
+| `dea:uses` | A consumer uses the interface | Defined relationship vocabulary; assert only where supported by governed relationship data |
+| `dea:exchanges` | Information or functionality is exchanged across the boundary | Contextual relationship vocabulary |
 
-## Change control
+Typed relationship connections are maintained in [the relationship registry](./relationships/v1-alpha/relationships.yaml), not duplicated as informal inline relationship statements on individual records. A relationship being part of the vocabulary does not, by itself, mean that every possible edge has been asserted or populated.
 
-| Artefact | Change authority |
+## Classification
+
+Each record is classified across three axes. The controlled vocabularies and their derivation rules are maintained in [TAXONOMY.md](./docs/TAXONOMY.md).
+
+| Axis | What it answers | Values |
+|---|---|---|
+| Interface kind | What kind of interaction boundary is represented? | REST API, message topic, event stream, file transfer, RPC, database access, mixed, other |
+| Consumer class | What class of consumer interacts with the boundary? | Internal application, internal analyst, internal machine, external partner, external customer, mixed |
+| Interaction pattern | How does the interaction occur? | Request-response, event-push, event-subscribe, streaming, batch, mixed |
+
+A record occupies one value on each axis. The taxonomy defines the permitted values and how classifications are assigned; the labels above are reader-facing descriptions of the controlled terms.
+
+## Catalogue contents
+
+The current catalogue is populated and contains:
+
+- **627 admitted Integration Interface records** under `entities/v1-alpha/interfaces/`.
+- **37 system-class groupings** represented in the population.
+- A typed relationship registry containing **627 `dea:exposes` edges**.
+- A machine-readable JSON Schema for record validation.
+- Three first-class classification axes.
+- Eight CI validation gates covering parsing, pointer consistency, schema projection, writing rules, record posture, taxonomy, evidence and reference integrity.
+- Pinned snapshots of related semantic architecture assets used for deterministic reference validation.
+
+The catalogue population includes deterministically derived service-exposure records and five legacy anchors retained to preserve existing Information System Function and component relationships. See [Foundations](./docs/FOUNDATIONS.md) for the population reconciliation and admission method.
+
+## Record anatomy and admission
+
+A record is a governed catalogue instance, not an informal integration note. It has a canonical OpenDEA identifier, a declared lifecycle state, one binding to an exposing service or component, classification values and citable evidence.
+
+Admission is governed by the following principles:
+
+1. **Boundary and substitutability:** the same interaction boundary must be capable of being operationalised through materially different vendor implementations.
+2. **Exactly one binding:** each record binds to one service or one component, never both and never neither.
+3. **Evidence:** the record identifies the semantic basis, admitting change request and corroborating evidence.
+4. **Canonical identity:** vendor product names and external identifiers are evidence or references, not canonical OpenDEA entity identities.
+5. **Declared lifecycle:** the record carries a lifecycle state from the governed vocabulary.
+6. **Reproducible population:** population-scale derivation must be deterministic and repeatable.
+
+The evidence threshold includes corroboration from at least three distinct vendor systems. This is evidence that the boundary is implementable, not a claim that any vendor product is the boundary.
+
+Read [RECORD-STANDARD.md](./docs/RECORD-STANDARD.md) for the complete record requirements and [FOUNDATIONS.md](./docs/FOUNDATIONS.md) for the rationale, admission rules and decision register.
+
+## Technical use and engineering
+
+Engineers and tool builders can use the repository's structured assets directly:
+
+- Read individual YAML records under `entities/v1-alpha/interfaces/`.
+- Validate record shape against [the JSON Schema](./schemas/integration-interface.schema.json).
+- Resolve typed edges from [the relationship registry](./relationships/v1-alpha/relationships.yaml).
+- Inspect the controlled terms and classification rules in [TAXONOMY.md](./docs/TAXONOMY.md).
+- Review evidence expectations in [RECORD-STANDARD.md](./docs/RECORD-STANDARD.md).
+- Review pinned reference snapshots in `docs/is-semantic-architecture/`.
+- Run the repository validation scripts and CI workflow before proposing changes.
+
+Consumers should preserve canonical identifiers, source provenance and relationship direction. Do not infer an asserted relationship merely because two records are related conceptually, and do not treat a vendor reference as a canonical entity.
+
+## Machine consumption
+
+The catalogue is designed to support both human inspection and deterministic machine processing. Machine consumers should:
+
+- treat the OpenDEA entity identifier and record identifier as stable semantic references within their declared scope;
+- validate records against the published schema and controlled taxonomy;
+- resolve cross-catalogue bindings against the pinned snapshots or an explicitly versioned source;
+- consume typed relationship edges from the relationship registry;
+- preserve evidence, lifecycle and provenance fields when transforming or indexing records;
+- distinguish asserted relationships from conceptual possibilities, inferred links or incomplete coverage.
+
+AI agents may use these assets for architecture discovery, dependency analysis, impact assessment and evidence-oriented reasoning. They must not elevate an inferred edge, a vendor corroboration or an unverified external reference into a governed fact.
+
+## Learning path
+
+A useful sequence for someone new to the concept is:
+
+1. Read this page's [definition and concept distinctions](#what-the-catalogue-represents).
+2. Review the entity definition in the [Metamodel Explorer](https://technehub-labs.github.io/metamodel/?entity=IFI) and the relevant [metamodel source](https://github.com/technehub-labs/dea-metamodel).
+3. Read [Foundations](./docs/FOUNDATIONS.md) to understand why the boundary is admitted and how it is distinguished from a service, component, API contract and implementation.
+4. Read [Taxonomy](./docs/TAXONOMY.md) to understand the classification dimensions.
+5. Inspect [the Record Standard](./docs/RECORD-STANDARD.md), then sample records and their corresponding relationship entries.
+6. Follow the links in [Relationships to other catalogues](#relationships-to-other-catalogues) to understand the wider system context.
+
+## Repository contents
+
+| Path | Purpose |
 |---|---|
-| `metamodel-pointer.yaml` | OpenDEAM root model (`dea-architecture-framework`), never hand-edited |
-| `schemas/*.json` | This repository, by CR, mirroring the metamodel |
-| `docs/FOUNDATIONS.md` decision register | This repository, by CR |
-| `docs/TAXONOMY.md` vocabularies | This repository, by CR against the taxonomy |
-| Records under `entities/v1-alpha/` | This repository, by CR, gated on the taxonomy and record standard |
-| Allocation of IF to a catalogue | OpenDEAM root model |
+| `metamodel-pointer.yaml` | Machine-readable pointer to the allocated metamodel entity and catalogue registration |
+| `docs/FOUNDATIONS.md` | Scope, admission method, rationale and decision-points register |
+| `docs/TAXONOMY.md` | Classification axes, controlled vocabularies and derivation rules |
+| `docs/RECORD-STANDARD.md` | Record structure, evidence and writing requirements |
+| `docs/is-semantic-architecture/` | Pinned source snapshots used for deterministic cross-catalogue validation |
+| `schemas/integration-interface.schema.json` | Machine-readable catalogue record schema |
+| `entities/v1-alpha/interfaces/` | Admitted Integration Interface records |
+| `relationships/v1-alpha/` | Typed relationship registry |
+| `scripts/` | Validation, evidence and reference-integrity checks |
+| `change-requests/` | Governed decisions and changes to catalogue foundations and population |
+| `.github/workflows/` | Automated validation and CI gates |
 
-## Contributing
+## Governance and change control
 
-Population requires an approved change request. See [docs/FOUNDATIONS.md](./docs/FOUNDATIONS.md) for admission criteria, evidence requirements, and the process a record must follow; see [docs/RECORD-STANDARD.md](./docs/RECORD-STANDARD.md) for what a populated record must contain.
+The catalogue is governed through explicit change requests. The authority to change an artefact depends on the artefact's role.
 
+| Artefact or concern | Change authority |
+|---|---|
+| Entity semantics and canonical metamodel allocation | OpenDEA metamodel and architecture governance processes |
+| Catalogue records and relationship registry | This repository, through an approved change request |
+| Record schema projection | This repository, through a change request aligned to the metamodel |
+| Taxonomy and admission method | This repository, through a change request |
+| Published projections and viewer presentation | Consuming tools; they do not supersede this catalogue as source authority |
 
-## Registration
+The repository's registration as the canonical `dea:IntegrationInterface` catalogue home was recorded in [CR-IS-CAT-04C](./change-requests/CR-IS-CAT-04C-registration.md), following the metamodel allocation update in CR-MET-023. The repository name and the semantic identity of the entity are separate concerns; consumers should use the canonical entity and record identifiers rather than infer identity from a repository slug.
 
-Registered 2026-12-06 as the canonical `dea:IntegrationInterface`
-catalogue home (metamodel `catalog_repo` pointer: dea-metamodel
-CR-MET-023; portfolio-register refresh in dea-governance CR-023).
-This resolves the CR-022F dual-home finding by re-allocation:
-api-contracts retains `dea:API`; this catalogue's 627 records are the
-home population (CR-IS-CAT-04A/04B).
+### Contributing
+
+Population or changes to admitted records require an approved change request. Start with [Foundations](./docs/FOUNDATIONS.md), confirm the record requirements in [RECORD-STANDARD.md](./docs/RECORD-STANDARD.md), and ensure the proposed changes satisfy the taxonomy, evidence and reference-integrity gates.
+
+Do not edit `metamodel-pointer.yaml` manually. Changes to the metamodel allocation must be made through the authoritative OpenDEA model and its governance process.
+
+## Current status
+
+**Populated.** The catalogue currently contains 627 admitted Integration Interface records and the associated relationship registry and validation controls. Its scope is the governed representation of integration boundaries; it is not a live inventory of deployed endpoints, a runtime monitoring service or a substitute for API specifications.
+
+---
+
+**Catalogue identity:** `dea:IntegrationInterface`  
+**Class alias:** `IFI`  
+**Canonical repository:** [dea-catalog-integration-interfaces](https://github.com/technehub-labs/dea-catalog-integration-interfaces)
