@@ -77,4 +77,4 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_*.py'
           python3 scripts/resolve_cross_catalogue.py --output /tmp/if-cross-catalogue-traceability.json
-          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-cross-catalogue-traceability.json').read_text()); assert r['schema']=='dea.if.cross-catalogue-traceability.v1'; assert r['scope']['interface_count']==r['counts']['interfaces_with_exposure_assertions']+sum(not x['exposure_assertions'] for x in r['results']); assert all(x['api_specification']['resolution_status']=='api_catalogue_not_supplied' for x in r['results'])"
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-cross-catalogue-traceability.json').read_text()); assert r['schema']=='dea.if.cross-catalogue-traceability.v1'; assert r['scope']['interface_count']==627; assert r['counts']['exposure_assertion_count']==627; assert not r['integrity_observations']['exposer_ids_not_resolved_by_pinned_snapshots']; assert all(x['api_specification']['resolution_status']=='api_catalogue_not_supplied' for x in r['results'])"
