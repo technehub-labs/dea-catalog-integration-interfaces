@@ -181,7 +181,12 @@ def main() -> int:
 
     try:
         result = query_catalogue(args.root.resolve(), args)
-        sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        payload = json.dumps(result, indent=2, sort_keys=True) + "\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(payload, encoding="utf-8", newline="")
+        else:
+            sys.stdout.write(payload)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
