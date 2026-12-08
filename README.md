@@ -233,8 +233,8 @@ A useful sequence for someone new to the concept is:
 | `docs/EXPLORATION-AND-USAGE.md` | Practical navigation, query examples, relationship traversal, impact analysis and validation |
 | `docs/ANALYTICAL-OUTPUTS.md` | Reproducible JSON profile and CSV interface-to-exposer projection |
 | `docs/QUERY-INTERFACE.md` | Read-only query CLI, filter semantics and versioned JSON response contract |
-| `docs/CONSUMER-INTEGRATION.md` | Consumer contracts, integration profiles, authority rules and reference implementation |
-| `scripts/query_catalogue.py` | Local, read-only Integration Interface query CLI |
+| `docs/CONSUMER-INTEGRATION.md` | Consumer contracts, integration profiles, authority rules and reference implementation |\n| `docs/CROSS-CATALOGUE-TRACEABILITY.md` | Cross-catalogue resolution rules, source authority, output contract and usage |
+| `scripts/query_catalogue.py` | Local, read-only Integration Interface query CLI |\n| `scripts/resolve_cross_catalogue.py` | Read-only resolver for exposure, API specification and System Function traceability |
 | `examples/consumer-profiles/` | Declarative profiles for architecture, AI-agent, data-pipeline and viewer consumers |
 | `examples/consumers/architecture-impact.py` | Executable architecture-impact consumer over asserted exposure relationships |
 | `docs/REFERENCE-SCENARIOS.md` | Worked architectural analyses grounded in current records and asserted relationships |
