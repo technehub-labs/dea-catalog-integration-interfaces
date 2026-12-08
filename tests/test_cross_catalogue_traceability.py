@@ -132,6 +132,27 @@ class CrossCatalogueTraceabilityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["explicit_function_interface_assertions"], 0)
         self.assertEqual(report["counts"]["contextual_function_component_associations"], 1)
 
+    def test_explicit_typed_function_to_interface_relationship_is_reported(self):
+        function_id = "dea:information-system-function-sample"
+        self._write(self.isf / "entities/v1-alpha/functions/sample/function.yaml", {
+            "id": function_id,
+            "type": "InformationSystemFunction",
+            "name": "Sample Function",
+            "relationships": [{
+                "id": "rel:function-sample-uses-interface",
+                "source_id": function_id,
+                "target_id": "dea:integration-interface-sample",
+                "relationship_type": "uses",
+                "status": "active",
+                "provenance": {"verification_status": "verified"},
+            }],
+        })
+        report = build_report(self.ifi, isf_root=self.isf)
+        item = report["results"][0]
+        edges = item["system_function_traceability"]["explicit_interface_assertions"]
+        self.assertEqual(len(edges), 1)
+        self.assertEqual(edges[0]["resolution_status"], "asserted_verified_active")
+
     def test_no_api_source_is_reported_as_not_supplied(self):
         report = build_report(self.ifi)
         self.assertEqual(
