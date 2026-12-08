@@ -129,10 +129,17 @@ def analyse(records: list[tuple[Path, dict]], relationships: list[dict],
     isc_pin = (snapshot.get("pinned_commits") or {}).get(ISC_KEY, "")
     binding_counts = Counter()
     binding_status_counts = Counter()
+    unresolved_bindings: list[str] = []
+    snapshots = snapshot.get("snapshots") or {}
+    iss_ids = snapshots.get(ISS_KEY) or {}
+    isc_ids = snapshots.get(ISC_KEY) or {}
     for _, record in records:
-        kind, _, status = binding(record)
+        kind, target_id, status = binding(record)
         binding_counts[kind or "<missing>"] += 1
         binding_status_counts[status or "<missing>"] += 1
+        target_ids = iss_ids if kind == "service" else isc_ids if kind == "component" else {}
+        if target_id and target_id not in target_ids:
+            unresolved_bindings.append(f"{record.get('id', '')} -> {target_id}")
 
     return {
         "schema": "dea.if.catalogue-analysis.v1",
@@ -172,6 +179,7 @@ def analyse(records: list[tuple[Path, dict]], relationships: list[dict],
             "relationship_targets_not_in_catalogue": sorted(unknown_targets),
             "relationship_binding_mismatches": sorted(binding_mismatches),
             "relationship_types_other_than_dea_exposes": dict(sorted(unsupported_types.items())),
+            "binding_targets_not_in_pinned_snapshots": sorted(unresolved_bindings),
             "interfaces_without_exposure_assertion": no_edge_records,
             "interfaces_with_multiple_exposure_assertions": multiple_edge_records,
         },
