@@ -300,8 +300,13 @@ An agent or downstream tool consuming this repository should:
 
 For impact analysis, state the query criteria, source commit or snapshot pin, matching record IDs, relationship evidence and any coverage limitations. This makes the result reviewable and reproducible.
 
-## 10. Related reading
+## 10. Applied reference scenarios
 
+Use [Applied Integration Interface Reference Scenarios](./REFERENCE-SCENARIOS.md) to see the usage patterns applied to actual catalogue records. The worked cases trace a service-bound interface, a component-bound interface, compare classification derivation, conduct a bounded system-class impact scan and distinguish lifecycle from approval posture.
+
+## 11. Related reading
+
+- [Applied Reference Scenarios](./REFERENCE-SCENARIOS.md).
 - [Conceptual Model](./CONCEPTUAL-MODEL.md) for the entity boundaries and relationship model.
 - [Foundations](./FOUNDATIONS.md) for scope, admission rationale and governance decisions.
 - [Taxonomy](./TAXONOMY.md) for controlled classifications.
