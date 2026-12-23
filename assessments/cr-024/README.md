@@ -47,3 +47,12 @@ The `upstream_lifecycle_status` and `upstream_approval_status` columns are `not_
 No approval state or lifecycle state is changed. Do not infer approval from `active` lifecycle, `bound` binding, `active` relationship validity, source-record existence, or a resolvable snapshot reference.
 
 The register is reproducible from the pinned record tree, relationship registry and target snapshots. Rebuild it whenever any of those source revisions changes, and retain the exact pins in any subsequent decision record.
+
+
+## Upstream source assessment automation
+
+The catalogue validation workflow now checks out the exact ISS and ISC revisions recorded above and runs `scripts/build_cr024_upstream_source_assessment.py`. The generated CSV and JSON summary are retained as the `cr-024-upstream-source-assessment` workflow artifact.
+
+For each of the 627 interface rows, the assessment extracts the bound upstream record's source-native lifecycle/status, approval field when present, service contract status where applicable, declared owner/steward, vendor-reference counts and evidence-text presence. It also verifies that each service-bound interface ID is declared by the source service's `exposed_via` list. Missing source files or missing service exposure declarations fail the assessment.
+
+The report intentionally does not translate ISC `status` into ISS `lifecycle_status`, and it does not treat an absent source approval field as approval. It does not independently verify vendor sources, operational ownership, or whether the vendor references substantiate the precise interface boundary. Those remain substantive review activities and are not satisfied by this automated extraction.
