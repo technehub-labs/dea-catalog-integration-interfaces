@@ -114,7 +114,7 @@ jobs:
             --isc-root sibling-catalogues/dea-catalog-application-components \
             --output-csv /tmp/cr-024-upstream-source-assessment.csv \
             --output-json /tmp/cr-024-upstream-source-assessment-summary.json
-          python3 -c "import csv, json; from pathlib import Path; s=json.loads(Path('/tmp/cr-024-upstream-source-assessment-summary.json').read_text()); rows=list(csv.DictReader(Path('/tmp/cr-024-upstream-source-assessment.csv').open(encoding='utf-8', newline=''))); assert s['schema']=='dea.if.cr024-upstream-source-assessment.v1'; assert s['counts']['interfaces_assessed']==627; assert s['counts']['source_files_found']==627; assert len(rows)==627; assert not s['findings']"
+          python3 -c "import csv, json; from pathlib import Path; s=json.loads(Path('/tmp/cr-024-upstream-source-assessment-summary.json').read_text()); rows=list(csv.DictReader(Path('/tmp/cr-024-upstream-source-assessment.csv').open(encoding='utf-8', newline=''))); assert s['schema']=='dea.if.cr024-upstream-source-assessment.v1'; assert s['counts']['interfaces_assessed']==627; assert s['counts']['source_files_found']==627; assert s['counts']['service_exposure_declarations_confirmed']==623; assert s['counts']['legacy_anchor_registry_only']==1; assert s['counts']['service_exposure_declarations_missing']==0; assert len(rows)==627; assert not s['findings']"
 
       - name: "Upload CR-024 upstream source assessment"
         uses: actions/upload-artifact@v4
