@@ -1,0 +1,87 @@
+name: CR-024 cross-catalogue reference validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "governance/cr-024/**"
+      - "fixtures/cr024-application-components/**"
+      - ".github/workflows/validate-cross-catalog-references.yml"
+  push:
+    branches: [main]
+    paths:
+      - "governance/cr-024/**"
+      - "fixtures/cr024-application-components/**"
+      - ".github/workflows/validate-cross-catalog-references.yml"
+
+jobs:
+  cr-024:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out immutable central CR-024 validator toolchain
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-governance
+          ref: c6d2993db379b90cf964bbb87f651601b609c31c
+          path: .governance
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install pyyaml
+      - name: Validate consumer-owned pin manifest against central owner register
+        run: |
+          python .governance/registers/validate_catalog_reference_pins.py \
+            --pins governance/cr-024/catalog-reference-pins.yaml \
+            --portfolio .governance/registers/catalog-portfolio.yaml \
+            --adoption .governance/registers/catalog-reference-adoption.yaml
+      - name: Prepare exact historical and current Application Components snapshots
+        run: |
+          python .governance/registers/prepare_catalog_snapshots.py \
+            --pins governance/cr-024/catalog-reference-pins.yaml
+      - name: Scan the actual consumer repository
+        run: |
+          python .governance/registers/check_cross_catalog_refs.py \
+            --pins governance/cr-024/catalog-reference-pins.yaml \
+            --consumer-root entities/v1-alpha \
+            --report cr024-consumer-report.json
+      - name: Enforce actual consumer scan
+        run: |
+          python - <<'PY'
+          import json
+          report = json.load(open("cr024-consumer-report.json", encoding="utf-8"))
+          print(json.dumps(report["summary"], indent=2, sort_keys=True))
+          if report["summary"]["errors"]:
+              raise SystemExit(1)
+          PY
+      - name: Probe a real active Application Component
+        run: |
+          python .governance/registers/check_cross_catalog_refs.py \
+            --pins governance/cr-024/catalog-reference-pins.yaml \
+            --consumer-root fixtures/cr024-application-components \
+            --report cr024-application-component-probe.json
+      - name: Assert historical resolution and active eligibility
+        run: |
+          python - <<'PY'
+          import json
+          report = json.load(open("cr024-application-component-probe.json", encoding="utf-8"))
+          assert report["summary"] == {"references": 1, "findings": 0, "errors": 0, "warnings": 0}, report["summary"]
+          ref = report["references"][0]
+          assert ref["target_entity"] == "dea:information-system-component-identity-broker"
+          assert ref["pinned_revision"] == "8a688a168b3e5c7ba244801d186eb0dfc408aaa4"
+          assert ref["current_revision"] == "8a688a168b3e5c7ba244801d186eb0dfc408aaa4"
+          assert ref["pinned_authoritative_state"] == "active"
+          assert ref["historical_resolution"] == "resolved"
+          assert ref["rooted_identity_preserved"] is True
+          assert ref["revalidation_required"] is False
+          print("PASS: the active component resolves at the owner-approved immutable snapshot.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr024-application-components-consumer-acceptance
+          path: |
+            cr024-consumer-report.json
+            cr024-application-component-probe.json
+          if-no-files-found: error

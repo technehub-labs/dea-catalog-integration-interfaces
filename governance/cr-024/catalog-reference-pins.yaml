@@ -1,0 +1,29 @@
+schema_version: "1.0.0"
+catalogs:
+  urn:opendea:catalog:application-components:
+    repository: technehub-labs/dea-catalog-application-components
+    owner_confirmation:
+      status: confirmed
+      confirmed_by: emmanuel-a-otchere
+      confirmed_at: '2026-12-23'
+      evidence: https://github.com/technehub-labs/dea-catalog-application-components/issues/16#issuecomment-7977893419
+    declaration:
+      records_glob: entities/v1-alpha/components/*/components/*/component.yaml
+      id_field: id
+      lifecycle_field: status
+      admission_field: null
+    pinned:
+      version: snapshot-2026-12-23
+      commit: 8a688a168b3e5c7ba244801d186eb0dfc408aaa4
+      path: snapshots/application-components-pinned
+    current:
+      version: snapshot-2026-12-23
+      commit: 8a688a168b3e5c7ba244801d186eb0dfc408aaa4
+      path: snapshots/application-components-current
+
+source_scan:
+  extensions: [".yaml", ".yml"]
+  exclude_paths: []
+  exclude_globs:
+    - "governance/cr-024/**"
+    - "fixtures/cr024-application-components/**"
