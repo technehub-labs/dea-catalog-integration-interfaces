@@ -1,0 +1,49 @@
+# CR-024 record-population reconciliation
+
+## Scope and authority
+
+This is a derived assessment register, not a new catalogue authority and not an approval decision.
+
+- Interface population baseline: `814d17c1825abc6c7adbc7f729aef85db91013a3`.
+- Record authority: `entities/v1-alpha/interfaces/**/interface.yaml`.
+- Relationship authority: `relationships/v1-alpha/relationships.yaml`.
+- Binding-resolution authority: `docs/is-semantic-architecture/target-id-snapshots.yaml`.
+- ISS source pin: `99ee85017e3b1ae9e77d2f471781791ff942b8c2`.
+- ISC source pin: `1530a667a9eace490fa3344d9afa32fabfb93e64`.
+
+The CSV contains one row for each of the 627 interface records and its corresponding `dea:exposes` assertion.
+
+## Reconciliation results
+
+| Check | Result |
+|---|---:|
+| Interface record paths in baseline | 627 |
+| Exposure assertions | 627 |
+| Unique exposure targets | 627 |
+| Service-originating assertions | 624 |
+| Component-originating assertions | 3 |
+| Targets without a matching interface record path | 0 |
+| Duplicate exposure targets | 0 |
+| Exposing source IDs unresolved in pinned snapshots | 0 |
+| Exposing source paths absent from pinned snapshots | 0 |
+
+The three component-bound records were additionally read directly at the baseline revision. Their `component_binding.component_id` values match the corresponding exposure-registry source IDs, and each has `governance.approval_status: proposed`.
+
+## Approval and evidence interpretation
+
+The baseline population assessment found all 627 interface records at:
+
+- `lifecycle_status: active`;
+- `governance.approval_status: proposed`.
+
+Consequently, none is eligible for a new normative consumer reference under the owner-confirmed conjunctive admission rule. The register records `retain_proposed` for every row and makes no source-record changes.
+
+The `vendor_evidence_structural_check` column is deliberately conservative. The catalogue's Gate 7 checks the presence of the required evidence fields and at least three distinct vendor-system names; that is not independent verification that the cited sources are authoritative, current, materially different implementations, or evidence of the exact interface boundary.
+
+The `upstream_lifecycle_status` and `upstream_approval_status` columns are `not_assessed`. This tranche reconciles the complete interface-to-exposer mapping and pinned source resolution; it does not claim to have inspected every upstream source record's governance content. That is a subsequent evidence-review task.
+
+## Disposition
+
+No approval state or lifecycle state is changed. Do not infer approval from `active` lifecycle, `bound` binding, `active` relationship validity, source-record existence, or a resolvable snapshot reference.
+
+The register is reproducible from the pinned record tree, relationship registry and target snapshots. Rebuild it whenever any of those source revisions changes, and retain the exact pins in any subsequent decision record.
