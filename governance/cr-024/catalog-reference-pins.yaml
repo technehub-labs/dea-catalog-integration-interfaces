@@ -25,6 +25,5 @@ source_scan:
   extensions: [".yaml", ".yml"]
   exclude_paths: []
   exclude_globs:
-    - ".governance/**"
     - "governance/cr-024/**"
     - "fixtures/cr024-application-components/**"
