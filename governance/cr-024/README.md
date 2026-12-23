@@ -1,4 +1,4 @@
-# CR-024 consumer adoption — Application Components
+# CR-024 consumer adoption: Application Components
 
 This repository adopts the owner-approved Application Components snapshot pair
 for build-time cross-catalogue reference validation.
