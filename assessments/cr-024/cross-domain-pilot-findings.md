@@ -4,8 +4,8 @@
 
 This tranche extends the initial card-payment BIN/account-range pilot with two component-bound interfaces from different system classes:
 
-- `dea:integration-interface-identity-broker-public` — identity and access management.
-- `dea:integration-interface-employee-portal-internal` — employee experience.
+- `dea:integration-interface-identity-broker-public` - identity and access management.
+- `dea:integration-interface-employee-portal-internal` - employee experience.
 
 It is a representative pilot, not a population-wide review. Both records are legacy anchors and remain `active/proposed`.
 
