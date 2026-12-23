@@ -86,9 +86,48 @@ jobs:
           ref: 9a8847c5ad75c52f7897451bff94550e7e0242be
           path: sibling-catalogues/dea-catalog-system-functions
 
+      - name: "Checkout pinned Information System Services catalogue"
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-catalog-information-system-services
+          ref: 99ee85017e3b1ae9e77d2f471781791ff942b8c2
+          path: sibling-catalogues/dea-catalog-information-system-services
+
+      - name: "Checkout pinned Application Components catalogue"
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-catalog-application-components
+          ref: 1530a667a9eace490fa3344d9afa32fabfb93e64
+          path: sibling-catalogues/dea-catalog-application-components
+
       - name: "Step 12: Cross-catalogue traceability smoke checks"
         run: |
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_*.py'
           python3 scripts/resolve_cross_catalogue.py --api-root sibling-catalogues/dea-catalog-api-contracts --isf-root sibling-catalogues/dea-catalog-system-functions --output /tmp/if-cross-catalogue-traceability.json
           python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-cross-catalogue-traceability.json').read_text()); assert r['schema']=='dea.if.cross-catalogue-traceability.v1'; assert r['scope']['interface_count']==627; assert r['counts']['exposure_assertion_count']==627; assert r['source_counts']['api_records_scanned']==627; assert r['counts']['api_specification_assertions'] > 0; assert not r['integrity_observations']['exposer_ids_not_resolved_by_pinned_snapshots']; assert not r['integrity_observations']['api_specification_targets_not_in_ifi_catalogue']; assert not r['integrity_observations']['api_relationship_source_mismatches']"
+
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 scripts/resolve_cross_catalogue.py --api-root sibling-catalogues/dea-catalog-api-contracts --isf-root sibling-catalogues/dea-catalog-system-functions --output /tmp/if-cross-catalogue-traceability.json
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('/tmp/if-cross-catalogue-traceability.json').read_text()); assert r['schema']=='dea.if.cross-catalogue-traceability.v1'; assert r['scope']['interface_count']==627; assert r['counts']['exposure_assertion_count']==627; assert r['source_counts']['api_records_scanned']==627; assert r['counts']['api_specification_assertions'] > 0; assert not r['integrity_observations']['exposer_ids_not_resolved_by_pinned_snapshots']; assert not r['integrity_observations']['api_specification_targets_not_in_ifi_catalogue']; assert not r['integrity_observations']['api_relationship_source_mismatches']"
+
+      - name: "Step 13: CR-024 upstream source assessment"
+        run: |
+          set -euo pipefail
+          python3 scripts/build_cr024_upstream_source_assessment.py \
+            --iss-root sibling-catalogues/dea-catalog-information-system-services \
+            --isc-root sibling-catalogues/dea-catalog-application-components \
+            --output-csv /tmp/cr-024-upstream-source-assessment.csv \
+            --output-json /tmp/cr-024-upstream-source-assessment-summary.json
+          python3 -c "import csv, json; from pathlib import Path; s=json.loads(Path('/tmp/cr-024-upstream-source-assessment-summary.json').read_text()); rows=list(csv.DictReader(Path('/tmp/cr-024-upstream-source-assessment.csv').open(encoding='utf-8', newline=''))); assert s['schema']=='dea.if.cr024-upstream-source-assessment.v1'; assert s['counts']['interfaces_assessed']==627; assert s['counts']['source_files_found']==627; assert len(rows)==627; assert not s['findings']"
+
+      - name: "Upload CR-024 upstream source assessment"
+        uses: actions/upload-artifact@v4
+        with:
+          name: cr-024-upstream-source-assessment
+          path: |
+            /tmp/cr-024-upstream-source-assessment.csv
+            /tmp/cr-024-upstream-source-assessment-summary.json
+          if-no-files-found: error
