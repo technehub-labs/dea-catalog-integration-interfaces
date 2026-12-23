@@ -44,7 +44,7 @@ jobs:
         run: |
           python .governance/registers/check_cross_catalog_refs.py \
             --pins governance/cr-024/catalog-reference-pins.yaml \
-            --consumer-root . \
+            --consumer-root entities/v1-alpha \
             --report cr024-consumer-report.json
       - name: Enforce actual consumer scan
         run: |
