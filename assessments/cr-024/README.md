@@ -47,3 +47,17 @@ The `upstream_lifecycle_status` and `upstream_approval_status` columns are `not_
 No approval state or lifecycle state is changed. Do not infer approval from `active` lifecycle, `bound` binding, `active` relationship validity, source-record existence, or a resolvable snapshot reference.
 
 The register is reproducible from the pinned record tree, relationship registry and target snapshots. Rebuild it whenever any of those source revisions changes, and retain the exact pins in any subsequent decision record.
+
+
+## Upstream source assessment automation
+
+The catalogue validation workflow now checks out the exact ISS and ISC revisions recorded above and runs `scripts/build_cr024_upstream_source_assessment.py`. The generated CSV and JSON summary are retained as the `cr-024-upstream-source-assessment` workflow artifact.
+
+For each of the 627 interface rows, the assessment extracts the bound upstream record's source-native lifecycle/status, approval field when present, service contract status where applicable, declared owner/steward, vendor-reference counts and evidence-text presence. It also verifies that each service-bound interface ID is declared by the source service's `exposed_via` list. Missing source files or missing service exposure declarations fail the assessment.
+
+The report intentionally does not translate ISC `status` into ISS `lifecycle_status`, and it does not treat an absent source approval field as approval. It does not independently verify vendor sources, operational ownership, or whether the vendor references substantiate the precise interface boundary. Those remain substantive review activities and are not satisfied by this automated extraction.
+
+
+### Documented legacy-anchor exception
+
+The automated source check distinguishes ordinary service exposure declarations from a narrowly scoped legacy-anchor case. At the pinned baseline, `dea:integration-interface-identity-api` is marked as a legacy anchor, is bound to `dea:information-system-service-identity-service`, and has a matching active `dea:exposes` assertion in the pinned Integration Interface relationship registry. The ISS record's own `exposed_via` list does not repeat that anchor. The report records this as `legacy_anchor_registry_only`, not as an ordinary source declaration and not as a new approval. Any other missing service declaration remains a CI failure. This exception preserves the existing legacy anchor while making the source/registry asymmetry visible for governance review.
