@@ -21,6 +21,7 @@ import yaml
 REPO = Path(__file__).resolve().parent.parent
 REGISTER = REPO / "assessments/cr-024/record-population-reconciliation.csv"
 SNAPSHOT = REPO / "docs/is-semantic-architecture/target-id-snapshots.yaml"
+RELATIONSHIPS = REPO / "relationships/v1-alpha/relationships.yaml"
 EXPECTED_PINS = {
     "dea-catalog-information-system-services": "99ee85017e3b1ae9e77d2f471781791ff942b8c2",
     "dea-catalog-application-components": "1530a667a9eace490fa3344d9afa32fabfb93e64",
@@ -65,6 +66,14 @@ def main() -> int:
     if pins != {**pins, **EXPECTED_PINS}:
         raise ValueError(f"Snapshot pins do not match the CR-024 baseline: {pins}")
 
+    relationship_doc = yaml.safe_load(RELATIONSHIPS.read_text(encoding="utf-8")) or []
+    if isinstance(relationship_doc, dict):
+        relationship_doc = relationship_doc.get("relationships") or []
+    relationship_index = {
+        item.get("id"): item for item in relationship_doc
+        if isinstance(item, dict) and item.get("id")
+    }
+
     roots = {
         "dea-catalog-information-system-services": args.iss_root,
         "dea-catalog-application-components": args.isc_root,
@@ -74,6 +83,7 @@ def main() -> int:
         "dea-catalog-application-components": "ISC",
     }
     findings: list[str] = []
+    observations: list[str] = []
     rows: list[dict[str, str]] = []
     counters: dict[str, int] = {
         "interfaces_assessed": 0,
@@ -83,6 +93,7 @@ def main() -> int:
         "source_files_missing": 0,
         "service_exposure_declarations_confirmed": 0,
         "service_exposure_declarations_missing": 0,
+        "legacy_anchor_registry_only": 0,
         "source_native_approval_defined": 0,
         "source_native_approval_not_defined": 0,
     }
@@ -121,8 +132,26 @@ def main() -> int:
             if declaration_match:
                 counters["service_exposure_declarations_confirmed"] += 1
             else:
-                counters["service_exposure_declarations_missing"] += 1
-                findings.append(f"{item['interface_id']}: source service does not declare this id in exposed_via")
+                relation = relationship_index.get(item["exposure_relationship_id"]) or {}
+                registry_match = (
+                    relation.get("source_id") == item["binding_target_id"]
+                    and relation.get("target_id") == item["interface_id"]
+                    and relation.get("relationship_type") == "dea:exposes"
+                )
+                if item.get("legacy_anchor") == "yes" and registry_match:
+                    counters["legacy_anchor_registry_only"] += 1
+                    declaration_match = "legacy_anchor_registry_only"
+                    observations.append(
+                        f"{item['interface_id']}: legacy anchor is asserted by the pinned "
+                        "dea:exposes relationship registry but is absent from the source "
+                        "service exposed_via list"
+                    )
+                else:
+                    counters["service_exposure_declarations_missing"] += 1
+                    findings.append(
+                        f"{item['interface_id']}: source service does not declare this id "
+                        "in exposed_via and no matching legacy-anchor registry exception applies"
+                    )
         else:
             counters["component_sources"] += 1
             lifecycle = text_value(source.get("lifecycle_status") or source.get("status"))
@@ -181,6 +210,7 @@ def main() -> int:
         "source_pins": EXPECTED_PINS,
         "counts": counters,
         "findings": findings,
+        "observations": observations,
         "decision_effect": "none; no interface or upstream source approval/lifecycle state is modified",
         "limitations": [
             "This report extracts source-native metadata and validates service exposed_via declarations.",
