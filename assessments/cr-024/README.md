@@ -73,6 +73,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | Identity and employee experience | 2 | `vendor-source-evidence-cross-domain-pilot.csv`, `interface-boundary-assessment-cross-domain-pilot.csv` |
 | Audit events and stream processing | 2 | `vendor-source-evidence-event-stream-pilot.csv`, `interface-boundary-assessment-event-stream-pilot.csv`, `event-stream-pilot-findings.md` |
 | Card payment transaction authorization | 1 | `vendor-source-evidence-transaction-authorization-pilot.csv`, `interface-boundary-assessment-transaction-authorization-pilot.csv`, `transaction-authorization-pilot-findings.md` |
+| 3DS challenge routing | 1 | `vendor-source-evidence-3ds-challenge-routing-pilot.csv`, `interface-boundary-assessment-3ds-challenge-routing-pilot.csv`, `3ds-challenge-routing-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -86,3 +87,8 @@ The Message Acknowledgement Interface pilot reviews SWIFT FIN, ACI Financial Mes
 ### Card payment transaction authorization
 
 The Transaction Authorization Interface pilot reviews Visa and Mastercard network authorization and their separately documented issuer risk-scoring capabilities. It finds that the three external-reference rows represent only two independent publishers, and that the evidence does not establish one substitutable REST API contract. The recommendation is `remediate_boundary_definition`; no owner decision or catalogue admission is implied. See `vendor-source-evidence-transaction-authorization-pilot.csv`, `interface-boundary-assessment-transaction-authorization-pilot.csv` and `transaction-authorization-pilot-findings.md`.
+
+
+### 3DS challenge routing
+
+The 3DS Challenge Routing Interface pilot reviews Stripe, PayPal and Adyen. All three support EMV 3DS challenge handling, but their payment and authentication APIs use different state, action, redirect and client-SDK models. EMVCo supplies the common protocol, not a common PSP REST contract. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-3ds-challenge-routing-pilot.csv`, `interface-boundary-assessment-3ds-challenge-routing-pilot.csv` and `3ds-challenge-routing-pilot-findings.md`. No owner decision or catalogue admission is implied.
