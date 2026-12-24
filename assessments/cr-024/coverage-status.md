@@ -15,28 +15,30 @@
 | Identity broker and employee portal | 2 | 6 |
 | Audit event stream and stream processing | 2 | 6 |
 | Financial message acknowledgement | 1 | 3 |
-| **Total** | **6** | **18** |
+| Card payment transaction authorization | 1 | 3 |
+| **Total** | **7** | **21** |
 
-The six reviewed records are:
+The seven reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
 - `dea:integration-interface-event-streaming-platform-event-streaming-platform-audit-event-stream`
 - `dea:integration-interface-event-streaming-platform-event-streaming-platform-stream-processing`
 - `dea:integration-interface-financial-messaging-network-messaging-connectivity-message-acknowledgement`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-transaction-authorization`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 6 | Representative sample only |
-| Not yet reviewed | 621 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 18 | One row per declared vendor/project reference in the six reviewed records |
+| Boundary-reviewed pilot records | 7 | Representative sample only |
+| Not yet reviewed | 620 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 21 | One row per declared vendor/project reference in the seven reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The six reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all six records.
+The seven reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all seven records.
 
 ## Current recommendations
 
@@ -48,6 +50,7 @@ The six reviewed records have complete boundary assessment rows. This does not m
 | Audit event stream | `remediate_boundary_definition` | Not decided |
 | Stream processing | `remediate_boundary_definition` | Not decided |
 | Message acknowledgement | `remediate_boundary_definition`; ACI technical evidence also requires remediation | Not decided |
+| Transaction authorization | `remediate_boundary_definition`; composite reference represents only two independent publishers | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
@@ -55,6 +58,6 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 621 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 620 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
