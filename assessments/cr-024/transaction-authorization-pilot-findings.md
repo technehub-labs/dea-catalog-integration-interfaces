@@ -6,7 +6,7 @@ This tranche reviews one service-bound interface:
 
 - Interface: `dea:integration-interface-card-payment-network-authorization-clearing-settlement-transaction-authorization`
 - Pinned ISS service: `dea:information-system-service-card-payment-network-authorization-clearing-settlement-transaction-authorization`
-- Exposure relationship: to be verified against the pinned relationship registry before merge.
+- Exposure relationship: `rel:if-0010-exposes`, active in the pinned Integration Interface relationship registry; the pinned ISS service also declares the interface in `exposed_via`.
 
 Immutable baseline:
 - Integration Interface: `814d17c1825abc6c7adbc7f729aef85db91013a3`
