@@ -16,6 +16,7 @@ Every evidence row must retain these pins or explicitly identify a later, separa
 
 ### Publisher authority
 - `first_party_vendor`: publisher is the vendor responsible for the referenced product/service.
+- `project_maintainer`: publisher is the authoritative maintainer or governing foundation for an open-source project, rather than a commercial vendor.
 - `standards_body`: normative or technical material from the standards owner.
 - `secondary`: third-party commentary, marketplace, integration vendor or reseller.
 - `unknown`: publisher identity or authority cannot be established.
