@@ -33,7 +33,7 @@ The six reviewed records are:
 | Boundary-reviewed pilot records | 6 | Representative sample only |
 | Not yet reviewed | 621 | No substantive vendor/boundary review recorded in these pilots |
 | Vendor source rows reviewed | 18 | One row per declared vendor/project reference in the six reviewed records |
-| Source pages unavailable in this pilot | 0 | All 18 cited source pages were retrievable during review; ACI technical ACK/NACK evidence was not publicly located |
+| Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
 The six reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all six records.
