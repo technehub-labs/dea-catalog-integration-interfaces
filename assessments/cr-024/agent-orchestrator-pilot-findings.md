@@ -12,7 +12,7 @@ This tranche reviews the component-bound legacy-anchor interface:
 Immutable baseline:
 
 - Integration Interface: `814d17c1825abc6c7adbc7f729aef85db91013a3`
-- Information System Services: `99ee85017e3b1ae9e77f7d3d3d7cdbcafc8d2`
+- Information System Services: `99ee85017e3b1ae9e77d2f471781791ff942b8c2`
 - Information System Components: `1530a667a9eace490fa3344d9afa32fabfb93e64`
 
 The interface is classified `rpc`, `internal-machine` and `request-response`; it is `active/proposed`. Its description calls it a vendor-neutral internal agentic execution boundary. The pinned component record identifies an active F4 AIComponent, Agent Orchestrator, under the AI Inference Platform. Its parentage and facets establish architectural placement, but not a technical interface contract.
