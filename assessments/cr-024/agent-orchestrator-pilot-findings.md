@@ -21,7 +21,7 @@ The pinned ISC relationship registry contains an active `isc-rel-203` assertion 
 
 ## Vendor evidence findings
 
-### Amazon Web Services — Bedrock Agents
+### Amazon Web Services; Bedrock Agents
 
 AWS documents the `InvokeAgent` operation against an Agents for Amazon Bedrock runtime endpoint. The API uses an agent ID, alias ID and session ID; it supports trace information, action-group return control and response streaming.
 
@@ -29,7 +29,7 @@ A material currency qualification applies: the API reference now identifies this
 
 The source supports a provider-specific managed-agent invocation API. It does not evidence the internal RPC contract of the Agent Orchestrator component.
 
-### Google Cloud — Vertex AI Agent Engine
+### Google Cloud; Vertex AI Agent Engine
 
 Google's client documentation describes managed Agent Engine resource operations, including creation, update and query, together with session operations. Google's REST documentation exposes session management against `reasoningEngines` resources.
 
@@ -37,7 +37,7 @@ The latest Google platform release notes state that Vertex AI is now part of Gem
 
 Google's resource, query and session model is provider-specific. It does not establish the internal RPC protocol or contract of the pinned component.
 
-### Microsoft Azure — AI Foundry Agent Service
+### Microsoft Azure; AI Foundry Agent Service
 
 Microsoft documents multiple agent endpoint protocols: Responses, Activity Protocol, Invocations, A2A and MCP. Hosted-agent invocation and session handling depend on the selected protocol. The Invocations protocol can accept a container-defined JSON body and return JSON, NDJSON, SSE or another content type.
 
