@@ -61,3 +61,18 @@ The report intentionally does not translate ISC `status` into ISS `lifecycle_sta
 ### Documented legacy-anchor exception
 
 The automated source check distinguishes ordinary service exposure declarations from a narrowly scoped legacy-anchor case. At the pinned baseline, `dea:integration-interface-identity-api` is marked as a legacy anchor, is bound to `dea:information-system-service-identity-service`, and has a matching active `dea:exposes` assertion in the pinned Integration Interface relationship registry. The ISS record's own `exposed_via` list does not repeat that anchor. The report records this as `legacy_anchor_registry_only`, not as an ordinary source declaration and not as a new approval. Any other missing service declaration remains a CI failure. This exception preserves the existing legacy anchor while making the source/registry asymmetry visible for governance review.
+
+
+## Independent evidence-review pilots
+
+The following registers are reviewer assessments against the immutable baseline above. They do not amend catalogue records or grant admission.
+
+| Pilot | Interfaces | Evidence registers |
+|---|---:|---|
+| BIN and account-range resolution | 1 | `vendor-source-evidence-pilot.csv`, `interface-boundary-assessment-pilot.csv` |
+| Identity and employee experience | 2 | `vendor-source-evidence-cross-domain-pilot.csv`, `interface-boundary-assessment-cross-domain-pilot.csv` |
+| Audit events and stream processing | 2 | `vendor-source-evidence-event-stream-pilot.csv`, `interface-boundary-assessment-event-stream-pilot.csv`, `event-stream-pilot-findings.md` |
+
+The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
+
+See `coverage-status.md` for the consolidated reviewed/unreviewed population and current exceptions. Recommendations remain separate from owner decisions; issue #12 is the controlling admission decision record.
