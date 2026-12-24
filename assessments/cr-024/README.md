@@ -76,3 +76,8 @@ The following registers are reviewer assessments against the immutable baseline 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
 See `coverage-status.md` for the consolidated reviewed/unreviewed population and current exceptions. Recommendations remain separate from owner decisions; issue #12 is the controlling admission decision record.
+
+
+### Financial message acknowledgement
+
+The Message Acknowledgement Interface pilot reviews SWIFT FIN, ACI Financial Messaging and Finastra Global PAYplus. It distinguishes network-level FIN receipt/validation ACK/NAK from application-level feeder persistence/status responses. The public ACI product overview does not establish an ACK/NACK technical contract. See `vendor-source-evidence-message-acknowledgement-pilot.csv`, `interface-boundary-assessment-message-acknowledgement-pilot.csv` and `message-acknowledgement-pilot-findings.md`. The recommendation is to remediate the boundary definition and obtain further ACI/Finastra evidence; no owner decision or catalogue admission is implied.
