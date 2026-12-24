@@ -72,6 +72,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | BIN and account-range resolution | 1 | `vendor-source-evidence-pilot.csv`, `interface-boundary-assessment-pilot.csv` |
 | Identity and employee experience | 2 | `vendor-source-evidence-cross-domain-pilot.csv`, `interface-boundary-assessment-cross-domain-pilot.csv` |
 | Audit events and stream processing | 2 | `vendor-source-evidence-event-stream-pilot.csv`, `interface-boundary-assessment-event-stream-pilot.csv`, `event-stream-pilot-findings.md` |
+| Card payment transaction authorization | 1 | `vendor-source-evidence-transaction-authorization-pilot.csv`, `interface-boundary-assessment-transaction-authorization-pilot.csv`, `transaction-authorization-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -81,3 +82,7 @@ See `coverage-status.md` for the consolidated reviewed/unreviewed population and
 ### Financial message acknowledgement
 
 The Message Acknowledgement Interface pilot reviews SWIFT FIN, ACI Financial Messaging and Finastra Global PAYplus. It distinguishes network-level FIN receipt/validation ACK/NAK from application-level feeder persistence/status responses. The public ACI product overview does not establish an ACK/NACK technical contract. See `vendor-source-evidence-message-acknowledgement-pilot.csv`, `interface-boundary-assessment-message-acknowledgement-pilot.csv` and `message-acknowledgement-pilot-findings.md`. The recommendation is to remediate the boundary definition and obtain further ACI/Finastra evidence; no owner decision or catalogue admission is implied.
+
+### Card payment transaction authorization
+
+The Transaction Authorization Interface pilot reviews Visa and Mastercard network authorization and their separately documented issuer risk-scoring capabilities. It finds that the three external-reference rows represent only two independent publishers, and that the evidence does not establish one substitutable REST API contract. The recommendation is `remediate_boundary_definition`; no owner decision or catalogue admission is implied. See `vendor-source-evidence-transaction-authorization-pilot.csv`, `interface-boundary-assessment-transaction-authorization-pilot.csv` and `transaction-authorization-pilot-findings.md`.
