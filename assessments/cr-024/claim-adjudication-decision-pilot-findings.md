@@ -21,7 +21,7 @@ The pinned relationship registry contains active `rel:if-0011-exposes` from the 
 
 ## Vendor evidence findings
 
-### Guidewire — PolicyCenter and ClaimCenter
+### Guidewire: PolicyCenter and ClaimCenter
 
 Guidewire's ClaimCenter Cloud API documentation describes RESTful system APIs for caller applications to retrieve claim information and initiate actions within ClaimCenter. The FNOL and adjudication documentation covers claim records, loss details, exposures, service requests and related business flows.
 
@@ -33,7 +33,7 @@ Duck Creek's Claims Management product documentation describes rules-based claim
 
 The public material supports claims management and integration capability. It does not expose the precise Claim Adjudication Decision REST operations, payload schema, decision outcome model or versioned API contract. The public product pages are not evidence of equivalence with Guidewire's ClaimCenter API.
 
-### Sapiens International — ClaimsPro
+### Sapiens International: ClaimsPro
 
 Sapiens describes ClaimsPro as an end-to-end claims management solution with rules-driven workflow, automated assignment, configurable claims rules, initial severity assessment, fraud detection and case management.
 
