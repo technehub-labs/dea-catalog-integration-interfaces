@@ -17,9 +17,10 @@
 | Financial message acknowledgement | 1 | 3 |
 | Card payment transaction authorization | 1 | 3 |
 | 3DS challenge routing | 1 | 3 |
-| **Total** | **8** | **24** |
+| Agent Orchestrator internal interface | 1 | 3 |
+| **Total** | **9** | **27** |
 
-The eight reviewed records are:
+The nine reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -28,19 +29,20 @@ The eight reviewed records are:
 - `dea:integration-interface-financial-messaging-network-messaging-connectivity-message-acknowledgement`
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-transaction-authorization`
 - `dea:integration-interface-payment-processing-platform-payments-3ds-challenge-routing`
+- `dea:integration-interface-agent-orchestrator-internal`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 8 | Representative sample only |
-| Not yet reviewed | 619 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 24 | One row per declared vendor/project reference in the eight reviewed records |
+| Boundary-reviewed pilot records | 9 | Representative sample only |
+| Not yet reviewed | 618 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 27 | One row per declared vendor/project reference in the nine reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The eight reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all eight records.
+The nine reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all eight records.
 
 ## Current recommendations
 
@@ -54,6 +56,7 @@ The eight reviewed records have complete boundary assessment rows. This does not
 | Message acknowledgement | `remediate_boundary_definition`; ACI technical evidence also requires remediation | Not decided |
 | Transaction authorization | `remediate_boundary_definition`; composite reference represents only two independent publishers | Not decided |
 | 3DS challenge routing | `remediate_boundary_definition`; three PSPs support the capability but do not establish one common REST boundary | Not decided |
+| Agent Orchestrator internal interface | `remediate_boundary_definition`; vendor agent runtimes do not establish the component's internal RPC contract | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
@@ -61,6 +64,6 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 619 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 618 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
