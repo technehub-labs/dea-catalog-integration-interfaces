@@ -79,6 +79,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | Usage Record Collection | 1 | `vendor-source-evidence-usage-record-collection-pilot.csv`, `interface-boundary-assessment-usage-record-collection-pilot.csv`, `usage-record-collection-pilot-findings.md` |
 | Alarm Collection | 1 | `vendor-source-evidence-alarm-collection-pilot.csv`, `interface-boundary-assessment-alarm-collection-pilot.csv`, `alarm-collection-pilot-findings.md` |
 | Alarm Correlation | 1 | `vendor-source-evidence-alarm-correlation-pilot.csv`, `interface-boundary-assessment-alarm-correlation-pilot.csv`, `alarm-correlation-pilot-findings.md` |
+| Trouble Ticketing | 1 | `vendor-source-evidence-trouble-ticketing-pilot.csv`, `interface-boundary-assessment-trouble-ticketing-pilot.csv`, `trouble-ticketing-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -122,3 +123,8 @@ The Alarm Collection pilot reviews Ericsson OSS & Network Management, Nokia and 
 ### Alarm Correlation
 
 The Alarm Correlation pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0572-exposes` assertion. Nokia provides the clearest public evidence of REST/RESTCONF fault-management APIs and alarm-correlation rules, although exact endpoints are installation-specific. Ericsson supports near-real-time multivendor event/metric correlation and incident/root-cause analysis; Huawei supports root/correlative alarm rules and open-API integration. The sources substantiate correlation capability but do not establish common API operations, request/response schemas, incident identity or decision semantics. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-alarm-correlation-pilot.csv`, `interface-boundary-assessment-alarm-correlation-pilot.csv` and `alarm-correlation-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
+
+
+### Trouble Ticketing
+
+The Trouble Ticketing pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0576-exposes` assertion. Ericsson documents ticket lifecycle and a REST-based resolution recommender/feedback interface, not a canonical ticket resource API. Nokia documents generic OSS REST and fault-management APIs, but the reviewed material does not substantiate a trouble-ticket entity or lifecycle endpoint. Huawei documents automatic ticket creation and ticket-driven fault-resolution workflows, but not a public API contract. The evidence supports the operational capability, not one shared REST ticket-management API or lifecycle model. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-trouble-ticketing-pilot.csv`, `interface-boundary-assessment-trouble-ticketing-pilot.csv` and `trouble-ticketing-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
