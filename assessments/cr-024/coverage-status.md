@@ -24,9 +24,10 @@
 | Alarm Correlation | 1 | 3 |
 | Trouble Ticketing | 1 | 3 |
 | Customer Impact Notification | 1 | 3 |
-| **Total** | **15** | **45** |
+| Field Dispatch | 1 | 3 |
+| **Total** | **16** | **48** |
 
-The fifteen reviewed records are:
+The sixteen reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -42,19 +43,20 @@ The fifteen reviewed records are:
 - `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-alarm-correlation`
 - `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-trouble-ticketing`
 - `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-customer-impact-notification`
+- `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-field-dispatch`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 15 | Representative sample only |
-| Not yet reviewed | 612 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 45 | One row per declared vendor/project reference in the fifteen reviewed records |
+| Boundary-reviewed pilot records | 16 | Representative sample only |
+| Not yet reviewed | 611 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 48 | One row per declared vendor/project reference in the sixteen reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The fifteen reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all fifteen records.
+The sixteen reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps for all sixteen records.
 
 ## Current recommendations
 
@@ -75,6 +77,7 @@ The fifteen reviewed records have complete boundary assessment rows. This does n
 | Alarm Correlation | `remediate_boundary_definition`; vendor sources support correlation capability but do not establish common REST operations, request/response schemas or incident semantics | Not decided |
 | Trouble Ticketing | `remediate_boundary_definition`; vendor sources support ticketing workflows but do not establish common REST ticket resources, lifecycle transitions or system-of-record rules | Not decided |
 | Customer Impact Notification | `remediate_boundary_definition`; sources do not establish a common external-customer message-topic/event-push contract, recipient model or delivery semantics | Not decided |
+| Field Dispatch | `remediate_boundary_definition`; vendors substantiate field-dispatch capability but not a common REST API, work-item schema or assignment lifecycle | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
@@ -82,6 +85,6 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 612 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 611 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
