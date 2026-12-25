@@ -76,6 +76,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | 3DS challenge routing | 1 | `vendor-source-evidence-3ds-challenge-routing-pilot.csv`, `interface-boundary-assessment-3ds-challenge-routing-pilot.csv`, `3ds-challenge-routing-pilot-findings.md` |
 | Agent Orchestrator internal interface | 1 | `vendor-source-evidence-agent-orchestrator-pilot.csv`, `interface-boundary-assessment-agent-orchestrator-pilot.csv`, `agent-orchestrator-pilot-findings.md` |
 | Claim Adjudication Decision | 1 | `vendor-source-evidence-claim-adjudication-decision-pilot.csv`, `interface-boundary-assessment-claim-adjudication-decision-pilot.csv`, `claim-adjudication-decision-pilot-findings.md` |
+| Usage Record Collection | 1 | `vendor-source-evidence-usage-record-collection-pilot.csv`, `interface-boundary-assessment-usage-record-collection-pilot.csv`, `usage-record-collection-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -104,3 +105,8 @@ The Agent Orchestrator pilot reviews AWS Bedrock Agents, Google Vertex AI Agent 
 ### Claim Adjudication Decision
 
 The Claim Adjudication Decision pilot reviews Guidewire ClaimCenter, Duck Creek Claims and Sapiens ClaimsPro against the bound published ISS contract and active `rel:if-0011-exposes` assertion. The vendors substantiate broad claims adjudication and workflow capability, but the public evidence does not establish a common REST decision operation, outcome schema or authority model. Guidewire provides the strongest operation-level public API evidence; Duck Creek and Sapiens public material remains product/integration-level. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-claim-adjudication-decision-pilot.csv`, `interface-boundary-assessment-claim-adjudication-decision-pilot.csv` and `claim-adjudication-decision-pilot-findings.md`. No catalogue record or approval/lifecycle state was changed.
+
+
+### Usage Record Collection
+
+The Usage Record Collection pilot reviews Amdocs BSS Suite, DigitalRoute MediationZone and MATRIXX against the bound published ISS contract and active `rel:if-0548-exposes` assertion. DigitalRoute provides the clearest public usage collection and mediation evidence; MATRIXX documents post-event usage ingestion and real-time charging; Amdocs supports BSS charging and usage processing at suite level, with older material and no current event-stream API contract. None of the sources establishes the declared interface's event schema, transport, ordering, replay, acknowledgement or delivery semantics, nor that all three products implement one substitutable event-stream boundary. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-usage-record-collection-pilot.csv`, `interface-boundary-assessment-usage-record-collection-pilot.csv` and `usage-record-collection-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
