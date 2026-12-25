@@ -82,6 +82,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | Trouble Ticketing | 1 | `vendor-source-evidence-trouble-ticketing-pilot.csv`, `interface-boundary-assessment-trouble-ticketing-pilot.csv`, `trouble-ticketing-pilot-findings.md` |
 | Customer Impact Notification | 1 | `vendor-source-evidence-customer-impact-notification-pilot.csv`, `interface-boundary-assessment-customer-impact-notification-pilot.csv`, `customer-impact-notification-pilot-findings.md` |
 | Field Dispatch | 1 | `vendor-source-evidence-field-dispatch-pilot.csv`, `interface-boundary-assessment-field-dispatch-pilot.csv`, `field-dispatch-pilot-findings.md` |
+| SLA Assurance | 1 | `vendor-source-evidence-sla-assurance-pilot.csv`, `interface-boundary-assessment-sla-assurance-pilot.csv`, `sla-assurance-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -140,3 +141,8 @@ The Customer Impact Notification pilot reviews Ericsson OSS & Network Management
 ### Field Dispatch
 
 The Field Dispatch pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0574-exposes` assertion. All three sources substantiate telecom field-operations or workforce-dispatch capability: Ericsson field operations and work-order optimisation; Nokia pre/post-dispatch workforce management and smart dispatching; Huawei task, engineer, site and vehicle management. None of the reviewed first-party sources establishes a common REST API, dispatch operations, work-item schema, resource model or assignment lifecycle. The catalogue's claim that the substitutability test passes is therefore not independently substantiated at the technical boundary level. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-field-dispatch-pilot.csv`, `interface-boundary-assessment-field-dispatch-pilot.csv` and `field-dispatch-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
+
+
+### SLA Assurance
+
+The SLA Assurance pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0575-exposes` assertion. Ericsson documents SLA-driven assurance, KPI correlation and API exposure at architecture level; Nokia documents continuous SLA compliance and service-level tests, with REST/RESTCONF OSS APIs but its Service Assurance Agent results exposed through SNMP tables; Huawei documents per-service SLA measurement, exception location, telemetry and northbound API integration. These sources establish SLA assurance capability and partial API integration evidence, but do not establish a common SLA assurance REST resource model, operations, SLO/SLI schema or breach-query contract for internal analysts. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-sla-assurance-pilot.csv`, `interface-boundary-assessment-sla-assurance-pilot.csv` and `sla-assurance-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
