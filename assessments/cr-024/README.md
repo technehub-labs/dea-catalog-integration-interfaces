@@ -81,6 +81,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | Alarm Correlation | 1 | `vendor-source-evidence-alarm-correlation-pilot.csv`, `interface-boundary-assessment-alarm-correlation-pilot.csv`, `alarm-correlation-pilot-findings.md` |
 | Trouble Ticketing | 1 | `vendor-source-evidence-trouble-ticketing-pilot.csv`, `interface-boundary-assessment-trouble-ticketing-pilot.csv`, `trouble-ticketing-pilot-findings.md` |
 | Customer Impact Notification | 1 | `vendor-source-evidence-customer-impact-notification-pilot.csv`, `interface-boundary-assessment-customer-impact-notification-pilot.csv`, `customer-impact-notification-pilot-findings.md` |
+| Field Dispatch | 1 | `vendor-source-evidence-field-dispatch-pilot.csv`, `interface-boundary-assessment-field-dispatch-pilot.csv`, `field-dispatch-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -134,3 +135,8 @@ The Trouble Ticketing pilot reviews Ericsson OSS & Network Management, Nokia and
 ### Customer Impact Notification
 
 The Customer Impact Notification pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0573-exposes` assertion. Ericsson supports subscriber-impact analytics and prioritized provider/service-provider notifications; Nokia documents event/alarm notifications to OSS clients; Huawei supports customer-facing corrective actions through a self-care application. These are adjacent but different recipient classes and notification purposes. The sources do not establish a common external-customer message-topic/event-push contract, customer targeting model, consent/preferences or delivery semantics. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-customer-impact-notification-pilot.csv`, `interface-boundary-assessment-customer-impact-notification-pilot.csv` and `customer-impact-notification-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
+
+
+### Field Dispatch
+
+The Field Dispatch pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0574-exposes` assertion. All three sources substantiate telecom field-operations or workforce-dispatch capability: Ericsson field operations and work-order optimisation; Nokia pre/post-dispatch workforce management and smart dispatching; Huawei task, engineer, site and vehicle management. None of the reviewed first-party sources establishes a common REST API, dispatch operations, work-item schema, resource model or assignment lifecycle. The catalogue's claim that the substitutability test passes is therefore not independently substantiated at the technical boundary level. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-field-dispatch-pilot.csv`, `interface-boundary-assessment-field-dispatch-pilot.csv` and `field-dispatch-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
