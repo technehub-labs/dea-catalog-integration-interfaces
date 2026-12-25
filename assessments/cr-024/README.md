@@ -78,6 +78,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | Claim Adjudication Decision | 1 | `vendor-source-evidence-claim-adjudication-decision-pilot.csv`, `interface-boundary-assessment-claim-adjudication-decision-pilot.csv`, `claim-adjudication-decision-pilot-findings.md` |
 | Usage Record Collection | 1 | `vendor-source-evidence-usage-record-collection-pilot.csv`, `interface-boundary-assessment-usage-record-collection-pilot.csv`, `usage-record-collection-pilot-findings.md` |
 | Alarm Collection | 1 | `vendor-source-evidence-alarm-collection-pilot.csv`, `interface-boundary-assessment-alarm-collection-pilot.csv`, `alarm-collection-pilot-findings.md` |
+| Alarm Correlation | 1 | `vendor-source-evidence-alarm-correlation-pilot.csv`, `interface-boundary-assessment-alarm-correlation-pilot.csv`, `alarm-correlation-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -116,3 +117,8 @@ The Usage Record Collection pilot reviews Amdocs BSS Suite, DigitalRoute Mediati
 ### Alarm Collection
 
 The Alarm Collection pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0571-exposes` assertion. Nokia provides the clearest public northbound protocol evidence (SOAP/XML with MTOSI, plus optional SNMP traps and real-time or batch dispatch); Ericsson documents alarm collection through network nodes or ENM and a heterogeneous alarm-interface landscape; Huawei documents multi-vendor EMS alarm management but not the technical protocol. These sources substantiate broad alarm-management capability, not one common event-stream contract. The records also leave the direction ambiguous between southbound NE/EMS collection and northbound normalized alarm delivery to internal OSS consumers. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-alarm-collection-pilot.csv`, `interface-boundary-assessment-alarm-collection-pilot.csv` and `alarm-collection-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
+
+
+### Alarm Correlation
+
+The Alarm Correlation pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0572-exposes` assertion. Nokia provides the clearest public evidence of REST/RESTCONF fault-management APIs and alarm-correlation rules, although exact endpoints are installation-specific. Ericsson supports near-real-time multivendor event/metric correlation and incident/root-cause analysis; Huawei supports root/correlative alarm rules and open-API integration. The sources substantiate correlation capability but do not establish common API operations, request/response schemas, incident identity or decision semantics. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-alarm-correlation-pilot.csv`, `interface-boundary-assessment-alarm-correlation-pilot.csv` and `alarm-correlation-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
