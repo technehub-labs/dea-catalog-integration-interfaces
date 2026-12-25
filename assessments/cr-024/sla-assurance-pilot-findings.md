@@ -26,7 +26,7 @@ The provider-consumer direction can reasonably be read as an internal analyst qu
 Ericsson's OSS discussion describes SLA-driven service assurance: monitoring whether a service meets contracted quality, correlating monitoring KPIs with a Network Slice Instance, reacting to SLA non-compliance and exposing the relevant capabilities through APIs. Its dependable-networks material distinguishes SLA, SLO and SLI and explains the relationship between contractual commitments and measurable indicators.
 
 Sources:
-- [Using OSS to catalyze network value – Ericsson and Vodafone](https://www.ericsson.com/en/blog/2022/11/catalyze-5g-network-value-oss)
+- [Using OSS to catalyze network value: Ericsson and Vodafone](https://www.ericsson.com/en/blog/2022/11/catalyze-5g-network-value-oss)
 - [Achieving network dependability: the path forward](https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/dependable-networks)
 
 This supports SLA-aware assurance capability and an API-exposure direction. It does not identify the declared ERO-FM-004 API, REST resources, operations, schemas, authentication, query semantics or breach-state model for internal analysts.
