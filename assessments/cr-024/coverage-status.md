@@ -26,7 +26,8 @@
 | Customer Impact Notification | 1 | 3 |
 | Field Dispatch | 1 | 3 |
 | SLA Assurance | 1 | 3 |
-| **Total** | **17** | **51** |
+| Capacity Reporting | 1 | 3 |
+| **Total** | **18** | **54** |
 
 The seventeen reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
@@ -46,19 +47,20 @@ The seventeen reviewed records are:
 - `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-customer-impact-notification`
 - `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-field-dispatch`
 - `dea:integration-interface-telecom-operations-support-system-oss-fault-management-service-assurance-sla-assurance`
+- `dea:integration-interface-telecom-operations-support-system-oss-network-inventory-topology-capacity-reporting`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 17 | Representative sample only |
-| Not yet reviewed | 610 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 51 | One row per declared vendor/project reference in the seventeen reviewed records |
+| Boundary-reviewed pilot records | 18 | Representative sample only |
+| Not yet reviewed | 609 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 54 | One row per declared vendor/project reference in the eighteen reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The seventeen reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the seventeen reviewed records.
+The eighteen reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the eighteen reviewed records.
 
 ## Current recommendations
 
@@ -81,6 +83,7 @@ The seventeen reviewed records have complete boundary assessment rows. This does
 | Customer Impact Notification | `remediate_boundary_definition`; sources do not establish a common external-customer message-topic/event-push contract, recipient model or delivery semantics | Not decided |
 | Field Dispatch | `remediate_boundary_definition`; vendors substantiate field-dispatch capability but not a common REST API, work-item schema or assignment lifecycle | Not decided |
 | SLA Assurance | `remediate_boundary_definition`; vendors substantiate SLA assurance capability and partial API integration, but not a common SLA assurance REST resource model, operations, SLO/SLI schema or breach-query contract | Not decided |
+| Capacity Reporting | `remediate_boundary_definition`; vendors substantiate capacity analytics and reporting capabilities but not a common regional batch file-transfer contract or report schema | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
