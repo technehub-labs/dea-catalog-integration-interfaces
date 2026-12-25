@@ -77,6 +77,7 @@ The following registers are reviewer assessments against the immutable baseline 
 | Agent Orchestrator internal interface | 1 | `vendor-source-evidence-agent-orchestrator-pilot.csv`, `interface-boundary-assessment-agent-orchestrator-pilot.csv`, `agent-orchestrator-pilot-findings.md` |
 | Claim Adjudication Decision | 1 | `vendor-source-evidence-claim-adjudication-decision-pilot.csv`, `interface-boundary-assessment-claim-adjudication-decision-pilot.csv`, `claim-adjudication-decision-pilot-findings.md` |
 | Usage Record Collection | 1 | `vendor-source-evidence-usage-record-collection-pilot.csv`, `interface-boundary-assessment-usage-record-collection-pilot.csv`, `usage-record-collection-pilot-findings.md` |
+| Alarm Collection | 1 | `vendor-source-evidence-alarm-collection-pilot.csv`, `interface-boundary-assessment-alarm-collection-pilot.csv`, `alarm-collection-pilot-findings.md` |
 
 The event-stream pilot also extends the publisher-authority vocabulary with `project_maintainer`, so Apache Kafka project documentation is not misclassified as commercial-vendor documentation.
 
@@ -110,3 +111,8 @@ The Claim Adjudication Decision pilot reviews Guidewire ClaimCenter, Duck Creek 
 ### Usage Record Collection
 
 The Usage Record Collection pilot reviews Amdocs BSS Suite, DigitalRoute MediationZone and MATRIXX against the bound published ISS contract and active `rel:if-0548-exposes` assertion. DigitalRoute provides the clearest public usage collection and mediation evidence; MATRIXX documents post-event usage ingestion and real-time charging; Amdocs supports BSS charging and usage processing at suite level, with older material and no current event-stream API contract. None of the sources establishes the declared interface's event schema, transport, ordering, replay, acknowledgement or delivery semantics, nor that all three products implement one substitutable event-stream boundary. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-usage-record-collection-pilot.csv`, `interface-boundary-assessment-usage-record-collection-pilot.csv` and `usage-record-collection-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
+
+
+### Alarm Collection
+
+The Alarm Collection pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the bound published ISS contract and active `rel:if-0571-exposes` assertion. Nokia provides the clearest public northbound protocol evidence (SOAP/XML with MTOSI, plus optional SNMP traps and real-time or batch dispatch); Ericsson documents alarm collection through network nodes or ENM and a heterogeneous alarm-interface landscape; Huawei documents multi-vendor EMS alarm management but not the technical protocol. These sources substantiate broad alarm-management capability, not one common event-stream contract. The records also leave the direction ambiguous between southbound NE/EMS collection and northbound normalized alarm delivery to internal OSS consumers. The recommendation is `remediate_boundary_definition`; see `vendor-source-evidence-alarm-collection-pilot.csv`, `interface-boundary-assessment-alarm-collection-pilot.csv` and `alarm-collection-pilot-findings.md`. No source catalogue record or approval/lifecycle state was changed.
