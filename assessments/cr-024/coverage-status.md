@@ -62,7 +62,7 @@ The twenty-one reviewed records are:
 | Population records | 627 | Immutable baseline |
 | Boundary-reviewed pilot records | 21 | Representative sample only |
 | Not yet reviewed | 606 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 63 | One row per declared vendor/project reference in the twenty reviewed records |
+| Vendor source rows reviewed | 63 | One row per declared vendor/project reference in the twenty-one reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
