@@ -59,6 +59,7 @@ The twenty-four reviewed records are:
 - `dea:integration-interface-telecom-operations-support-system-oss-network-inventory-topology-resource-inventory`
 - `dea:integration-interface-telecom-operations-support-system-oss-network-inventory-topology-resource-lifecycle`
 - `dea:integration-interface-telecom-operations-support-system-oss-network-inventory-topology-topology-discovery-modeling`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-chargeback-representment`
 
 ## Coverage status
 
@@ -67,11 +68,11 @@ The twenty-four reviewed records are:
 | Population records | 627 | Immutable baseline |
 | Boundary-reviewed pilot records | 24 | Representative sample only |
 | Not yet reviewed | 603 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 72 | One row per declared vendor/project reference in the twenty-three reviewed records |
+| Vendor source rows reviewed | 72 | One row per declared vendor/project reference in the twenty-four reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The twenty-four reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-three reviewed records.
+The twenty-four reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-four reviewed records.
 
 ## Current recommendations
 
