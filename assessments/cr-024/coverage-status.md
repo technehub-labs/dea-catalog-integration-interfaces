@@ -64,7 +64,8 @@ The twenty-eight reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-chargeback-representment`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-network-quality-analytics`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-aggregation-reporting`
-- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`\n- `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-counter-collection`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`
+- `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-counter-collection`
 
 ## Coverage status
 
@@ -109,7 +110,8 @@ The twenty-eight reviewed records have complete boundary assessment rows. This d
 | Chargeback & Representment | `remediate_boundary_definition`; the composite Card Networks reference duplicates Visa and Mastercard, and public evidence does not establish one common REST case-management boundary | Not decided |
 | Network Quality Analytics | `remediate_boundary_definition`; vendors corroborate performance analytics and KPI trends, but do not establish a common analyst-facing REST query/report contract | Not decided |
 | Performance Aggregation & Reporting | `remediate_boundary_definition`; vendors corroborate reporting and aggregation capability, but not a common batch file-transfer contract, report schema or delivery/reconciliation semantics | Not decided |
-| Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |\n| Performance Counter Collection | `remediate_boundary_definition`; vendors corroborate counter collection, but the evidence does not establish one common event-stream contract or disambiguate collection from internal publication | Not decided |
+| Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |
+| Performance Counter Collection | `remediate_boundary_definition`; vendors corroborate counter collection, but the evidence does not establish one common event-stream contract or disambiguate collection from internal publication | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
