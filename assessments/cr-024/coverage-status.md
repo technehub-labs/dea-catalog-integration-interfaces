@@ -33,9 +33,10 @@
 | Resource Lifecycle | 1 | 3 |
 | Topology Discovery & Modeling | 1 | 3 |
 | Chargeback & Representment | 1 | 3 |
-| **Total** | **24** | **72** |
+| Clearing File Exchange | 1 | 3 |
+| **Total** | **25** | **75** |
 
-The twenty-four reviewed records are:
+The twenty-five reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -60,19 +61,20 @@ The twenty-four reviewed records are:
 - `dea:integration-interface-telecom-operations-support-system-oss-network-inventory-topology-resource-lifecycle`
 - `dea:integration-interface-telecom-operations-support-system-oss-network-inventory-topology-topology-discovery-modeling`
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-chargeback-representment`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 24 | Representative sample only |
-| Not yet reviewed | 603 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 72 | One row per declared vendor/project reference in the twenty-four reviewed records |
+| Boundary-reviewed pilot records | 25 | Representative sample only |
+| Not yet reviewed | 602 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 75 | One row per declared vendor/project reference in the twenty-five reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The twenty-four reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-four reviewed records.
+The twenty-five reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-four reviewed records.
 
 ## Current recommendations
 
@@ -102,6 +104,7 @@ The twenty-four reviewed records have complete boundary assessment rows. This do
 | Resource Lifecycle | `remediate_boundary_definition`; vendors substantiate lifecycle capabilities across inventory resources, services and VNFs/CNFs, but not a common resource lifecycle REST contract, state model or transition authority | Not decided |
 | Topology Discovery & Modeling | `remediate_boundary_definition`; vendors corroborate topology discovery and modelling, but not the declared common batch file-transfer exchange, schema or delivery semantics | Not decided |
 | Chargeback & Representment | `remediate_boundary_definition`; the composite Card Networks reference duplicates Visa and Mastercard, and public evidence does not establish one common REST case-management boundary | Not decided |
+| Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
