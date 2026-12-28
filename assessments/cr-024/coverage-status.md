@@ -35,9 +35,9 @@
 | Chargeback & Representment | 1 | 3 |
 | Network Quality Analytics | 1 | 3 |
 | Performance Aggregation & Reporting | 1 | 3 |
-| **Total** | **28** | **84** |
+| **Total** | **29** | **87** |
 
-The twenty-eight reviewed records are:
+The twenty-nine reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -66,19 +66,20 @@ The twenty-eight reviewed records are:
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-aggregation-reporting`
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-counter-collection`
+- `dea:integration-interface-telecom-operations-support-system-oss-performance-management-service-kpi-dashboard`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 28 | Representative sample only |
-| Not yet reviewed | 599 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 84 | One row per declared vendor/project reference in the twenty-eight reviewed records |
+| Boundary-reviewed pilot records | 29 | Representative sample only |
+| Not yet reviewed | 598 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 87 | One row per declared vendor/project reference in the twenty-eight reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The twenty-eight reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-eight reviewed records.
+The twenty-nine reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-eight reviewed records.
 
 ## Current recommendations
 
@@ -112,6 +113,7 @@ The twenty-eight reviewed records have complete boundary assessment rows. This d
 | Performance Aggregation & Reporting | `remediate_boundary_definition`; vendors corroborate reporting and aggregation capability, but not a common batch file-transfer contract, report schema or delivery/reconciliation semantics | Not decided |
 | Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |
 | Performance Counter Collection | `remediate_boundary_definition`; vendors corroborate counter collection, but the evidence does not establish one common event-stream contract or disambiguate collection from internal publication | Not decided |
+| Service KPI Dashboard | `remediate_boundary_definition`; vendors corroborate KPI dashboards/reporting, but the evidence does not establish a common REST contract or whether the API serves KPI data, dashboard definitions or a hosted UI | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
