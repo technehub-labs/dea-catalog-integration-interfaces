@@ -35,6 +35,9 @@
 | Chargeback & Representment | 1 | 3 |
 | Network Quality Analytics | 1 | 3 |
 | Performance Aggregation & Reporting | 1 | 3 |
+| Clearing File Exchange | 1 | 3 |
+| Performance Counter Collection | 1 | 3 |
+| Service KPI Dashboard | 1 | 3 |
 | **Total** | **29** | **87** |
 
 The twenty-nine reviewed records are:
@@ -75,11 +78,11 @@ The twenty-nine reviewed records are:
 | Population records | 627 | Immutable baseline |
 | Boundary-reviewed pilot records | 29 | Representative sample only |
 | Not yet reviewed | 598 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 87 | One row per declared vendor/project reference in the twenty-eight reviewed records |
+| Vendor source rows reviewed | 87 | One row per declared vendor/project reference in the twenty-nine reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The twenty-nine reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-eight reviewed records.
+The twenty-nine reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-nine reviewed records.
 
 ## Current recommendations
 
