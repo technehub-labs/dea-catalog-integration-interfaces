@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: a13da34a3d541a91e585419fe63a03bdffb6c4e0)
 successfully downloaded text file (SHA: e272220db94fec50a0b1ebf05fba3d49fc8a9a27)
 successfully downloaded text file (SHA: b8891e712246ef984ea35a931699282b2e06e611)
 successfully downloaded text file (SHA: 8e4ccbb097b59362f942df9cd943cff70879a3c8)
@@ -44,9 +45,10 @@ successfully downloaded text file (SHA: 8e4ccbb097b59362f942df9cd943cff70879a3c8
 | Card payment network Tranche 1 batch: dispute case management, interchange & scheme fee calculation, network settlement obligation, settlement reconciliation | 4 | 12 |
 | Payment processing platform Tranche 1 batch 2: payment intent, refund, payment webhook, payment retry, transaction tax, payment fraud scoring | 6 | 18 |
 | Payment processing platform Tranche 1 batch 3: bank debit, card tokenization charge, payment reconciliation, payment reporting, checkout order, payment capture | 6 | 18 |
-| **Total** | **45** | **135** |
+| Payment processing platform Tranche 1 batch 4: express checkout, wallet, buyer risk assessment, dispute resolution, mass payout, platform ledger | 6 | 18 |
+| **Total** | **51** | **153** |
 
-The forty-five reviewed records are:
+The fifty-one reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -92,20 +94,26 @@ The forty-five reviewed records are:
 - `dea:integration-interface-payment-processing-platform-payments-payment-reporting`
 - `dea:integration-interface-payment-processing-platform-checkout-wallet-checkout-order`
 - `dea:integration-interface-payment-processing-platform-checkout-wallet-payment-capture`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-express-checkout`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-wallet`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-buyer-risk-assessment`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-dispute-resolution`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-mass-payout`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-platform-ledger`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 45 | 29 pilot records + 16 Tranche 1 batch records |
-| Not yet reviewed | 582 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 135 | One row per declared vendor/project reference in the forty-five reviewed records |
+| Boundary-reviewed records | 51 | 29 pilot records + 22 Tranche 1 batch records |
+| Not yet reviewed | 576 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 153 | One row per declared vendor/project reference in the fifty-one reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 2 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The forty-five reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the forty-five reviewed records.
+The fifty-one reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the fifty-one reviewed records.
 
 ## Current recommendations
 
@@ -156,6 +164,12 @@ The forty-five reviewed records have complete boundary assessment rows. This doe
 | Payment Reporting | `remediate_boundary_definition`; reporting corroborated at all three vendors and PayPal SFTP reports match the declared kind, but catalogs, schemas and delivery channels are vendor-specific | Not decided |
 | Checkout Order | `remediate_boundary_definition`; PayPal Orders, Stripe Checkout Sessions and Adyen payment sessions are different boundary shapes with different UI responsibility splits | Not decided |
 | Payment Capture | `remediate_boundary_definition`; capture corroborated at all three vendors but timing models, captured-object identity and notification behavior differ | Not decided |
+| Express Checkout | `remediate_boundary_definition`; evidenced as vendor UI components/SDKs (PayPal Checkout buttons, Stripe Express Checkout Element, Adyen express buttons), not the declared REST boundary | Not decided |
+| Wallet | `remediate_boundary_definition`; wallets exist as payment methods inside each vendors checkout, not as a standalone wallet resource API matching the declaration | Not decided |
+| Buyer Risk Assessment | `remediate_boundary_definition`; risk capability is embedded in payment flows/products with no standalone analyst assessment API; evidence overlaps payment fraud scoring | Not decided |
+| Dispute Resolution | `remediate_boundary_definition`; real dispute-management APIs at all three vendors, but declared external-partner direction conflicts with the customer-initiated dispute model | Not decided |
+| Mass Payout | `remediate_boundary_definition`; batch payout capability corroborated through REST APIs (PayPal Payouts v1, Stripe Payouts, Adyen Payouts), not the declared file-transfer kind | Not decided |
+| Platform Ledger | `remediate_boundary_definition`; three different ledger models (PayPal balance reports, Stripe Balance Transactions, Adyen balance accounts) with no common ledger boundary | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots or the Tranche 1 batch.
 
@@ -163,11 +177,11 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 582 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 576 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is in progress: the card-payment-network class is now fully reviewed (8/8); payment-processing-platform (13/29 reviewed) and financial-messaging-network (1/12 reviewed) remain. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is in progress: the card-payment-network class is now fully reviewed (8/8); payment-processing-platform (19/29 reviewed) and financial-messaging-network (1/12 reviewed) remain. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.

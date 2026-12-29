@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: b75aeccfb0c3ab244c7b2d9b1bc2cfae19873801)
 successfully downloaded text file (SHA: 6a55e9eea1bd012f361209e265b9fed59eb8b9c1)
 successfully downloaded text file (SHA: 1e42ff82da081927087707efb7d3ec3f8b0ecd45)
 successfully downloaded text file (SHA: 06e6c4a7e7320c1a68b539c9274ce4d8a2b9608b)
@@ -224,3 +225,8 @@ Six payment-processing-platform records reviewed (payment intent, refund, paymen
 ### Tranche 1 batch 3: payment-processing-platform (2026-12-29)
 
 Six further payment-processing-platform records reviewed (bank debit, card tokenization charge, payment reconciliation, payment reporting, checkout order, payment capture); see `vendor-source-evidence-t1-payment-processing-batch3.csv`, `interface-boundary-assessment-t1-payment-processing-batch3.csv` and `t1-payment-processing-batch3-findings.md`. Findings include a second unsupported PayPal capability claim (bank debit), the PMT-009 identifier collision spanning three reviewed records, and the closest match yet to a declared file-transfer/batch kind (PayPal SFTP reports). No catalogue record or approval/lifecycle state was changed.
+
+
+### Tranche 1 batch 4: payment-processing-platform checkout-wallet (2026-12-29)
+
+Six checkout-wallet records reviewed (express checkout, wallet, buyer risk assessment, dispute resolution, mass payout, platform ledger); see `vendor-source-evidence-t1-payment-processing-batch4.csv`, `interface-boundary-assessment-t1-payment-processing-batch4.csv` and `t1-payment-processing-batch4-findings.md`. Findings include the CHK-004 identifier collision across three records, repeated declared-kind mismatches (UI components vs REST, API batch vs file-transfer), strong dispute-API corroboration with a direction mismatch, and three distinct ledger models. No catalogue record or approval/lifecycle state was changed.
