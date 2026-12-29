@@ -47,7 +47,8 @@
 | Financial messaging network Tranche 1 batch 7: BIC directory, duplicate message detection, ISO 20022 message processing, message traffic reporting, messaging relationship authorization, MT customer credit transfer | 6 | 18 |
 | Financial messaging network Tranche 1 batch 8: network governance reporting, sanctions screening, standards-level message validation, store-and-forward message, transaction monitoring exception | 5 | 15 |
 | Core banking Tranche 2 batch 9: account opening, account statement generation, balance & interest enquiry, cheque clearing, dormancy & escheatment, end-of-day batch processing | 6 | 18 |
-| **Total** | **78** | **234** |
+| Core banking Tranche 2 batch 10: general ledger interface, interest accrual & capitalization, regulatory reporting extraction, standing order & scheduled transfer, teller cash management, transaction posting | 6 | 18 |
+| **Total** | **84** | **252** |
 
 The seventy-eight reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
@@ -128,21 +129,27 @@ The seventy-eight reviewed records are:
 - `dea:integration-interface-core-banking-system-customer-deposit-accounts-cheque-clearing`
 - `dea:integration-interface-core-banking-system-customer-deposit-accounts-dormancy-escheatment`
 - `dea:integration-interface-core-banking-system-customer-deposit-accounts-end-of-day-batch-processing`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-general-ledger-interface`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-interest-accrual-capitalization`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-regulatory-reporting-extraction`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-standing-order-scheduled-transfer`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-teller-cash-management`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-transaction-posting`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 78 | 29 pilot records + 43 Tranche 1 batch records + 6 Tranche 2 batch records |
-| Not yet reviewed | 549 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 234 | One row per declared vendor/project reference in the seventy-eight reviewed records |
+| Boundary-reviewed records | 84 | 29 pilot records + 43 Tranche 1 batch records + 12 Tranche 2 batch records |
+| Not yet reviewed | 543 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 252 | One row per declared vendor/project reference in the eighty-four reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
-| Reference-currency completion notices not located (Tranche 2 batch 9) | 1 | Finastra announced the Universal Banking acquisition on 2026-06-19; no first-party completion notice was located, so current ownership is not inferred |
+| Reference-currency completion notices not located (Tranche 2 batches 9-10) | 1 | Finastra announced the Universal Banking acquisition on 2026-06-19; no first-party completion notice was located, so current ownership is not inferred; the same limitation applies to batch 9 and batch 10 Finastra rows |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The seventy-eight reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the seventy-eight reviewed records.
+The eighty-four reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the eighty-four reviewed records.
 
 ## Current recommendations
 
@@ -221,11 +228,17 @@ The seventy-eight reviewed records have complete boundary assessment rows. This 
 | Store-and-Forward Message | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT/ACI store-and-forward evidence contradicts the declared REST pattern, Finastra is unsupported, and MSG-006 is shared with two other records | Not decided |
 | Transaction Monitoring Exception | `remediate_boundary_definition`; alerts, anomaly analysis and dated exception-queue evidence do not establish a common internal-analyst REST exception resource or case workflow | Not decided |
 | Account Opening | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos has a narrow exact POST Create Account example, but Finastra/FIS reference mapping and ownership currency are unresolved and no common account-opening contract is established | Not decided |
-| Account Statement Generation | `remediate_vendor_evidence` and `remediate_boundary_definition`; statement evidence is heterogeneous and no external-customer batch file contract is established; CDA-005 is shared with Interest Accrual & Capitalization | Not decided |
+| Account Statement Generation | `remediate_vendor_evidence` and `remediate_boundary_definition`; statement evidence is heterogeneous and no external-customer batch file contract is established; CDA-005 is confirmed shared with Interest Accrual & Capitalization across two reviewed records and requires class-wide identifier remediation | Not decided |
 | Balance & Interest Enquiry | `remediate_vendor_evidence` and `remediate_boundary_definition`; separate balance/arrangement APIs, a third-party balance integration and product-specific interest calculation do not establish one combined external-customer REST operation | Not decided |
 | Cheque Clearing | `remediate_vendor_evidence` and `remediate_boundary_definition`; branch APIs, a third-party cheque app and image item processing are adjacent capabilities, not the declared incoming internal-application clearing-file boundary | Not decided |
 | Dormancy & Escheatment | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos lacks escheatment/batch-file evidence, Finastra is unsupported, and dated FIS Profile material does not establish the declared activation/escheatment contract | Not decided |
-| End-of-Day Batch Processing | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos service metadata and a dated FIS benchmark do not establish a file interface, Finastra is unsupported, and no common EOD job/file contract exists | Not decided |
+| End-of-Day Batch Processing | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos service metadata and a dated FIS benchmark do not establish a file interface, Finastra is unsupported, and no common EOD job/file contract exists; the pinned ISS EOY/COB wording also conflicts with EOD terminology | Not decided |
+| General Ledger Interface | `remediate_vendor_evidence` and `remediate_boundary_definition`; API, real-time GL and user-defined interface-table evidence do not establish the declared internal-application batch file contract | Not decided |
+| Interest Accrual & Capitalization | `remediate_vendor_evidence` and `remediate_boundary_definition`; API/event and product-configuration evidence do not establish a common batch file; CDA-005 is shared with Account Statement Generation | Not decided |
+| Regulatory Reporting Extraction | `remediate_vendor_evidence` and `remediate_boundary_definition`; analytics and reporting capabilities do not establish a common internal-analyst regulatory dataset extract | Not decided |
+| Standing Order & Scheduled Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; standing-instruction APIs and automatic transfers conflict with the declared file-transfer/batch boundary and no common instruction file is established | Not decided |
+| Teller Cash Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; teller transaction and cash-device capabilities do not establish a common REST cash-position/denomination contract | Not decided |
+| Transaction Posting | `remediate_vendor_evidence` and `remediate_boundary_definition`; debit/credit posting is corroborated but combined overdraft checking, mixed-consumer direction and common REST semantics are not established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots or the Tranche 1 batch.
 
@@ -233,11 +246,11 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 549 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 543 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 6/46 with 40 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 12/46 with 34 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
