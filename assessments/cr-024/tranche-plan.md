@@ -1,0 +1,54 @@
+# CR-024 evidence-review tranche program
+
+## Status and authority
+
+Program plan and tracking artifact for the issue #16 independent evidence review. It does not amend catalogue records, grant admission, or substitute reviewer recommendations for the accountable owner's decision under issue #12. No bulk promotion of `proposed` to `approved` is permitted at any point in this program.
+
+- Interface population baseline: `814d17c1825abc6c7adbc7f729aef85db91013a3`
+- ISS source pin: `99ee85017e3b1ae9e77d2f471781791ff942b8c2`
+- ISC source pin: `1530a667a9eace490fa3344d9afa32fabfb93e64`
+- Method and controlled vocabularies: `evidence-review-methodology.md`
+- Per-record assignment and status: `tranche-register.csv` (627 rows, one per interface record)
+- Consolidated coverage: `coverage-status.md`
+
+## Tranches
+
+The 627 records are grouped into 10 tranches by business domain. Tranches are executed in order; large tranches (T5, T7) are expected to span multiple batches.
+
+| Tranche | Domain | System classes | Records | Reviewed to date | Remaining |
+|---|---|---|---:|---:|---:|
+| T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 10 | 39 |
+| T2 | Core banking | `core-banking-system` | 46 | 0 | 46 |
+| T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 17 | 34 |
+| T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 0 | 42 |
+| T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 0 | 98 |
+| T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 0 | 56 |
+| T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 0 | 93 |
+| T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 1 | 47 |
+| T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
+| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
+
+Reviewed-to-date includes the 29 pilot records and the first Tranche 1 batch (4 card-payment-network records, reviewed 2026-12-29).
+
+## Batch execution protocol
+
+Each batch produces, under `assessments/cr-024/`:
+
+1. A vendor-source evidence register, one row per declared vendor/project reference (`vendor-source-evidence-<batch>.csv`), assessing publisher authority, currency, claim coverage and vendor independence per the methodology.
+2. An interface-boundary assessment register, one row per interface (`interface-boundary-assessment-<batch>.csv`), covering direction, protocol, contract evidence, boundary identity, corroboration, distinct publisher count and material gaps.
+3. A findings document (`<batch>-findings.md`) recording cross-cutting findings, per-record notes and explicit unresolved evidence.
+4. Updates to `coverage-status.md` and `tranche-register.csv` (review status values: `reviewed_pilot`, `reviewed_tranche_N`, `not_reviewed`).
+
+Rules:
+
+- Every row cites the immutable baseline pins above; any later baseline must be separately qualified.
+- Evidence is assessed against the exact declared vendor/product identifier; composite references never count as an additional independent publisher.
+- Unretrievable or unpublished first-party evidence is recorded as `unavailable` with the limitation stated; it is never inferred.
+- Recommendations use the controlled vocabulary only and remain separate from owner decisions. No catalogue `lifecycle_status` or `governance.approval_status` value is changed by assessment work.
+- Each batch is submitted as a pull request for maintainer review; catalogue CI must remain green.
+
+## Current status
+
+- **T1 (in progress):** card-payment-network class fully reviewed (8/8, including this batch's 4 records). Remaining in T1: payment-processing-platform 28 unreviewed (1 piloted) and financial-messaging-network 11 unreviewed (1 piloted).
+- **T2-T10:** not started; per-record status in `tranche-register.csv`.
+- Next batch: T1 payment-processing-platform records, then financial-messaging-network, then T2.

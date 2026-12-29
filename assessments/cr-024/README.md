@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 06e6c4a7e7320c1a68b539c9274ce4d8a2b9608b)
 # CR-024 record-population reconciliation
 
 ## Scope and authority
@@ -206,3 +207,8 @@ The Performance Counter Collection Interface pilot reviews Ericsson OSS & Networ
 ### Service KPI Dashboard
 
 The Service KPI Dashboard Interface pilot reviews Ericsson OSS & Network Management, Nokia and Huawei against the pinned published ISS offering and active `rel:if-0586-exposes` assertion. All three corroborate KPI monitoring and reporting, but their documented product surfaces differ: Ericsson describes KPI retrieval and reporting; Nokia documents an operator-facing dashboard with service KPI drill-down and refresh behaviour; Huawei documents KPI dashboard presentation and RESTful northbound APIs for network performance monitoring. The reviewed evidence does not establish one shared REST API contract or clarify whether the interface returns KPI data, dashboard definitions or a hosted dashboard surface. Recommendation: `remediate_boundary_definition`. See `vendor-source-evidence-service-kpi-dashboard-pilot.csv`, `interface-boundary-assessment-service-kpi-dashboard-pilot.csv` and `service-kpi-dashboard-pilot-findings.md`. No source catalogue record or lifecycle/approval/relationship was changed.
+
+
+## Tranche-based evidence review (from 2026-12-29)
+
+The CR-024 independent evidence review now runs in 10 domain tranches covering all 627 records. See `tranche-plan.md` for the program, `tranche-register.csv` for per-record tranche assignment and review status, and `coverage-status.md` for consolidated coverage. The first batch under this program reviews the four remaining card-payment-network records (dispute case management, interchange & scheme fee calculation, network settlement obligation, settlement reconciliation); see `vendor-source-evidence-t1-card-payment-network.csv`, `interface-boundary-assessment-t1-card-payment-network.csv` and `t1-card-payment-network-findings.md`. Recommendations remain separate from owner decisions; no catalogue record or approval/lifecycle state was changed.

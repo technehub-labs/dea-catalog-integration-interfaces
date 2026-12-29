@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 8e4ccbb097b59362f942df9cd943cff70879a3c8)
 # CR-024 independent evidence-review coverage
 
 ## Baseline and scope
@@ -38,9 +39,10 @@
 | Clearing File Exchange | 1 | 3 |
 | Performance Counter Collection | 1 | 3 |
 | Service KPI Dashboard | 1 | 3 |
-| **Total** | **29** | **87** |
+| Card payment network Tranche 1 batch: dispute case management, interchange & scheme fee calculation, network settlement obligation, settlement reconciliation | 4 | 12 |
+| **Total** | **33** | **99** |
 
-The twenty-nine reviewed records are:
+The thirty-three reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -70,19 +72,24 @@ The twenty-nine reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-counter-collection`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-service-kpi-dashboard`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-dispute-case-management`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-interchange-scheme-fee-calculation`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-network-settlement-obligation`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-settlement-reconciliation`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 29 | Representative sample only |
-| Not yet reviewed | 598 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 87 | One row per declared vendor/project reference in the twenty-nine reviewed records |
+| Boundary-reviewed records | 33 | 29 pilot records + 4 Tranche 1 batch records |
+| Not yet reviewed | 594 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 99 | One row per declared vendor/project reference in the thirty-three reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
+| Source pages unavailable / not publicly located (Tranche 1 batch) | 2 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The twenty-nine reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-nine reviewed records.
+The thirty-three reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the thirty-three reviewed records.
 
 ## Current recommendations
 
@@ -117,13 +124,22 @@ The twenty-nine reviewed records have complete boundary assessment rows. This do
 | Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |
 | Performance Counter Collection | `remediate_boundary_definition`; vendors corroborate counter collection, but the evidence does not establish one common event-stream contract or disambiguate collection from internal publication | Not decided |
 | Service KPI Dashboard | `remediate_boundary_definition`; vendors corroborate KPI dashboards/reporting, but the evidence does not establish a common REST contract or whether the API serves KPI data, dashboard definitions or a hosted UI | Not decided |
+| Dispute Case Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; VROL and Mastercom are distinct dispute platforms/APIs and no common case-management contract is established; composite reference represents only two independent publishers | Not decided |
+| Interchange & Scheme Fee Calculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; published region-specific rate tables do not establish a common batch file-transfer calculation contract | Not decided |
+| Network Settlement Obligation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Visa VSS documentation is member-confidential (dated secondary copy only) and Mastercard GCMS material describes network-internal settlement, not a common external-partner file boundary | Not decided |
+| Settlement Reconciliation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Visa first-party public reconciliation evidence not located and Mastercard evidence is product-specific (GCMS IPM acknowledgements, Mastercard Send CSV reports) | Not decided |
 
-Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
+Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots or the Tranche 1 batch.
 
 ## Admission posture
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 600 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 594 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
+
+
+## Tranche program (from 2026-12-29)
+
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is in progress: the card-payment-network class is now fully reviewed (8/8); payment-processing-platform (1/29 reviewed) and financial-messaging-network (1/12 reviewed) remain. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
