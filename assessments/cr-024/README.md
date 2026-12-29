@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 6a55e9eea1bd012f361209e265b9fed59eb8b9c1)
 successfully downloaded text file (SHA: 1e42ff82da081927087707efb7d3ec3f8b0ecd45)
 successfully downloaded text file (SHA: 06e6c4a7e7320c1a68b539c9274ce4d8a2b9608b)
 # CR-024 record-population reconciliation
@@ -218,3 +219,8 @@ The CR-024 independent evidence review now runs in 10 domain tranches covering a
 ### Tranche 1 batch 2: payment-processing-platform (2026-12-29)
 
 Six payment-processing-platform records reviewed (payment intent, refund, payment webhook, payment retry, transaction tax, payment fraud scoring); see `vendor-source-evidence-t1-payment-processing-batch2.csv`, `interface-boundary-assessment-t1-payment-processing-batch2.csv` and `t1-payment-processing-batch2-findings.md`. Findings include genuine three-vendor independence in this group, reference-identifier collisions across the class, a message-topic kind mismatch on payment webhook, a contradicted file-transfer/batch declaration on payment retry, and an unsupported PayPal tax-calculation claim. No catalogue record or approval/lifecycle state was changed.
+
+
+### Tranche 1 batch 3: payment-processing-platform (2026-12-29)
+
+Six further payment-processing-platform records reviewed (bank debit, card tokenization charge, payment reconciliation, payment reporting, checkout order, payment capture); see `vendor-source-evidence-t1-payment-processing-batch3.csv`, `interface-boundary-assessment-t1-payment-processing-batch3.csv` and `t1-payment-processing-batch3-findings.md`. Findings include a second unsupported PayPal capability claim (bank debit), the PMT-009 identifier collision spanning three reviewed records, and the closest match yet to a declared file-transfer/batch kind (PayPal SFTP reports). No catalogue record or approval/lifecycle state was changed.
