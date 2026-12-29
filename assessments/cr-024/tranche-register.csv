@@ -79,12 +79,12 @@ dea:integration-interface-core-banking-system-customer-deposit-accounts-regulato
 dea:integration-interface-core-banking-system-customer-deposit-accounts-standing-order-scheduled-transfer,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch10.csv; interface-boundary-assessment-t2-core-banking-batch10.csv
 dea:integration-interface-core-banking-system-customer-deposit-accounts-teller-cash-management,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch10.csv; interface-boundary-assessment-t2-core-banking-batch10.csv
 dea:integration-interface-core-banking-system-customer-deposit-accounts-transaction-posting,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch10.csv; interface-boundary-assessment-t2-core-banking-batch10.csv
-dea:integration-interface-core-banking-system-deposits-payments-account-charges-fees,core-banking-system,T2,Core banking,service,no,not_reviewed,
-dea:integration-interface-core-banking-system-deposits-payments-account-mandate-signatory,core-banking-system,T2,Core banking,service,no,not_reviewed,
-dea:integration-interface-core-banking-system-deposits-payments-bulk-payment-file,core-banking-system,T2,Core banking,service,no,not_reviewed,
-dea:integration-interface-core-banking-system-deposits-payments-certificate-of-deposit,core-banking-system,T2,Core banking,service,no,not_reviewed,
-dea:integration-interface-core-banking-system-deposits-payments-deposit-account-origination,core-banking-system,T2,Core banking,service,no,not_reviewed,
-dea:integration-interface-core-banking-system-deposits-payments-deposit-interest-rate-administration,core-banking-system,T2,Core banking,service,no,not_reviewed,
+dea:integration-interface-core-banking-system-deposits-payments-account-charges-fees,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch11.csv; interface-boundary-assessment-t2-core-banking-batch11.csv
+dea:integration-interface-core-banking-system-deposits-payments-account-mandate-signatory,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch11.csv; interface-boundary-assessment-t2-core-banking-batch11.csv
+dea:integration-interface-core-banking-system-deposits-payments-bulk-payment-file,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch11.csv; interface-boundary-assessment-t2-core-banking-batch11.csv
+dea:integration-interface-core-banking-system-deposits-payments-certificate-of-deposit,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch11.csv; interface-boundary-assessment-t2-core-banking-batch11.csv
+dea:integration-interface-core-banking-system-deposits-payments-deposit-account-origination,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch11.csv; interface-boundary-assessment-t2-core-banking-batch11.csv
+dea:integration-interface-core-banking-system-deposits-payments-deposit-interest-rate-administration,core-banking-system,T2,Core banking,service,no,reviewed_tranche_2,vendor-source-evidence-t2-core-banking-batch11.csv; interface-boundary-assessment-t2-core-banking-batch11.csv
 dea:integration-interface-core-banking-system-deposits-payments-deposit-regulatory-reporting,core-banking-system,T2,Core banking,service,no,not_reviewed,
 dea:integration-interface-core-banking-system-deposits-payments-payment-order-fund-transfer,core-banking-system,T2,Core banking,service,no,not_reviewed,
 dea:integration-interface-core-banking-system-lending-arrears-collection,core-banking-system,T2,Core banking,service,no,not_reviewed,
@@ -626,3 +626,4 @@ dea:integration-interface-workflow-orchestration-platform-workflow-orchestration
 dea:integration-interface-workflow-orchestration-platform-workflow-orchestration-task-retry-sla,workflow-orchestration-platform,T10,"Workplace, identity & IT operations",service,no,not_reviewed,
 dea:integration-interface-workflow-orchestration-platform-workflow-orchestration-workflow-api,workflow-orchestration-platform,T10,"Workplace, identity & IT operations",service,no,not_reviewed,
 dea:integration-interface-workflow-orchestration-platform-workflow-orchestration-workflow-monitoring,workflow-orchestration-platform,T10,"Workplace, identity & IT operations",service,no,not_reviewed,
+
