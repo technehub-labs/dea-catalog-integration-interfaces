@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: ae99064a408f2965c88f825e668f825f5ffd07c1)
 # CR-024 evidence-review tranche program
 
 ## Status and authority
@@ -17,7 +18,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 
 | Tranche | Domain | System classes | Records | Reviewed to date | Remaining |
 |---|---|---|---:|---:|---:|
-| T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 10 | 39 |
+| T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 16 | 33 |
 | T2 | Core banking | `core-banking-system` | 46 | 0 | 46 |
 | T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 17 | 34 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 0 | 42 |
@@ -28,7 +29,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records and the first Tranche 1 batch (4 card-payment-network records, reviewed 2026-12-29).
+Reviewed-to-date includes the 29 pilot records and two Tranche 1 batches (4 card-payment-network records and 6 payment-processing-platform records, reviewed 2026-12-29).
 
 ## Batch execution protocol
 
@@ -49,6 +50,6 @@ Rules:
 
 ## Current status
 
-- **T1 (in progress):** card-payment-network class fully reviewed (8/8, including this batch's 4 records). Remaining in T1: payment-processing-platform 28 unreviewed (1 piloted) and financial-messaging-network 11 unreviewed (1 piloted).
+- **T1 (in progress):** card-payment-network class fully reviewed (8/8). payment-processing-platform 7/29 reviewed (1 pilot + 6 batch-2 records); financial-messaging-network 1/12 reviewed. Remaining in T1: 22 payment-processing-platform and 11 financial-messaging-network records.
 - **T2-T10:** not started; per-record status in `tranche-register.csv`.
-- Next batch: T1 payment-processing-platform records, then financial-messaging-network, then T2.
+- Next batch: remaining T1 payment-processing-platform records (22), then financial-messaging-network (11), then T2.
