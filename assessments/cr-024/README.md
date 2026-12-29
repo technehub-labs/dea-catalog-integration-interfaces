@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 1e42ff82da081927087707efb7d3ec3f8b0ecd45)
 successfully downloaded text file (SHA: 06e6c4a7e7320c1a68b539c9274ce4d8a2b9608b)
 # CR-024 record-population reconciliation
 
@@ -212,3 +213,8 @@ The Service KPI Dashboard Interface pilot reviews Ericsson OSS & Network Managem
 ## Tranche-based evidence review (from 2026-12-29)
 
 The CR-024 independent evidence review now runs in 10 domain tranches covering all 627 records. See `tranche-plan.md` for the program, `tranche-register.csv` for per-record tranche assignment and review status, and `coverage-status.md` for consolidated coverage. The first batch under this program reviews the four remaining card-payment-network records (dispute case management, interchange & scheme fee calculation, network settlement obligation, settlement reconciliation); see `vendor-source-evidence-t1-card-payment-network.csv`, `interface-boundary-assessment-t1-card-payment-network.csv` and `t1-card-payment-network-findings.md`. Recommendations remain separate from owner decisions; no catalogue record or approval/lifecycle state was changed.
+
+
+### Tranche 1 batch 2: payment-processing-platform (2026-12-29)
+
+Six payment-processing-platform records reviewed (payment intent, refund, payment webhook, payment retry, transaction tax, payment fraud scoring); see `vendor-source-evidence-t1-payment-processing-batch2.csv`, `interface-boundary-assessment-t1-payment-processing-batch2.csv` and `t1-payment-processing-batch2-findings.md`. Findings include genuine three-vendor independence in this group, reference-identifier collisions across the class, a message-topic kind mismatch on payment webhook, a contradicted file-transfer/batch declaration on payment retry, and an unsupported PayPal tax-calculation claim. No catalogue record or approval/lifecycle state was changed.

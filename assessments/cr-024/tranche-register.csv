@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: e420174963bdcf2337c1a15f577ec40931f3e750)
 interface_id,system_class_group,tranche,tranche_name,binding_type,legacy_anchor,review_status,evidence_register
 dea:integration-interface-agent-orchestrator-internal,agent-orchestration-platform,T10,"Workplace, identity & IT operations",component,yes,reviewed_pilot,pilot registers (see coverage-status.md)
 dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution,card-payment-network,T1,Payments & financial messaging,service,no,reviewed_pilot,pilot registers (see coverage-status.md)
@@ -490,14 +491,14 @@ dea:integration-interface-payment-processing-platform-checkout-wallet-wallet,pay
 dea:integration-interface-payment-processing-platform-payments-3ds-challenge-routing,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_pilot,pilot registers (see coverage-status.md)
 dea:integration-interface-payment-processing-platform-payments-bank-debit,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
 dea:integration-interface-payment-processing-platform-payments-card-tokenization-charge,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
-dea:integration-interface-payment-processing-platform-payments-payment-fraud-scoring,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
-dea:integration-interface-payment-processing-platform-payments-payment-intent,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
+dea:integration-interface-payment-processing-platform-payments-payment-fraud-scoring,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_tranche_1,vendor-source-evidence-t1-payment-processing-batch2.csv; interface-boundary-assessment-t1-payment-processing-batch2.csv
+dea:integration-interface-payment-processing-platform-payments-payment-intent,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_tranche_1,vendor-source-evidence-t1-payment-processing-batch2.csv; interface-boundary-assessment-t1-payment-processing-batch2.csv
 dea:integration-interface-payment-processing-platform-payments-payment-reconciliation,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
 dea:integration-interface-payment-processing-platform-payments-payment-reporting,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
-dea:integration-interface-payment-processing-platform-payments-payment-retry,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
-dea:integration-interface-payment-processing-platform-payments-payment-webhook,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
-dea:integration-interface-payment-processing-platform-payments-refund,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
-dea:integration-interface-payment-processing-platform-payments-transaction-tax,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
+dea:integration-interface-payment-processing-platform-payments-payment-retry,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_tranche_1,vendor-source-evidence-t1-payment-processing-batch2.csv; interface-boundary-assessment-t1-payment-processing-batch2.csv
+dea:integration-interface-payment-processing-platform-payments-payment-webhook,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_tranche_1,vendor-source-evidence-t1-payment-processing-batch2.csv; interface-boundary-assessment-t1-payment-processing-batch2.csv
+dea:integration-interface-payment-processing-platform-payments-refund,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_tranche_1,vendor-source-evidence-t1-payment-processing-batch2.csv; interface-boundary-assessment-t1-payment-processing-batch2.csv
+dea:integration-interface-payment-processing-platform-payments-transaction-tax,payment-processing-platform,T1,Payments & financial messaging,service,no,reviewed_tranche_1,vendor-source-evidence-t1-payment-processing-batch2.csv; interface-boundary-assessment-t1-payment-processing-batch2.csv
 dea:integration-interface-payment-processing-platform-subscription-billing-payouts-connected-account-payout,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
 dea:integration-interface-payment-processing-platform-subscription-billing-payouts-dunning-retry,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
 dea:integration-interface-payment-processing-platform-subscription-billing-payouts-payment-method-vault,payment-processing-platform,T1,Payments & financial messaging,service,no,not_reviewed,
