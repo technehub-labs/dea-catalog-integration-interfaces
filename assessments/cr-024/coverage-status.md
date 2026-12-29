@@ -48,9 +48,10 @@
 | Financial messaging network Tranche 1 batch 8: network governance reporting, sanctions screening, standards-level message validation, store-and-forward message, transaction monitoring exception | 5 | 15 |
 | Core banking Tranche 2 batch 9: account opening, account statement generation, balance & interest enquiry, cheque clearing, dormancy & escheatment, end-of-day batch processing | 6 | 18 |
 | Core banking Tranche 2 batch 10: general ledger interface, interest accrual & capitalization, regulatory reporting extraction, standing order & scheduled transfer, teller cash management, transaction posting | 6 | 18 |
-| **Total** | **84** | **252** |
+| Core banking Tranche 2 batch 11: account charges & fees, account mandate & signatory, bulk payment file, certificate of deposit, deposit account origination, deposit interest rate administration | 6 | 18 |
+| **Total** | **90** | **270** |
 
-The seventy-eight reviewed records are:
+The ninety reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -135,21 +136,28 @@ The seventy-eight reviewed records are:
 - `dea:integration-interface-core-banking-system-customer-deposit-accounts-standing-order-scheduled-transfer`
 - `dea:integration-interface-core-banking-system-customer-deposit-accounts-teller-cash-management`
 - `dea:integration-interface-core-banking-system-customer-deposit-accounts-transaction-posting`
+- `dea:integration-interface-core-banking-system-deposits-payments-account-charges-fees`
+- `dea:integration-interface-core-banking-system-deposits-payments-account-mandate-signatory`
+- `dea:integration-interface-core-banking-system-deposits-payments-bulk-payment-file`
+- `dea:integration-interface-core-banking-system-deposits-payments-certificate-of-deposit`
+- `dea:integration-interface-core-banking-system-deposits-payments-deposit-account-origination`
+- `dea:integration-interface-core-banking-system-deposits-payments-deposit-interest-rate-administration`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 84 | 29 pilot records + 43 Tranche 1 batch records + 12 Tranche 2 batch records |
-| Not yet reviewed | 543 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 252 | One row per declared vendor/project reference in the eighty-four reviewed records |
+| Boundary-reviewed records | 90 | 29 pilot records + 43 Tranche 1 batch records + 18 Tranche 2 batch records |
+| Not yet reviewed | 537 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 270 | One row per declared vendor/project reference in the ninety reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
+| Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
 | Reference-currency completion notices not located (Tranche 2 batches 9-10) | 1 | Finastra announced the Universal Banking acquisition on 2026-06-19; no first-party completion notice was located, so current ownership is not inferred; the same limitation applies to batch 9 and batch 10 Finastra rows |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The eighty-four reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the eighty-four reviewed records.
+The ninety reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the ninety reviewed records.
 
 ## Current recommendations
 
@@ -239,18 +247,25 @@ The eighty-four reviewed records have complete boundary assessment rows. This do
 | Standing Order & Scheduled Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; standing-instruction APIs and automatic transfers conflict with the declared file-transfer/batch boundary and no common instruction file is established | Not decided |
 | Teller Cash Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; teller transaction and cash-device capabilities do not establish a common REST cash-position/denomination contract | Not decided |
 | Transaction Posting | `remediate_vendor_evidence` and `remediate_boundary_definition`; debit/credit posting is corroborated but combined overdraft checking, mixed-consumer direction and common REST semantics are not established | Not decided |
+| Account Charges & Fees | `remediate_vendor_evidence` and `remediate_boundary_definition`; charge rules and pricing APIs do not establish the declared batch file; DPM-003 is confirmed shared with Certificate of Deposit, Deposit Interest Rate Administration and still-unreviewed Deposit Regulatory Reporting, requiring class-wide identifier remediation | Not decided |
+| Account Mandate & Signatory | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle screens and Temenos signatory retrieval/direct-debit APIs do not establish a common REST maintenance contract, and ACI evidence is unsupported | Not decided |
+| Bulk Payment File | `remediate_vendor_evidence` and `remediate_boundary_definition`; corporate/bank-office/online-channel bulk capabilities and FileAct do not establish the declared internal-application file direction, common schema or batch lifecycle; product/version mapping and ACI retrieval gaps remain | Not decided |
+| Certificate of Deposit | `remediate_vendor_evidence` and `remediate_boundary_definition`; TD screens and deposit APIs do not establish a common issuance/renewal file; DPM-003 is shared with three other offerings, one still unreviewed | Not decided |
+| Deposit Account Origination | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos has a narrow exact POST Create Account documentary example, but Oracle operation-level evidence is incomplete, ACI is unsupported, and no common mixed-consumer product-pricing contract is established | Not decided |
+| Deposit Interest Rate Administration | `remediate_vendor_evidence` and `remediate_boundary_definition`; rate maintenance and pricing APIs do not establish the declared batch file; DPM-003 is shared with three other offerings, one still unreviewed | Not decided |
 
-Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots or the Tranche 1 batch.
+Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
 ## Admission posture
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 543 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 537 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 12/46 with 34 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 18/46 with 28 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+
