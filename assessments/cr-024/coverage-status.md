@@ -38,9 +38,10 @@
 | Clearing File Exchange | 1 | 3 |
 | Performance Counter Collection | 1 | 3 |
 | Service KPI Dashboard | 1 | 3 |
-| **Total** | **29** | **87** |
+| Settlement Reconciliation | 1 | 3 |
+| **Total** | **30** | **90** |
 
-The twenty-nine reviewed records are:
+The thirty reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -70,19 +71,20 @@ The twenty-nine reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-counter-collection`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-service-kpi-dashboard`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-settlement-reconciliation`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 29 | Representative sample only |
-| Not yet reviewed | 598 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 87 | One row per declared vendor/project reference in the twenty-nine reviewed records |
+| Boundary-reviewed pilot records | 30 | Representative sample only |
+| Not yet reviewed | 597 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 90 | One row per declared vendor/project reference in the thirty reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The twenty-nine reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the twenty-nine reviewed records.
+The thirty reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the thirty reviewed records.
 
 ## Current recommendations
 
@@ -116,7 +118,7 @@ The twenty-nine reviewed records have complete boundary assessment rows. This do
 | Performance Aggregation & Reporting | `remediate_boundary_definition`; vendors corroborate reporting and aggregation capability, but not a common batch file-transfer contract, report schema or delivery/reconciliation semantics | Not decided |
 | Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |
 | Performance Counter Collection | `remediate_boundary_definition`; vendors corroborate counter collection, but the evidence does not establish one common event-stream contract or disambiguate collection from internal publication | Not decided |
-| Service KPI Dashboard | `remediate_boundary_definition`; vendors corroborate KPI dashboards/reporting, but the evidence does not establish a common REST contract or whether the API serves KPI data, dashboard definitions or a hosted UI | Not decided |
+| Service KPI Dashboard | `remediate_boundary_definition`; vendors corroborate KPI dashboards/reporting, but the evidence does not establish a common REST contract or whether the API serves KPI data, dashboard definitions or a hosted UI | Not decided |\n| Settlement Reconciliation | `remediate_boundary_definition`; Visa reports and position-query APIs and Mastercard SAM advisements/EOS files do not establish one common batch file-transfer or internal analyst boundary | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
 
