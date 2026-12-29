@@ -44,9 +44,10 @@
 | Payment processing platform Tranche 1 batch 4: express checkout, wallet, buyer risk assessment, dispute resolution, mass payout, platform ledger | 6 | 18 |
 | Payment processing platform Tranche 1 batch 5: platform OAuth token, subscription billing agreement, connected account payout, dunning & retry, payment method vault, payout reconciliation | 6 | 18 |
 | Payment processing platform Tranche 1 batch 6: reporting & reconciliation extract, subscription analytics, subscription billing cycle, subscription lifecycle | 4 | 12 |
-| **Total** | **61** | **183** |
+| Financial messaging network Tranche 1 batch 7: BIC directory, duplicate message detection, ISO 20022 message processing, message traffic reporting, messaging relationship authorization, MT customer credit transfer | 6 | 18 |
+| **Total** | **67** | **201** |
 
-The sixty-one reviewed records are:
+The sixty-seven reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -108,20 +109,26 @@ The sixty-one reviewed records are:
 - `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-subscription-analytics`
 - `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-subscription-billing-cycle`
 - `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-subscription-lifecycle`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-bic-directory`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-duplicate-message-detection`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-iso-20022-message-processing`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-message-traffic-reporting`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-messaging-relationship-authorization`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-mt-customer-credit-transfer`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 61 | 29 pilot records + 32 Tranche 1 batch records |
-| Not yet reviewed | 566 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 183 | One row per declared vendor/project reference in the sixty-one reviewed records |
+| Boundary-reviewed records | 67 | 29 pilot records + 38 Tranche 1 batch records |
+| Not yet reviewed | 560 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 201 | One row per declared vendor/project reference in the sixty-seven reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
-| Source pages unavailable / not publicly located (Tranche 1 batch) | 2 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged |
+| Source pages unavailable / not publicly located (Tranche 1 batch) | 8 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and are listed in its findings; blocked pages are not treated as verified contract evidence |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The sixty-one reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the sixty-one reviewed records.
+The sixty-seven reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the sixty-seven reviewed records.
 
 ## Current recommendations
 
@@ -188,6 +195,12 @@ The sixty-one reviewed records have complete boundary assessment rows. This does
 | Subscription Analytics | `remediate_boundary_definition`; Stripe Metrics API closely matches REST analytics, while PayPal usage-based analytics and Zuora ramp metrics are narrower; BIL-001 is shared with two other records | Not decided |
 | Subscription Billing Cycle | `remediate_boundary_definition`; billing anchors, plan cycles and bill runs corroborate capability but not the declared external-customer file-transfer/batch boundary; BIL-001 is shared with two other records | Not decided |
 | Subscription Lifecycle | `remediate_boundary_definition`; all three vendors document real lifecycle APIs, but authenticated merchant/backend direction and vendor-specific state models do not establish one external-customer contract | Not decided |
+| BIC Directory | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT SwiftRef is partial, ACI and Finastra first-party claims are unsupported, and no common internal-machine REST directory contract is established | Not decided |
+| Duplicate Message Detection | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT Alliance evidence is internal/version-specific and ACI/Finastra claims are unsupported | Not decided |
+| ISO 20022 Message Processing | `remediate_boundary_definition`; all three vendors corroborate ISO processing/API capabilities, but FINplus/InterAct, canonical orchestration and the GPP hub do not establish one external-partner REST contract | Not decided |
+| Message Traffic Reporting | `remediate_boundary_definition`; online analytics, message query and reporting-database capabilities do not establish the declared internal-analyst batch file-transfer boundary | Not decided |
+| Messaging Relationship Authorization | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT RMA and dated ACI integration are partial, Finastra first-party evidence is unsupported, and no common REST authorization contract is established | Not decided |
+| MT Customer Credit Transfer | `remediate_boundary_definition`; MT103 initiation, migration and status-confirmation evidence is capability-only and does not establish a common REST customer-credit-transfer contract | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots or the Tranche 1 batch.
 
@@ -195,11 +208,11 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 566 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 560 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is in progress: the card-payment-network and payment-processing-platform classes are now fully reviewed (8/8 and 29/29); financial-messaging-network (1/12 reviewed) remains. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is in progress: the card-payment-network and payment-processing-platform classes are now fully reviewed (8/8 and 29/29); financial-messaging-network is 7/12 reviewed with 5 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
