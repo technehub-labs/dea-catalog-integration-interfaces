@@ -38,10 +38,25 @@
 | Clearing File Exchange | 1 | 3 |
 | Performance Counter Collection | 1 | 3 |
 | Service KPI Dashboard | 1 | 3 |
-| Settlement Reconciliation | 1 | 3 |
-| **Total** | **30** | **90** |
+| Card payment network Tranche 1 batch: dispute case management, interchange & scheme fee calculation, network settlement obligation, settlement reconciliation | 4 | 12 |
+| Payment processing platform Tranche 1 batch 2: payment intent, refund, payment webhook, payment retry, transaction tax, payment fraud scoring | 6 | 18 |
+| Payment processing platform Tranche 1 batch 3: bank debit, card tokenization charge, payment reconciliation, payment reporting, checkout order, payment capture | 6 | 18 |
+| Payment processing platform Tranche 1 batch 4: express checkout, wallet, buyer risk assessment, dispute resolution, mass payout, platform ledger | 6 | 18 |
+| Payment processing platform Tranche 1 batch 5: platform OAuth token, subscription billing agreement, connected account payout, dunning & retry, payment method vault, payout reconciliation | 6 | 18 |
+| Payment processing platform Tranche 1 batch 6: reporting & reconciliation extract, subscription analytics, subscription billing cycle, subscription lifecycle | 4 | 12 |
+| Financial messaging network Tranche 1 batch 7: BIC directory, duplicate message detection, ISO 20022 message processing, message traffic reporting, messaging relationship authorization, MT customer credit transfer | 6 | 18 |
+| Financial messaging network Tranche 1 batch 8: network governance reporting, sanctions screening, standards-level message validation, store-and-forward message, transaction monitoring exception | 5 | 15 |
+| Core banking Tranche 2 batch 9: account opening, account statement generation, balance & interest enquiry, cheque clearing, dormancy & escheatment, end-of-day batch processing | 6 | 18 |
+| Core banking Tranche 2 batch 10: general ledger interface, interest accrual & capitalization, regulatory reporting extraction, standing order & scheduled transfer, teller cash management, transaction posting | 6 | 18 |
+| Core banking Tranche 2 batch 11: account charges & fees, account mandate & signatory, bulk payment file, certificate of deposit, deposit account origination, deposit interest rate administration | 6 | 18 |
+| Core banking Tranche 2 batch 12: deposit regulatory reporting, payment order & fund transfer, arrears & collection, collateral registration & valuation, credit limit & exposure checking, early settlement & restructuring | 6 | 18 |
+| Core banking Tranche 2 batch 13: loan disbursement, loan origination decision, loan repayment schedule, loan accrual & recalculation, external credit scoring integration, interbank credit transfer | 6 | 18 |
+| Core banking Tranche 2 batch 14: intraday liquidity monitoring, ISO 20022 payment origination, payment sanctions screening, KYC screening, nostro/vostro reconciliation, secure financial message routing | 6 | 18 |
+| Core banking Tranche 2 batch 15: SEPA & ACH payment file, FX deal capture, guarantee & avalisation, treasury position & risk reporting, bill collection, counterparty limit enforcement | 6 | 18 |
+| Core banking Tranche 2 batch 16: FX netting & settlement, letter of credit issuance, money market placement, treasury end-of-period batch | 4 | 12 |
+| **Total** | **118** | **354** |
 
-The thirty reviewed records are:
+The 118 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -71,20 +86,121 @@ The thirty reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-clearing-file-exchange`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-performance-counter-collection`
 - `dea:integration-interface-telecom-operations-support-system-oss-performance-management-service-kpi-dashboard`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-dispute-case-management`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-interchange-scheme-fee-calculation`
+- `dea:integration-interface-card-payment-network-authorization-clearing-settlement-network-settlement-obligation`
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-settlement-reconciliation`
+- `dea:integration-interface-payment-processing-platform-payments-payment-intent`
+- `dea:integration-interface-payment-processing-platform-payments-refund`
+- `dea:integration-interface-payment-processing-platform-payments-payment-webhook`
+- `dea:integration-interface-payment-processing-platform-payments-payment-retry`
+- `dea:integration-interface-payment-processing-platform-payments-transaction-tax`
+- `dea:integration-interface-payment-processing-platform-payments-payment-fraud-scoring`
+- `dea:integration-interface-payment-processing-platform-payments-bank-debit`
+- `dea:integration-interface-payment-processing-platform-payments-card-tokenization-charge`
+- `dea:integration-interface-payment-processing-platform-payments-payment-reconciliation`
+- `dea:integration-interface-payment-processing-platform-payments-payment-reporting`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-checkout-order`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-payment-capture`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-express-checkout`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-wallet`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-buyer-risk-assessment`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-dispute-resolution`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-mass-payout`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-platform-ledger`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-platform-oauth-token`
+- `dea:integration-interface-payment-processing-platform-checkout-wallet-subscription-billing-agreement`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-connected-account-payout`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-dunning-retry`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-payment-method-vault`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-payout-reconciliation`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-reporting-reconciliation-extract`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-subscription-analytics`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-subscription-billing-cycle`
+- `dea:integration-interface-payment-processing-platform-subscription-billing-payouts-subscription-lifecycle`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-bic-directory`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-duplicate-message-detection`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-iso-20022-message-processing`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-message-traffic-reporting`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-messaging-relationship-authorization`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-mt-customer-credit-transfer`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-network-governance-reporting`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-sanctions-screening`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-standards-level-message-validation`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-store-and-forward-message`
+- `dea:integration-interface-financial-messaging-network-messaging-connectivity-transaction-monitoring-exception`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-account-opening`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-account-statement-generation`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-balance-interest-enquiry`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-cheque-clearing`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-dormancy-escheatment`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-end-of-day-batch-processing`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-general-ledger-interface`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-interest-accrual-capitalization`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-regulatory-reporting-extraction`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-standing-order-scheduled-transfer`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-teller-cash-management`
+- `dea:integration-interface-core-banking-system-customer-deposit-accounts-transaction-posting`
+- `dea:integration-interface-core-banking-system-deposits-payments-account-charges-fees`
+- `dea:integration-interface-core-banking-system-deposits-payments-account-mandate-signatory`
+- `dea:integration-interface-core-banking-system-deposits-payments-bulk-payment-file`
+- `dea:integration-interface-core-banking-system-deposits-payments-certificate-of-deposit`
+- `dea:integration-interface-core-banking-system-deposits-payments-deposit-account-origination`
+- `dea:integration-interface-core-banking-system-deposits-payments-deposit-interest-rate-administration`
+- `dea:integration-interface-core-banking-system-deposits-payments-deposit-regulatory-reporting`
+- `dea:integration-interface-core-banking-system-deposits-payments-payment-order-fund-transfer`
+- `dea:integration-interface-core-banking-system-lending-arrears-collection`
+- `dea:integration-interface-core-banking-system-lending-collateral-registration-valuation`
+- `dea:integration-interface-core-banking-system-lending-credit-limit-exposure-checking`
+- `dea:integration-interface-core-banking-system-lending-early-settlement-restructuring`
+- `dea:integration-interface-core-banking-system-lending-loan-disbursement`
+- `dea:integration-interface-core-banking-system-lending-loan-origination-decision`
+- `dea:integration-interface-core-banking-system-lending-loan-repayment-schedule`
+- `dea:integration-interface-core-banking-system-lending-loan-accrual-recalculation`
+- `dea:integration-interface-core-banking-system-lending-external-credit-scoring-integration`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-interbank-credit-transfer`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-intraday-liquidity-monitoring`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-iso-20022-payment-origination`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-payment-sanctions-screening`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-kyc-screening`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-nostro-vostro-reconciliation`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-secure-financial-message-routing`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-sepa-ach-payment-file`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-fx-deal-capture`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-guarantee-avalisation`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-treasury-position-risk-reporting`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-bill-collection`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-counterparty-limit-enforcement`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-fx-netting-settlement`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-letter-of-credit-issuance`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-money-market-placement`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-treasury-end-of-period-batch`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed pilot records | 30 | Representative sample only |
-| Not yet reviewed | 597 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 90 | One row per declared vendor/project reference in the thirty reviewed records |
+| Boundary-reviewed records | 118 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records |
+| Not yet reviewed | 509 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 354 | One row per declared vendor/project reference in the 118 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
+| Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
+| Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
+| Reference-currency completion notices not located (Tranche 2 batches 9-10, 12-15) | 1 | Finastra announced the Universal Banking acquisition on 2026-06-19; no first-party completion notice was located, so current ownership is not inferred; the same limitation applies to batch 9, batch 10 and batches 12-15 Finastra rows. The current Universal Banking page, Sumsub listing and Global PAYplus payment evidence do not resolve acquisition completion or reference currency |
+| Source pages not product-specific (Tranche 2 batch 13) | 1 | The ACI Universal Payments URL resolved to generic About ACI content, so no Universal Payments product contract was retrieved; related SWIFT GPI material is not treated as product-contract proof |
+| Source pages unavailable (Tranche 2 batch 14) | 2 | The ACI multi-standard payment messaging guide failed retrieval and the Finastra Cash Management viewpoint URL returned 404; successful ACI product pages and the Finastra Cash Management PDF were used instead, and no claim was inferred from the unavailable pages |
+| Source pages not product-specific (Tranche 2 batch 14) | 1 | The ACI Universal Payments URL again resolved to generic About ACI content; product-specific ACI pages are used only with explicit mapping limitations |
+| Source pages with truncated automated reads (Tranche 2 batch 14) | 6 | Temenos Transact APIs, Finastra Universal Banking, Global PAYplus, Sumsub and Financial Messaging pages, and ACI cross-border educational material were truncated; only located claims and successful page/PDF reads are used |
+| Unsupported vendor-reference claims (Tranche 2 batch 14) | 2 | ACI KYC Screening and ACI Nostro/Vostro Reconciliation claims are unsupported by the located generic educational material; this does not prove the capabilities are absent |
+| Source pages not product-specific (Tranche 2 batch 15) | 1 | The ACI Universal Payments mapping remains unconfirmed; consolidated corporate-payment and high-value-payment pages are used only with explicit consumer and product-mapping limitations |
+| Source pages with truncated automated reads (Tranche 2 batch 15) | 7 | Temenos Transact APIs and BCES; Oracle FX, Direct Banking trade finance, Reports, Limits and Collateral Management, and Outward Retail Bill Contract reads were truncated. Only located text and explicitly identified first-party search excerpts are used; no missing operation or schema is inferred |
+| Unsupported vendor-reference claims (Tranche 2 batch 15) | 2 | FIS Guarantee & Avalisation and FIS Bill Collection claims are unsupported by the located open-account supply-chain/receivables material; this does not prove the capabilities are absent |
+| Source pages not product-specific (Tranche 2 batch 16) | 4 | All four FIS rows require explicit product mapping: Treasury intercompany netting, ACBS/MBP letter-of-credit material, STCM/Treasury money-market material and the MBP v3.11 benchmark are not silently treated as generic FIS Core Banking contract evidence. Temenos BCES and Data Hub mapping limits are recorded in the batch findings |
+| Source pages with truncated automated reads (Tranche 2 batch 16) | 6 | Oracle FX, Import LC and AEOD; Temenos Transact APIs and BCES; and the FIS MBP benchmark were truncated. Only located text and explicitly identified first-party search excerpts are used; no missing operation or schema is inferred |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The thirty reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the thirty reviewed records.
+The 118 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 118 reviewed records.
 
 ## Current recommendations
 
@@ -118,14 +234,109 @@ The thirty reviewed records have complete boundary assessment rows. This does no
 | Performance Aggregation & Reporting | `remediate_boundary_definition`; vendors corroborate reporting and aggregation capability, but not a common batch file-transfer contract, report schema or delivery/reconciliation semantics | Not decided |
 | Clearing File Exchange | `remediate_boundary_definition`; Visa TC 33.A and Mastercard IPM are distinct network-specific formats and the multi-directional file flows are not specified as one common contract | Not decided |
 | Performance Counter Collection | `remediate_boundary_definition`; vendors corroborate counter collection, but the evidence does not establish one common event-stream contract or disambiguate collection from internal publication | Not decided |
-| Service KPI Dashboard | `remediate_boundary_definition`; vendors corroborate KPI dashboards/reporting, but the evidence does not establish a common REST contract or whether the API serves KPI data, dashboard definitions or a hosted UI | Not decided |\n| Settlement Reconciliation | `remediate_boundary_definition`; Visa reports and position-query APIs and Mastercard SAM advisements/EOS files do not establish one common batch file-transfer or internal analyst boundary | Not decided |
+| Service KPI Dashboard | `remediate_boundary_definition`; vendors corroborate KPI dashboards/reporting, but the evidence does not establish a common REST contract or whether the API serves KPI data, dashboard definitions or a hosted UI | Not decided |
+| Dispute Case Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; VROL and Mastercom are distinct dispute platforms/APIs and no common case-management contract is established; composite reference represents only two independent publishers | Not decided |
+| Interchange & Scheme Fee Calculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; published region-specific rate tables do not establish a common batch file-transfer calculation contract | Not decided |
+| Network Settlement Obligation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Visa VSS documentation is member-confidential (dated secondary copy only) and Mastercard GCMS material describes network-internal settlement, not a common external-partner file boundary | Not decided |
+| Settlement Reconciliation | `remediate_boundary_definition`; supplementary pilot located Visa first-party developer evidence (VisaNet Connect Acceptance, Get Settlement API) not found in T1 review; Visa reports/APIs and Mastercard SAM advisements/EOS files remain network- and product-specific with no common internal-analyst batch contract | Not decided |
+| Payment Intent | `remediate_boundary_definition`; Stripe PaymentIntents, PayPal Orders v2 and Adyen Checkout API are distinct payment-creation resource models with no common vendor-neutral contract | Not decided |
+| Refund | `remediate_boundary_definition`; all three vendors corroborate refunds but with different refunded-object identity, reason vocabularies and notification semantics | Not decided |
+| Payment Webhook | `remediate_boundary_definition`; strongest pattern-level corroboration (HTTPS event push with signature verification at all three vendors) but declared message-topic kind does not match the documented mechanism and schemas differ | Not decided |
+| Payment Retry | `remediate_boundary_definition`; declared file-transfer/batch boundary contradicted by evidence of automated in-platform retry features (Smart Retries, subscription thresholds, Auto Rescue) | Not decided |
+| Transaction Tax | `remediate_vendor_evidence` and `remediate_boundary_definition`; Stripe and Adyen document calculation APIs but no first-party PayPal tax-calculation API was located, so three-vendor corroboration is not supported | Not decided |
+| Payment Fraud Scoring | `remediate_boundary_definition`; Radar, Fraud Protection Advanced and RevenueProtect corroborate risk capability but no common analyst-facing scoring contract or score scale | Not decided |
+| Bank Debit | `remediate_vendor_evidence` and `remediate_boundary_definition`; Stripe and Adyen document scheme-specific direct debit but no first-party PayPal merchant bank-debit API was located | Not decided |
+| Card Tokenization Charge | `remediate_boundary_definition`; all three vendors corroborate vault-and-charge capability with materially different token models (PaymentMethod, payment tokens v3, shopperReference tokens) | Not decided |
+| Payment Reconciliation | `remediate_boundary_definition`; reconciliation artefacts exist at all three vendors but mechanisms differ (scheduled reports, transaction search API, settlement reports plus webhook references) | Not decided |
+| Payment Reporting | `remediate_boundary_definition`; reporting corroborated at all three vendors and PayPal SFTP reports match the declared kind, but catalogs, schemas and delivery channels are vendor-specific | Not decided |
+| Checkout Order | `remediate_boundary_definition`; PayPal Orders, Stripe Checkout Sessions and Adyen payment sessions are different boundary shapes with different UI responsibility splits | Not decided |
+| Payment Capture | `remediate_boundary_definition`; capture corroborated at all three vendors but timing models, captured-object identity and notification behavior differ | Not decided |
+| Express Checkout | `remediate_boundary_definition`; evidenced as vendor UI components/SDKs (PayPal Checkout buttons, Stripe Express Checkout Element, Adyen express buttons), not the declared REST boundary | Not decided |
+| Wallet | `remediate_boundary_definition`; wallets exist as payment methods inside each vendors checkout, not as a standalone wallet resource API matching the declaration | Not decided |
+| Buyer Risk Assessment | `remediate_boundary_definition`; risk capability is embedded in payment flows/products with no standalone analyst assessment API; evidence overlaps payment fraud scoring | Not decided |
+| Dispute Resolution | `remediate_boundary_definition`; real dispute-management APIs at all three vendors, but declared external-partner direction conflicts with the customer-initiated dispute model | Not decided |
+| Mass Payout | `remediate_boundary_definition`; batch payout capability corroborated through REST APIs (PayPal Payouts v1, Stripe Payouts, Adyen Payouts), not the declared file-transfer kind | Not decided |
+| Platform Ledger | `remediate_boundary_definition`; three different ledger models (PayPal balance reports, Stripe Balance Transactions, Adyen balance accounts) with no common ledger boundary | Not decided |
+| Platform OAuth Token | `remediate_vendor_evidence` and `remediate_boundary_definition`; PayPal and Stripe Connect document different OAuth flows, while Adyen general APIs use API key/basic authentication and located Adyen OAuth is open-banking-specific | Not decided |
+| Subscription Billing Agreement | `remediate_boundary_definition`; customer approval, mandates and recurring tokens corroborate the capability but not one common billing-agreement resource | Not decided |
+| Connected Account Payout | `remediate_vendor_evidence` and `remediate_boundary_definition`; Stripe Connect corroborates connected-account payouts, PayPal only general batch payouts, and no Zuora Billing connected-account payout API was located | Not decided |
+| Dunning & Retry | `remediate_boundary_definition`; all three vendors corroborate automated retry capability, not the declared external-customer file-transfer/batch boundary; BIL-001 is shared with two other records | Not decided |
+| Payment Method Vault | `remediate_boundary_definition`; SetupIntents, Payment Method Tokens and Zuora payment methods corroborate vaulting with different token, consent and PCI models | Not decided |
+| Payout Reconciliation | `remediate_boundary_definition`; Stripe CSV/API reconciliation, PayPal partner SFTP reports and Zuora gateway reconciliation differ in scope and delivery semantics | Not decided |
+| Reporting & Reconciliation Extract | `remediate_boundary_definition`; PayPal daily SFTP CSV closely matches the declared boundary, while Stripe Reports API and Zuora exports are API-mediated and no common extract schema or delivery contract emerges | Not decided |
+| Subscription Analytics | `remediate_boundary_definition`; Stripe Metrics API closely matches REST analytics, while PayPal usage-based analytics and Zuora ramp metrics are narrower; BIL-001 is shared with two other records | Not decided |
+| Subscription Billing Cycle | `remediate_boundary_definition`; billing anchors, plan cycles and bill runs corroborate capability but not the declared external-customer file-transfer/batch boundary; BIL-001 is shared with two other records | Not decided |
+| Subscription Lifecycle | `remediate_boundary_definition`; all three vendors document real lifecycle APIs, but authenticated merchant/backend direction and vendor-specific state models do not establish one external-customer contract | Not decided |
+| BIC Directory | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT SwiftRef is partial, ACI and Finastra first-party claims are unsupported, and no common internal-machine REST directory contract is established | Not decided |
+| Duplicate Message Detection | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT Alliance evidence is internal/version-specific and ACI/Finastra claims are unsupported | Not decided |
+| ISO 20022 Message Processing | `remediate_boundary_definition`; all three vendors corroborate ISO processing/API capabilities, but FINplus/InterAct, canonical orchestration and the GPP hub do not establish one external-partner REST contract | Not decided |
+| Message Traffic Reporting | `remediate_boundary_definition`; online analytics, message query and reporting-database capabilities do not establish the declared batch file-transfer boundary; MSG-006 is now confirmed shared with Network Governance Reporting and Store-and-Forward Message, requiring class-wide identifier remediation | Not decided |
+| Messaging Relationship Authorization | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT RMA and dated ACI integration are partial, Finastra first-party evidence is unsupported, and no common REST authorization contract is established | Not decided |
+| MT Customer Credit Transfer | `remediate_boundary_definition`; MT103 initiation, migration and status-confirmation evidence is capability-only and does not establish a common REST customer-credit-transfer contract | Not decided |
+| Network Governance Reporting | `remediate_boundary_definition`; governance/reporting evidence is capability-only and no common batch file contract is established; MSG-006 is shared with Message Traffic Reporting and Store-and-Forward Message | Not decided |
+| Sanctions Screening | `remediate_boundary_definition`; all three vendors corroborate screening capability, but managed-service, API-integration and optional-extension models do not establish one internal-application REST contract | Not decided |
+| Standards-Level Message Validation | `remediate_boundary_definition`; network-side and product-embedded validation are corroborated, but no distinct internal-machine REST operation or common error schema is established | Not decided |
+| Store-and-Forward Message | `remediate_vendor_evidence` and `remediate_boundary_definition`; SWIFT/ACI store-and-forward evidence contradicts the declared REST pattern, Finastra is unsupported, and MSG-006 is shared with two other records | Not decided |
+| Transaction Monitoring Exception | `remediate_boundary_definition`; alerts, anomaly analysis and dated exception-queue evidence do not establish a common internal-analyst REST exception resource or case workflow | Not decided |
+| Account Opening | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos has a narrow exact POST Create Account example, but Finastra/FIS reference mapping and ownership currency are unresolved and no common account-opening contract is established | Not decided |
+| Account Statement Generation | `remediate_vendor_evidence` and `remediate_boundary_definition`; statement evidence is heterogeneous and no external-customer batch file contract is established; CDA-005 is confirmed shared with Interest Accrual & Capitalization across two reviewed records and requires class-wide identifier remediation | Not decided |
+| Balance & Interest Enquiry | `remediate_vendor_evidence` and `remediate_boundary_definition`; separate balance/arrangement APIs, a third-party balance integration and product-specific interest calculation do not establish one combined external-customer REST operation | Not decided |
+| Cheque Clearing | `remediate_vendor_evidence` and `remediate_boundary_definition`; branch APIs, a third-party cheque app and image item processing are adjacent capabilities, not the declared incoming internal-application clearing-file boundary | Not decided |
+| Dormancy & Escheatment | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos lacks escheatment/batch-file evidence, Finastra is unsupported, and dated FIS Profile material does not establish the declared activation/escheatment contract | Not decided |
+| End-of-Day Batch Processing | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos service metadata and a dated FIS benchmark do not establish a file interface, Finastra is unsupported, and no common EOD job/file contract exists; the pinned ISS EOY/COB wording also conflicts with EOD terminology | Not decided |
+| General Ledger Interface | `remediate_vendor_evidence` and `remediate_boundary_definition`; API, real-time GL and user-defined interface-table evidence do not establish the declared internal-application batch file contract | Not decided |
+| Interest Accrual & Capitalization | `remediate_vendor_evidence` and `remediate_boundary_definition`; API/event and product-configuration evidence do not establish a common batch file; CDA-005 is shared with Account Statement Generation | Not decided |
+| Regulatory Reporting Extraction | `remediate_vendor_evidence` and `remediate_boundary_definition`; analytics and reporting capabilities do not establish a common internal-analyst regulatory dataset extract | Not decided |
+| Standing Order & Scheduled Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; standing-instruction APIs and automatic transfers conflict with the declared file-transfer/batch boundary and no common instruction file is established | Not decided |
+| Teller Cash Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; teller transaction and cash-device capabilities do not establish a common REST cash-position/denomination contract | Not decided |
+| Transaction Posting | `remediate_vendor_evidence` and `remediate_boundary_definition`; debit/credit posting is corroborated but combined overdraft checking, mixed-consumer direction and common REST semantics are not established | Not decided |
+| Account Charges & Fees | `remediate_vendor_evidence` and `remediate_boundary_definition`; charge rules and pricing APIs do not establish the declared batch file; DPM-003 is confirmed shared with Certificate of Deposit, Deposit Interest Rate Administration and Deposit Regulatory Reporting across four reviewed records, requiring class-wide identifier remediation | Not decided |
+| Account Mandate & Signatory | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle screens and Temenos signatory retrieval/direct-debit APIs do not establish a common REST maintenance contract, and ACI evidence is unsupported | Not decided |
+| Bulk Payment File | `remediate_vendor_evidence` and `remediate_boundary_definition`; corporate/bank-office/online-channel bulk capabilities and FileAct do not establish the declared internal-application file direction, common schema or batch lifecycle; product/version mapping and ACI retrieval gaps remain | Not decided |
+| Certificate of Deposit | `remediate_vendor_evidence` and `remediate_boundary_definition`; TD screens and deposit APIs do not establish a common issuance/renewal file; DPM-003 is shared with three other reviewed offerings | Not decided |
+| Deposit Account Origination | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos has a narrow exact POST Create Account documentary example, but Oracle operation-level evidence is incomplete, ACI is unsupported, and no common mixed-consumer product-pricing contract is established | Not decided |
+| Deposit Interest Rate Administration | `remediate_vendor_evidence` and `remediate_boundary_definition`; rate maintenance and pricing APIs do not establish the declared batch file; DPM-003 is shared with three other reviewed offerings | Not decided |
+| Deposit Regulatory Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; report-batch and regime-specific CRS/AEoI XML evidence do not establish a common internal-analyst regulatory dataset extract, ACI is unsupported, and DPM-003 is now confirmed shared across four reviewed records requiring class-wide identifier remediation | Not decided |
+| Payment Order & Fund Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle Release 14.2 POST Funds Transfer and Temenos transfer/payment APIs corroborate REST fund transfer, but dated release scope and ACI merchant orchestration do not establish a common mixed-consumer payment-order contract | Not decided |
+| Arrears & Collection | `remediate_vendor_evidence` and `remediate_boundary_definition`; read-only delinquency retrieval, servicing capability and collections BPM material do not establish the declared external-customer batch file or collection initiation; LEN-001 is now confirmed shared across three reviewed records requiring class-wide identifier remediation | Not decided |
+| Collateral Registration & Valuation | `remediate_vendor_evidence` and `remediate_boundary_definition`; US-specific Temenos collateral creation and Finastra collateral/revaluation capability are partial, FIS lending-collateral evidence is unsupported, and no common internal-application REST contract is established | Not decided |
+| Credit Limit & Exposure Checking | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos limit administration/reporting APIs and Finastra limit-checking capability do not establish a synchronous exposure-check operation, and FIS risk-limit monitoring is a different concept | Not decided |
+| Early Settlement & Restructuring | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos payoff activity/restructuring event and Finastra restructure capability do not establish a common external-customer REST contract or state model, and FIS evidence is unsupported | Not decided |
+| Loan Disbursement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos POST LoanDisubursment/payment-order workflow and Finastra/FIS capability evidence do not establish a common external-customer REST disbursement contract; LEN-001 is now confirmed across three reviewed records requiring class-wide identifier remediation | Not decided |
+| Loan Origination Decision | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos loan-creation workflow is capability-only, Finastra assessment/approval and FIS approval rules are partial, and no common internal-application approve/decline contract is established; LEN-001 is shared across three reviewed records | Not decided |
+| Loan Repayment Schedule | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos schedule retrieval/simulation and Finastra automatic generation corroborate capability, FIS payment queues/re-amortization are capability-only, and no common external-customer REST schedule/instalment contract is established | Not decided |
+| Loan Accrual & Recalculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos event properties are capability-only, Finastra accrual modes and FIS accrual schedules/auto re-amortization are partial, and the declared internal-application batch file/run contract is not established | Not decided |
+| External Credit Scoring Integration | `remediate_vendor_evidence` and `remediate_boundary_definition`; Finastra third-party credit-bureau interfaces are partial, FIS internal risk rating is capability-only, Temenos is unsupported, and no common external-scoring REST contract is established | Not decided |
+| Interbank Credit Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos MT SWIFT delivery/payment initiation is partial, Finastra ISO 20022 hub/MT103 confirmation evidence is capability-only, ACI is unsupported, and no common external-partner MT origination REST contract is established | Not decided |
+| Intraday Liquidity Monitoring | `remediate_vendor_evidence` and `remediate_boundary_definition`; real-time liquidity APIs and monitoring do not establish a common event-stream schema or settlement-account position semantics; PAY-003 is confirmed across three reviewed records requiring class-wide identifier remediation | Not decided |
+| ISO 20022 Payment Origination | `remediate_vendor_evidence` and `remediate_boundary_definition`; ISO-native hubs and payment-message APIs do not establish a common internal-application pacs origination contract; PAY-003 is shared across three reviewed records | Not decided |
+| Payment Sanctions Screening | `remediate_vendor_evidence` and `remediate_boundary_definition`; separate FCM and Total Screening products plus ACI external-platform integration do not establish a common payment-party screening REST contract; PAY-003 is shared across three reviewed records | Not decided |
+| KYC Screening | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos KYC APIs are partial, the Finastra Sumsub listing is third-party capability-only evidence, ACI is unsupported, and no common customer-screening REST contract is established | Not decided |
+| Nostro/Vostro Reconciliation | `remediate_vendor_evidence` and `remediate_boundary_definition`; account-list/event and corporate cash-management evidence do not establish a common internal-analyst batch statement-reconciliation file, and ACI is unsupported | Not decided |
+| Secure Financial Message Routing | `remediate_vendor_evidence` and `remediate_boundary_definition`; outward-message APIs, SWIFT connectivity and routing capabilities do not establish a common external-partner REST routing contract | Not decided |
+| SEPA & ACH Payment File | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos REST payment orders are capability-only, Finastra bulk-file/SEPA evidence is product-specific and ACI consolidated-file evidence is corporate-facing, so no common internal-application batch-file contract is established | Not decided |
+| FX Deal Capture | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle dealing-room upload/GET details, Temenos spot-specific POST plus catalog evidence and the separate FIS Global FX portal do not establish a common spot/forward REST capture contract; TRF-003 is shared across three reviewed records | Not decided |
+| Guarantee & Avalisation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle and Temenos guarantee capabilities are partial, FIS open-account receivables material is unsupported, and no common external-partner guarantee REST contract is established; TRF-003 is shared across three reviewed records | Not decided |
+| Treasury Position & Risk Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle report batches, Temenos position APIs and separate FIS Treasury products do not establish a common internal-analyst position/risk batch-file contract; TRF-003 is shared across three reviewed records | Not decided |
+| Bill Collection | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle outward-collection batch dispatch and Temenos API excerpts are partial, FIS is unsupported, and no common external-partner collection-file contract is established | Not decided |
+| Counterparty Limit Enforcement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle and Temenos utilization administration/retrieval are partial and FIS risk-limit monitoring is capability-only; no common synchronous internal-application enforcement decision contract is established | Not decided |
+| FX Netting & Settlement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle FT-module settlement and Temenos FX-settlement netting are partial, FIS intercompany netting is capability-only, and no common internal-application batch-file contract is established | Not decided |
+| Letter of Credit Issuance | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle import-LC workflows and Temenos LC APIs are partial, FIS ACBS/MBP evidence is capability-only, and no common external-partner REST issuance contract is established | Not decided |
+| Money Market Placement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle placement/borrowing and Temenos money-market API evidence are partial, FIS investor/treasury products are capability-only, and no common internal-application placement/taking REST contract is established | Not decided |
+| Treasury End-of-Period Batch | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle AEOD and FIS MBP periodic processing are partial, Temenos Data Hub snapshots are capability-only, and no common internal-machine EOD/EOM file contract is established | Not decided |
 
-Recommendations are not approvals. No source catalogue record has been modified by these assessment pilots.
+Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
 ## Admission posture
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 600 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 509 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
+
+
+## Tranche program (from 2026-12-29, updated 2026-12-30)
+
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is next with 34 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+
