@@ -53,9 +53,10 @@
 | Core banking Tranche 2 batch 13: loan disbursement, loan origination decision, loan repayment schedule, loan accrual & recalculation, external credit scoring integration, interbank credit transfer | 6 | 18 |
 | Core banking Tranche 2 batch 14: intraday liquidity monitoring, ISO 20022 payment origination, payment sanctions screening, KYC screening, nostro/vostro reconciliation, secure financial message routing | 6 | 18 |
 | Core banking Tranche 2 batch 15: SEPA & ACH payment file, FX deal capture, guarantee & avalisation, treasury position & risk reporting, bill collection, counterparty limit enforcement | 6 | 18 |
-| **Total** | **114** | **342** |
+| Core banking Tranche 2 batch 16: FX netting & settlement, letter of credit issuance, money market placement, treasury end-of-period batch | 4 | 12 |
+| **Total** | **118** | **354** |
 
-The 114 reviewed records are:
+The 118 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -170,15 +171,19 @@ The 114 reviewed records are:
 - `dea:integration-interface-core-banking-system-trade-finance-treasury-treasury-position-risk-reporting`
 - `dea:integration-interface-core-banking-system-trade-finance-treasury-bill-collection`
 - `dea:integration-interface-core-banking-system-trade-finance-treasury-counterparty-limit-enforcement`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-fx-netting-settlement`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-letter-of-credit-issuance`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-money-market-placement`
+- `dea:integration-interface-core-banking-system-trade-finance-treasury-treasury-end-of-period-batch`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 114 | 29 pilot records + 43 Tranche 1 batch records + 42 Tranche 2 batch records |
-| Not yet reviewed | 513 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 342 | One row per declared vendor/project reference in the 114 reviewed records |
+| Boundary-reviewed records | 118 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records |
+| Not yet reviewed | 509 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 354 | One row per declared vendor/project reference in the 118 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -191,9 +196,11 @@ The 114 reviewed records are:
 | Source pages not product-specific (Tranche 2 batch 15) | 1 | The ACI Universal Payments mapping remains unconfirmed; consolidated corporate-payment and high-value-payment pages are used only with explicit consumer and product-mapping limitations |
 | Source pages with truncated automated reads (Tranche 2 batch 15) | 7 | Temenos Transact APIs and BCES; Oracle FX, Direct Banking trade finance, Reports, Limits and Collateral Management, and Outward Retail Bill Contract reads were truncated. Only located text and explicitly identified first-party search excerpts are used; no missing operation or schema is inferred |
 | Unsupported vendor-reference claims (Tranche 2 batch 15) | 2 | FIS Guarantee & Avalisation and FIS Bill Collection claims are unsupported by the located open-account supply-chain/receivables material; this does not prove the capabilities are absent |
+| Source pages not product-specific (Tranche 2 batch 16) | 4 | All four FIS rows require explicit product mapping: Treasury intercompany netting, ACBS/MBP letter-of-credit material, STCM/Treasury money-market material and the MBP v3.11 benchmark are not silently treated as generic FIS Core Banking contract evidence. Temenos BCES and Data Hub mapping limits are recorded in the batch findings |
+| Source pages with truncated automated reads (Tranche 2 batch 16) | 6 | Oracle FX, Import LC and AEOD; Temenos Transact APIs and BCES; and the FIS MBP benchmark were truncated. Only located text and explicitly identified first-party search excerpts are used; no missing operation or schema is inferred |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The 114 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 114 reviewed records.
+The 118 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 118 reviewed records.
 
 ## Current recommendations
 
@@ -313,6 +320,10 @@ The 114 reviewed records have complete boundary assessment rows. This does not m
 | Treasury Position & Risk Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle report batches, Temenos position APIs and separate FIS Treasury products do not establish a common internal-analyst position/risk batch-file contract; TRF-003 is shared across three reviewed records | Not decided |
 | Bill Collection | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle outward-collection batch dispatch and Temenos API excerpts are partial, FIS is unsupported, and no common external-partner collection-file contract is established | Not decided |
 | Counterparty Limit Enforcement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle and Temenos utilization administration/retrieval are partial and FIS risk-limit monitoring is capability-only; no common synchronous internal-application enforcement decision contract is established | Not decided |
+| FX Netting & Settlement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle FT-module settlement and Temenos FX-settlement netting are partial, FIS intercompany netting is capability-only, and no common internal-application batch-file contract is established | Not decided |
+| Letter of Credit Issuance | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle import-LC workflows and Temenos LC APIs are partial, FIS ACBS/MBP evidence is capability-only, and no common external-partner REST issuance contract is established | Not decided |
+| Money Market Placement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle placement/borrowing and Temenos money-market API evidence are partial, FIS investor/treasury products are capability-only, and no common internal-application placement/taking REST contract is established | Not decided |
+| Treasury End-of-Period Batch | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle AEOD and FIS MBP periodic processing are partial, Temenos Data Hub snapshots are capability-only, and no common internal-machine EOD/EOM file contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -320,12 +331,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 513 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 509 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 42/46 with 4 records remaining; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is 5/9 with FX Netting & Settlement, Letter of Credit Issuance, Money Market Placement and Treasury End-of-Period Batch remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is next with 34 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
