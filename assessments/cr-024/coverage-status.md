@@ -54,9 +54,10 @@
 | Core banking Tranche 2 batch 14: intraday liquidity monitoring, ISO 20022 payment origination, payment sanctions screening, KYC screening, nostro/vostro reconciliation, secure financial message routing | 6 | 18 |
 | Core banking Tranche 2 batch 15: SEPA & ACH payment file, FX deal capture, guarantee & avalisation, treasury position & risk reporting, bill collection, counterparty limit enforcement | 6 | 18 |
 | Core banking Tranche 2 batch 16: FX netting & settlement, letter of credit issuance, money market placement, treasury end-of-period batch | 4 | 12 |
-| **Total** | **118** | **354** |
+| Telecom BSS Tranche 3 batch 17: format transformation, mediation assurance, mediation routing, partner settlement, usage correlation & deduplication, fulfillment orchestration | 6 | 18 |
+| **Total** | **124** | **372** |
 
-The 118 reviewed records are:
+The 124 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -175,15 +176,21 @@ The 118 reviewed records are:
 - `dea:integration-interface-core-banking-system-trade-finance-treasury-letter-of-credit-issuance`
 - `dea:integration-interface-core-banking-system-trade-finance-treasury-money-market-placement`
 - `dea:integration-interface-core-banking-system-trade-finance-treasury-treasury-end-of-period-batch`
+- `dea:integration-interface-telecom-business-support-system-bss-mediation-charging-format-transformation`
+- `dea:integration-interface-telecom-business-support-system-bss-mediation-charging-mediation-assurance`
+- `dea:integration-interface-telecom-business-support-system-bss-mediation-charging-mediation-routing`
+- `dea:integration-interface-telecom-business-support-system-bss-mediation-charging-partner-settlement`
+- `dea:integration-interface-telecom-business-support-system-bss-mediation-charging-usage-correlation-deduplication`
+- `dea:integration-interface-telecom-business-support-system-bss-order-management-orchestration-fulfillment-orchestration`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 118 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records |
-| Not yet reviewed | 509 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 354 | One row per declared vendor/project reference in the 118 reviewed records |
+| Boundary-reviewed records | 124 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 6 Tranche 3 batch records |
+| Not yet reviewed | 503 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 372 | One row per declared vendor/project reference in the 124 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -199,8 +206,11 @@ The 118 reviewed records are:
 | Source pages not product-specific (Tranche 2 batch 16) | 4 | All four FIS rows require explicit product mapping: Treasury intercompany netting, ACBS/MBP letter-of-credit material, STCM/Treasury money-market material and the MBP v3.11 benchmark are not silently treated as generic FIS Core Banking contract evidence. Temenos BCES and Data Hub mapping limits are recorded in the batch findings |
 | Source pages with truncated automated reads (Tranche 2 batch 16) | 6 | Oracle FX, Import LC and AEOD; Temenos Transact APIs and BCES; and the FIS MBP benchmark were truncated. Only located text and explicitly identified first-party search excerpts are used; no missing operation or schema is inferred |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
+| Source pages unavailable or unusable (Tranche 3 batch 17) | 7 | Three DigitalRoute pages (SOX Monitoring, UDR and Duplicate UDR Inspector) returned no usable automated page content; only explicitly labeled first-party SOX and Duplicate UDR search excerpts are used, and the UDR page is not relied on. Three legacy Matrixx documentation/technical URLs were blocked or unavailable. The separate Netcracker Commerce Management URL returned 404 and is not used. No claim is inferred from unavailable content |
+| Publisher-independence correction candidate (Tranche 3 batch 17) | 5 | Amdocs announced on 2026-02-03 that it completed the Matrixx acquisition on 2025-12-23. The five mediation records therefore have two independent legal publishers, not three; Matrixx rows contribute zero. The earlier Usage Record Collection pilot counted Amdocs and Matrixx separately, so its three-publisher treatment is flagged for owner review without rewriting that historical pilot |
+| Shared external identifiers (Tranche 3 batch 17) | 3 | AMB/DRZ/MXX-MC-001 are shared by Mediation Assurance, Partner Settlement and the already-reviewed Usage Record Collection pilot. The other 12 batch-17 identifiers are unique to their intended records in the independent all-51 T3 preflight |
 
-The 118 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 118 reviewed records.
+The 124 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 124 reviewed records.
 
 ## Current recommendations
 
@@ -216,7 +226,7 @@ The 118 reviewed records have complete boundary assessment rows. This does not m
 | 3DS challenge routing | `remediate_boundary_definition`; three PSPs support the capability but do not establish one common REST boundary | Not decided |
 | Agent Orchestrator internal interface | `remediate_boundary_definition`; vendor agent runtimes do not establish the component's internal RPC contract | Not decided |
 | Claim Adjudication Decision | `remediate_boundary_definition`; Guidewire API flows are documented, while Duck Creek and Sapiens public evidence does not establish the same decision contract | Not decided |
-| Usage Record Collection | `remediate_boundary_definition`; vendor evidence supports usage mediation/charging capability but not a shared event-stream contract | Not decided |
+| Usage Record Collection | `remediate_boundary_definition`; vendor evidence supports usage mediation/charging capability but not a shared event-stream contract. MC-001 is shared with Mediation Assurance and Partner Settlement; Amdocs/Matrixx common ownership makes the pilot three-publisher treatment a correction candidate | Not decided |
 | Alarm Collection | `remediate_boundary_definition`; Nokia, Ericsson and Huawei support alarm management but do not establish one event-stream contract or a clear boundary direction | Not decided |
 | Alarm Correlation | `remediate_boundary_definition`; vendor sources support correlation capability but do not establish common REST operations, request/response schemas or incident semantics | Not decided |
 | Trouble Ticketing | `remediate_boundary_definition`; vendor sources support ticketing workflows but do not establish common REST ticket resources, lifecycle transitions or system-of-record rules | Not decided |
@@ -324,6 +334,12 @@ The 118 reviewed records have complete boundary assessment rows. This does not m
 | Letter of Credit Issuance | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle import-LC workflows and Temenos LC APIs are partial, FIS ACBS/MBP evidence is capability-only, and no common external-partner REST issuance contract is established | Not decided |
 | Money Market Placement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle placement/borrowing and Temenos money-market API evidence are partial, FIS investor/treasury products are capability-only, and no common internal-application placement/taking REST contract is established | Not decided |
 | Treasury End-of-Period Batch | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle AEOD and FIS MBP periodic processing are partial, Temenos Data Hub snapshots are capability-only, and no common internal-machine EOD/EOM file contract is established | Not decided |
+| Format Transformation | `remediate_vendor_evidence` and `remediate_boundary_definition`; common-format normalization and event transformation are partial, but no shared internal-machine batch-file/schema contract is established; Matrixx is not independent of Amdocs | Not decided |
+| Mediation Assurance | `remediate_vendor_evidence` and `remediate_boundary_definition`; monitoring, metrics and SOX reconciliation are partial, but no common internal-analyst throughput/record-loss stream contract is established; MC-001 is shared across three records | Not decided |
+| Mediation Routing | `remediate_vendor_evidence` and `remediate_boundary_definition`; downstream charging delivery and partner-specific routing are partial, Matrixx gateway routing is capability-only, and no common internal-machine REST route contract is established | Not decided |
+| Partner Settlement | `remediate_vendor_evidence` and `remediate_boundary_definition`; DigitalRoute settlement flows are partial, Amdocs/Matrixx evidence is capability-only, and no common external-partner usage-data file contract is established; MC-001 is shared across three records | Not decided |
+| Usage Correlation & Deduplication | `remediate_vendor_evidence` and `remediate_boundary_definition`; DigitalRoute deduplication and Amdocs correlation are partial, Matrixx consolidation is capability-only, and no common keys, survivorship rules or batch-file contract are established | Not decided |
+| Fulfillment Orchestration | `remediate_vendor_evidence` and `remediate_boundary_definition`; Salesforce documents product-specific POST/JSON callouts and retries, Amdocs is partial and Netcracker capability-only, but no common internal-application fulfillment-task REST contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -331,12 +347,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 509 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 503 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is next with 34 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is in progress at 23/51 reviewed (17 pilots + 6 batch-17 records), with 28 remaining; BSS is 7/28 and OSS is 16/23. The next batch is another T3 batch. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 

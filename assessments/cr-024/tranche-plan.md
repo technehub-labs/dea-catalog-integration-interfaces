@@ -19,7 +19,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 |---|---|---|---:|---:|---:|
 | T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 49 | 0 |
 | T2 | Core banking | `core-banking-system` | 46 | 46 | 0 |
-| T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 17 | 34 |
+| T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 23 | 28 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 0 | 42 |
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 0 | 98 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 0 | 56 |
@@ -28,7 +28,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches (4 card-payment-network, 28 payment-processing-platform and 11 financial-messaging-network records), and Tranche 2 batches 9-16 (46 core-banking-system records), reviewed 2026-12-29 through 2026-12-30.
+Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches (4 card-payment-network, 28 payment-processing-platform and 11 financial-messaging-network records), Tranche 2 batches 9-16 (46 core-banking-system records), and Tranche 3 batch 17 (6 telecom-BSS records), reviewed 2026-12-29 through 2026-12-30.
 
 ## Batch execution protocol
 
@@ -51,6 +51,7 @@ Rules:
 
 - **T1 (complete):** card-payment-network 8/8, payment-processing-platform 29/29 (1 pilot + 28 batch records) and financial-messaging-network 12/12 (1 pilot + 11 batch records) fully reviewed. Remaining in T1: 0.
 - **T2 (complete):** 46/46 core-banking-system records reviewed in batches 9-16; 0 remaining. Payments-financial-messaging is complete at 8/8 and trade-finance-treasury is complete at 9/9.
-- **T3-T10:** per-record status in `tranche-register.csv`; T3 has 17 reviewed pilots and 34 remaining. Other tranches retain the reviewed-to-date counts shown above.
-- Next batch: T3 telecom OSS & BSS, with 34 records remaining after 17 reviewed pilots. T2 is complete at 46/46 and no core-banking records remain `not_reviewed`. Batch 16 completed the four final trade-finance-treasury records; all owner decisions remain `not_decided`.
+- **T3 (in progress):** 23/51 reviewed (17 pilots + 6 batch-17 records), with 28 remaining. Telecom BSS is 7/28 and telecom OSS is 16/23. Batch 17 reviewed five mediation/charging records and Fulfillment Orchestration; no `exact_boundary` claim is verified.
+- **T4-T10:** per-record status in `tranche-register.csv`; other tranches retain the reviewed-to-date counts shown above.
+- Next batch: another T3 telecom OSS & BSS batch drawn from the 28 remaining records. T2 remains complete at 46/46 and no core-banking records remain `not_reviewed`. All owner decisions remain `not_decided`; the Amdocs/Matrixx ownership correction candidate and MC-001 collision require maintainer/owner review.
 
