@@ -27,7 +27,7 @@ The independent preflight read all **51 pinned T3 interfaces**, comprising **153
 2. Mediation Assurance, reviewed in this batch;
 3. Partner Settlement, reviewed in this batch.
 
-The other 12 batch-17 identifiers are unique to their intended records in the all-51 T3 preflight. Existing collisions outside this batch were not reassessed. The relationship audit uses the interface repository's `relationships/v1-alpha/relationships.yaml` and its `rel:if-…` identifiers; separate ISS `rel:iss-…` identifiers are not substituted.
+The other 12 batch-17 identifiers are unique to their intended records in the all-51 T3 preflight. Existing collisions outside this batch were not reassessed. The relationship audit uses the interface repository's `relationships/v1-alpha/relationships.yaml` and its `rel:if-` identifiers; separate ISS `rel:iss-` identifiers are not substituted.
 
 ### 3. Retrieval and product-mapping limits are explicit
 
