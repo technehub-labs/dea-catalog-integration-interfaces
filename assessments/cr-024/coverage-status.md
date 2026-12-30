@@ -50,9 +50,10 @@
 | Core banking Tranche 2 batch 10: general ledger interface, interest accrual & capitalization, regulatory reporting extraction, standing order & scheduled transfer, teller cash management, transaction posting | 6 | 18 |
 | Core banking Tranche 2 batch 11: account charges & fees, account mandate & signatory, bulk payment file, certificate of deposit, deposit account origination, deposit interest rate administration | 6 | 18 |
 | Core banking Tranche 2 batch 12: deposit regulatory reporting, payment order & fund transfer, arrears & collection, collateral registration & valuation, credit limit & exposure checking, early settlement & restructuring | 6 | 18 |
-| **Total** | **96** | **288** |
+| Core banking Tranche 2 batch 13: loan disbursement, loan origination decision, loan repayment schedule, loan accrual & recalculation, external credit scoring integration, interbank credit transfer | 6 | 18 |
+| **Total** | **102** | **306** |
 
-The ninety-six reviewed records are:
+The 102 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -149,22 +150,29 @@ The ninety-six reviewed records are:
 - `dea:integration-interface-core-banking-system-lending-collateral-registration-valuation`
 - `dea:integration-interface-core-banking-system-lending-credit-limit-exposure-checking`
 - `dea:integration-interface-core-banking-system-lending-early-settlement-restructuring`
+- `dea:integration-interface-core-banking-system-lending-loan-disbursement`
+- `dea:integration-interface-core-banking-system-lending-loan-origination-decision`
+- `dea:integration-interface-core-banking-system-lending-loan-repayment-schedule`
+- `dea:integration-interface-core-banking-system-lending-loan-accrual-recalculation`
+- `dea:integration-interface-core-banking-system-lending-external-credit-scoring-integration`
+- `dea:integration-interface-core-banking-system-payments-financial-messaging-interbank-credit-transfer`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 96 | 29 pilot records + 43 Tranche 1 batch records + 24 Tranche 2 batch records |
-| Not yet reviewed | 531 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 288 | One row per declared vendor/project reference in the ninety-six reviewed records |
+| Boundary-reviewed records | 102 | 29 pilot records + 43 Tranche 1 batch records + 30 Tranche 2 batch records |
+| Not yet reviewed | 525 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 306 | One row per declared vendor/project reference in the 102 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
-| Reference-currency completion notices not located (Tranche 2 batches 9-10 and 12) | 1 | Finastra announced the Universal Banking acquisition on 2026-06-19; no first-party completion notice was located, so current ownership is not inferred; the same limitation applies to batch 9, batch 10 and batch 12 Finastra rows |
+| Reference-currency completion notices not located (Tranche 2 batches 9-10, 12-13) | 1 | Finastra announced the Universal Banking acquisition on 2026-06-19; no first-party completion notice was located, so current ownership is not inferred; the same limitation applies to batch 9, batch 10, batch 12 and batch 13 Finastra rows |
+| Source pages not product-specific (Tranche 2 batch 13) | 1 | The ACI Universal Payments URL resolved to generic About ACI content, so no Universal Payments product contract was retrieved; related SWIFT GPI material is not treated as product-contract proof |
 | Unsupported declared-product claim identified | 1 | Amazon MSK is cited as the Stream Processing implementation, but the reviewed AWS documentation positions MSK as a Kafka source for a separate Managed Service for Apache Flink processing application |
 
-The ninety-six reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the ninety-six reviewed records.
+The 102 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 102 reviewed records.
 
 ## Current recommendations
 
@@ -262,10 +270,16 @@ The ninety-six reviewed records have complete boundary assessment rows. This doe
 | Deposit Interest Rate Administration | `remediate_vendor_evidence` and `remediate_boundary_definition`; rate maintenance and pricing APIs do not establish the declared batch file; DPM-003 is shared with three other reviewed offerings | Not decided |
 | Deposit Regulatory Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; report-batch and regime-specific CRS/AEoI XML evidence do not establish a common internal-analyst regulatory dataset extract, ACI is unsupported, and DPM-003 is now confirmed shared across four reviewed records requiring class-wide identifier remediation | Not decided |
 | Payment Order & Fund Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle Release 14.2 POST Funds Transfer and Temenos transfer/payment APIs corroborate REST fund transfer, but dated release scope and ACI merchant orchestration do not establish a common mixed-consumer payment-order contract | Not decided |
-| Arrears & Collection | `remediate_vendor_evidence` and `remediate_boundary_definition`; read-only delinquency retrieval, servicing capability and collections BPM material do not establish the declared external-customer batch file or collection initiation; LEN-001 is shared with two still-unreviewed lending records | Not decided |
+| Arrears & Collection | `remediate_vendor_evidence` and `remediate_boundary_definition`; read-only delinquency retrieval, servicing capability and collections BPM material do not establish the declared external-customer batch file or collection initiation; LEN-001 is now confirmed shared across three reviewed records requiring class-wide identifier remediation | Not decided |
 | Collateral Registration & Valuation | `remediate_vendor_evidence` and `remediate_boundary_definition`; US-specific Temenos collateral creation and Finastra collateral/revaluation capability are partial, FIS lending-collateral evidence is unsupported, and no common internal-application REST contract is established | Not decided |
 | Credit Limit & Exposure Checking | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos limit administration/reporting APIs and Finastra limit-checking capability do not establish a synchronous exposure-check operation, and FIS risk-limit monitoring is a different concept | Not decided |
 | Early Settlement & Restructuring | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos payoff activity/restructuring event and Finastra restructure capability do not establish a common external-customer REST contract or state model, and FIS evidence is unsupported | Not decided |
+| Loan Disbursement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos POST LoanDisubursment/payment-order workflow and Finastra/FIS capability evidence do not establish a common external-customer REST disbursement contract; LEN-001 is now confirmed across three reviewed records requiring class-wide identifier remediation | Not decided |
+| Loan Origination Decision | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos loan-creation workflow is capability-only, Finastra assessment/approval and FIS approval rules are partial, and no common internal-application approve/decline contract is established; LEN-001 is shared across three reviewed records | Not decided |
+| Loan Repayment Schedule | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos schedule retrieval/simulation and Finastra automatic generation corroborate capability, FIS payment queues/re-amortization are capability-only, and no common external-customer REST schedule/instalment contract is established | Not decided |
+| Loan Accrual & Recalculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos event properties are capability-only, Finastra accrual modes and FIS accrual schedules/auto re-amortization are partial, and the declared internal-application batch file/run contract is not established | Not decided |
+| External Credit Scoring Integration | `remediate_vendor_evidence` and `remediate_boundary_definition`; Finastra third-party credit-bureau interfaces are partial, FIS internal risk rating is capability-only, Temenos is unsupported, and no common external-scoring REST contract is established | Not decided |
+| Interbank Credit Transfer | `remediate_vendor_evidence` and `remediate_boundary_definition`; Temenos MT SWIFT delivery/payment initiation is partial, Finastra ISO 20022 hub/MT103 confirmation evidence is capability-only, ACI is unsupported, and no common external-partner MT origination REST contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -273,12 +287,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 531 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 525 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
-## Tranche program (from 2026-12-29)
+## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 24/46 with 22 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is in progress at 30/46 with 16 records remaining. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
