@@ -67,9 +67,10 @@
 | Mobile core and RAN Tranche 4 batch 27: subscription change, admission control policy, carrier aggregation, cell capacity reporting, cell configuration, load balancing | 6 | 18 |
 | Mobile core and RAN Tranche 4 batch 28: radio bearer admission, radio resource scheduling, coverage kpi, handover execution, handover parameter optimization, mobility robustness | 6 | 18 |
 | Mobile core and RAN Tranche 4 batch 29: neighbor relation, anomaly detection, cell self-configuration, coverage & capacity optimization, energy saving, interference mitigation | 6 | 18 |
-| **Total** | **194** | **582** |
+| ERP Tranche 5 batch 30: accounting document audit, accounts receivable collections, archive document, bank statement and reconciliation, budget control, and cash position and forecasting | 6 | 18 |
+| **Total** | **200** | **600** |
 
-The 194 reviewed records are:
+The 200 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -264,15 +265,21 @@ The 194 reviewed records are:
 - `dea:integration-interface-radio-access-network-ran-self-organizing-network-coverage-capacity-optimization`
 - `dea:integration-interface-radio-access-network-ran-self-organizing-network-energy-saving`
 - `dea:integration-interface-radio-access-network-ran-self-organizing-network-interference-mitigation`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-accounting-document-audit`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-accounts-receivable-collections`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-archive-document`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-bank-statement-reconciliation`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-budget-control`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-cash-position-forecasting`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 194 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records |
-| Not yet reviewed | 433 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 582 | One row per declared vendor/project reference in the 194 reviewed records |
+| Boundary-reviewed records | 200 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 6 Tranche 5 batch records |
+| Not yet reviewed | 427 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 600 | One row per declared vendor/project reference in the 200 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -338,8 +345,17 @@ The 194 reviewed records are:
 | Secondary sources excluded from claim support (Tranche 4 batch 29) | 1 | Secondary material is not used as first-party product proof |
 | Product-mapping qualifications (Tranche 4 batch 29) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 | Shared external identifiers (Tranche 4 batch 29) | 3 | ERI-SO-003 across Anomaly Detection, Energy Saving, Interference Mitigation; HWR-SO-003 across Anomaly Detection, Energy Saving, Interference Mitigation; NOK-SO-003 across Anomaly Detection, Energy Saving, Interference Mitigation. The batch has 18 rows and 12 unique identifiers |
+| Source pages unavailable or unusable (Tranche 5 batch 30) | 27 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 5 batch 30) | 9 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Preview-only reads excluded from claim support (Tranche 5 batch 30) | 2 | Preview-only material does not support vendor-row claims or imply a missing operation |
+| Navigation-only reads excluded from claim support (Tranche 5 batch 30) | 6 | Generic navigation is not document-body evidence and does not imply absence |
+| Legacy or mismatched product reads excluded (Tranche 5 batch 30) | 2 | Legacy or different-product material is not evidence for the generic declared system and does not imply absence |
+| Out-of-scope reads excluded from claim support (Tranche 5 batch 30) | 5 | Adjacent or different-scope material was not selected for claims and does not imply absence |
+| Product-mapping qualifications (Tranche 5 batch 30) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Shared external identifiers (Tranche 5 batch 30) | 3 | D3-FI-022 across Accounting Document Audit, Cash Position & Forecasting, financial accounting payment approval release; OFU-FI-022 across Accounting Document Audit, Cash Position & Forecasting, financial accounting payment approval release; S4-FI-022 across Accounting Document Audit, Cash Position & Forecasting, financial accounting payment approval release. The batch has 18 rows and 15 unique identifiers. Payment Approval Release is outside batch 30 and remains unreviewed, so all three FI-022 collision reviews remain open |
+| Contradictory vendor evidence (Tranche 5 batch 30) | 1 | Microsoft D3-FI-022 on Accounting Document Audit explicitly conflicts with automated batch-job auditing; owner and maintainer clarification is required |
 
-The 194 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 194 reviewed records.
+The 200 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 200 reviewed records.
 
 ## Current recommendations
 
@@ -539,6 +555,12 @@ The 194 reviewed records have complete boundary assessment rows. This does not m
 | Coverage & Capacity Optimization | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial coverage or capacity optimization evidence, but no common internal-analyst file-transfer batch self-optimization contract is established | Not decided |
 | Energy Saving | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial energy-saving evidence, but no common internal-machine file-transfer batch idle-capacity energy-state contract is established | Not decided |
 | Interference Mitigation | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers are capability-only for automatic interference detection and mitigation, and no common internal-machine REST mitigation contract is established | Not decided |
+| Accounting Document Audit | `remediate_vendor_evidence` and `remediate_boundary_definition`; SAP and Oracle provide partial audit evidence, Microsoft database logging contradicts automated batch-job auditing, and no common internal-analyst file-transfer batch accounting-document audit contract is established | Not decided |
+| Accounts Receivable Collections | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial collections evidence, but no common internal-application file-transfer batch collections contract is established | Not decided |
+| Archive Document | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial archiving evidence with material product limitations, but no common internal-application file-transfer batch archive-document contract is established | Not decided |
+| Bank Statement & Reconciliation | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial bank-statement and reconciliation evidence, but no common internal-application file-transfer batch statement-import and clearing contract is established | Not decided |
+| Budget Control | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial transaction-time budget-check evidence, but no common internal-application REST budget-validation contract is established | Not decided |
+| Cash Position & Forecasting | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial cash-position and forecasting evidence, but no common internal-analyst REST cash-position and forecast contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -546,12 +568,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 433 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 427 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 42/42 reviewed: mobile core 25/25 and RAN 17/17. T4 is complete after this batch; no batch 30 is authorized. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 in progress 6/98; T6 in progress 0/56; T7 in progress 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. T4 is complete at 42/42. Batch 31 is next with 6 T5 records: financial accounting consolidation, financial accounting cost accounting, financial accounting credit master data, financial accounting customer payment posting, financial accounting expense management, financial accounting financial dimension validation, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
