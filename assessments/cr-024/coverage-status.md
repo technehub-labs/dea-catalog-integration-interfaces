@@ -56,9 +56,10 @@
 | Core banking Tranche 2 batch 16: FX netting & settlement, letter of credit issuance, money market placement, treasury end-of-period batch | 4 | 12 |
 | Telecom BSS Tranche 3 batch 17: format transformation, mediation assurance, mediation routing, partner settlement, usage correlation & deduplication, fulfillment orchestration | 6 | 18 |
 | Telecom BSS Tranche 3 batch 18: order capture, order decomposition, order fallout management, order milestone tracking, order SLA, order status notification | 6 | 18 |
-| **Total** | **130** | **390** |
+| Telecom BSS Tranche 3 batch 19: quote-to-order, catalog publication, catalog search, offer composition, pricing setup, product catalog | 6 | 18 |
+| **Total** | **136** | **408** |
 
-The 130 reviewed records are:
+The 136 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -189,15 +190,21 @@ The 130 reviewed records are:
 - `dea:integration-interface-telecom-business-support-system-bss-order-management-orchestration-order-milestone-tracking`
 - `dea:integration-interface-telecom-business-support-system-bss-order-management-orchestration-order-sla`
 - `dea:integration-interface-telecom-business-support-system-bss-order-management-orchestration-order-status-notification`
+- `dea:integration-interface-telecom-business-support-system-bss-order-management-orchestration-quote-to-order`
+- `dea:integration-interface-telecom-business-support-system-bss-product-offer-catalog-management-catalog-publication`
+- `dea:integration-interface-telecom-business-support-system-bss-product-offer-catalog-management-catalog-search`
+- `dea:integration-interface-telecom-business-support-system-bss-product-offer-catalog-management-offer-composition`
+- `dea:integration-interface-telecom-business-support-system-bss-product-offer-catalog-management-pricing-setup`
+- `dea:integration-interface-telecom-business-support-system-bss-product-offer-catalog-management-product-catalog`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 130 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 12 Tranche 3 batch records |
-| Not yet reviewed | 497 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 390 | One row per declared vendor/project reference in the 130 reviewed records |
+| Boundary-reviewed records | 136 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 18 Tranche 3 batch records |
+| Not yet reviewed | 491 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 408 | One row per declared vendor/project reference in the 136 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -220,8 +227,12 @@ The 130 reviewed records are:
 | Source pages not product-specific (Tranche 3 batch 18) | 1 | The separately retrieved Salesforce Order Management platform-events page documents a different Salesforce product and is not silently mapped to Salesforce Communications Cloud or Industries Order Management |
 | Product-mapping qualifications (Tranche 3 batch 18) | 6 | All six Amdocs rows use SVO, OSO or DigitalONE material against the generic declared Amdocs BSS Suite reference. The product relationship is stated, but suite-wide or common-contract proof is not inferred |
 | Shared external identifiers (Tranche 3 batch 18) | 3 | AMB/SCC/NCK-OM-001 are each shared by Order Capture, Order SLA, Order Status Notification and the still-unreviewed Quote-to-Order record. The other nine distinct batch-18 identifiers are unique to their intended records; the batch has 18 rows but 12 unique identifiers |
+| Source pages unavailable or unusable (Tranche 3 batch 19) | 8 | Two Amdocs reads (connectX Catalog loading shell and CatalogONE ebook), four Netcracker reads (two Product Management 404s, microservices-blog 404 and brochure form shell), one Salesforce CPQ Key Features loading/error shell and one Oracle bundles page with no readable content are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 3 batch 19) | 5 | Three Oracle reads were truncated (Product Offering GET, Creating Product Offerings PDF and External Product Catalog Integration PDF). The Appledore Catalog profile is secondary analysis, and the old Amdocs connectX page is only a general TMF overview. None supports a vendor row claim |
+| Product-mapping qualifications (Tranche 3 batch 19) | 18 | Every row uses named product/release material against its declared system reference. Amdocs BSS Suite, Netcracker and Oracle Communications are generic references; the Salesforce row uses Industries CPQ/Order Management within Communications Cloud. Suite-wide or cross-vendor proof is not inferred |
+| Shared external identifiers (Tranche 3 batch 19) | 6 | AMB/SCC/NCK-OM-001 are each shared by Order Capture, Order SLA, Order Status Notification and Quote-to-Order, now reviewed across batches 18-19. AMB/NCK/OCO-PC-002 are each shared by Catalog Search, Offer Composition and Pricing Setup. PC-001 and PC-004 identifiers are unique to their intended records; the batch has 18 rows but 12 unique identifiers |
 
-The 130 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 130 reviewed records.
+The 136 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 136 reviewed records.
 
 ## Current recommendations
 
@@ -357,6 +368,12 @@ The 130 reviewed records have complete boundary assessment rows. This does not m
 | Order Milestone Tracking | `remediate_vendor_evidence` and `remediate_boundary_definition`; milestone views and status semantics are partial, Netcracker is capability-only, and no common internal-application milestone REST contract is established | Not decided |
 | Order SLA | `remediate_vendor_evidence` and `remediate_boundary_definition`; Amdocs and Salesforce provide partial SLA/jeopardy evidence, Netcracker is capability-only, and no common internal-analyst REST contract is established; OM-001 is shared across four records | Not decided |
 | Order Status Notification | `remediate_vendor_evidence` and `remediate_boundary_definition`; Salesforce documents system-to-system notification mechanics, but no external-customer message-topic/event-push contract is established; OM-001 is shared across four records | Not decided |
+| Quote-to-Order | `remediate_vendor_evidence` and `remediate_boundary_definition`; Salesforce and Netcracker provide partial quote-submission/order-tracking evidence, Amdocs is capability-only, and no common mixed-consumer quote-conversion REST contract is established; OM-001 is shared across four records | Not decided |
+| Catalog Publication | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial downstream-publication evidence, but located API/event/synchronization mechanisms do not establish the declared internal-application file-transfer batch contract | Not decided |
+| Catalog Search | `remediate_vendor_evidence` and `remediate_boundary_definition`; Amdocs and Oracle provide partial search/filtered-retrieval evidence, Netcracker is capability-only, and no common sales-channel catalog-search REST contract is established; PC-002 is shared across three records | Not decided |
+| Offer Composition | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial offer/bundle composition evidence, but no common internal-application composition REST contract is established; PC-002 is shared across three records | Not decided |
+| Pricing Setup | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial pricing evidence, Oracle includes product-specific TMF 620 mutations, and no common internal-application pricing-plan REST contract is established; PC-002 is shared across three records | Not decided |
+| Product Catalog | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial catalog/lifecycle evidence, Oracle includes explicit product-specification REST retrieval, and no common internal-application catalog-maintenance REST contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -364,12 +381,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 497 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 491 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is in progress at 29/51 reviewed (17 pilots + 12 batch records), with 22 remaining; BSS is 13/28 and OSS is 16/23. The next batch is another T3 batch. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is in progress at 35/51 reviewed (17 pilots + 18 batch records), with 16 remaining; BSS is 19/28 and OSS is 16/23. The next batch is another T3 batch, only when requested. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
