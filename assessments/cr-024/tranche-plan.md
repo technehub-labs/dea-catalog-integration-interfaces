@@ -20,7 +20,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 49 | 0 |
 | T2 | Core banking | `core-banking-system` | 46 | 46 | 0 |
 | T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 51 | 0 |
-| T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 12 | 30 |
+| T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 18 | 24 |
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 0 | 98 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 0 | 56 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 0 | 93 |
@@ -28,7 +28,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches, Tranche 2 batches 9-16 (46 core-banking-system records), Tranche 3 batches 17-22 (34 telecom batch records), and Tranche 4 batches 23-24 (six records per batch), reviewed 2026-12-29 through 2026-12-30. Tranche 3 also includes 17 pilots, giving 51/51 reviewed and completing T3.
+Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches, Tranche 2 batches 9-16 (46 core-banking-system records), Tranche 3 batches 17-22 (34 telecom batch records), and Tranche 4 batches 23-25 (six records per batch), reviewed 2026-12-29 through 2026-12-30. Tranche 3 also includes 17 pilots, giving 51/51 reviewed and completing T3.
 
 ## Batch execution protocol
 
@@ -52,7 +52,7 @@ Rules:
 - **T1 (complete):** card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 fully reviewed. Remaining in T1: 0.
 - **T2 (complete):** 46/46 core-banking-system records reviewed in batches 9-16; 0 remaining. Payments-financial-messaging is complete at 8/8 and trade-finance-treasury is complete at 9/9.
 - **T3 (complete):** 51/51 reviewed (17 pilots + 34 batch records). Telecom BSS is 28/28 and telecom OSS is 23/23. No `exact_boundary` claim is verified.
-- **T4 (in progress):** 12/42 reviewed. Mobile core is 12/25 and RAN is 0/17. Batch 25 is next with six T4 records: mobility session management session establishment, policy control charging policy control, policy control policy decision delivery, policy control policy reporting, policy control qos policy enforcement, policy control sponsorship policy, subject to updated main and green CI. Batches 23-29 cover the 42 T4 records; no batch 30 is authorized.
+- **T4 (in progress):** 18/42 reviewed. Mobile core is 18/25 and RAN is 0/17. Batch 26 is next with six T4 records: policy control usage quota enforcement, subscriber data management authentication vector provisioning, subscriber data management consent management, subscriber data management family group subscription, subscriber data management subscriber data replication, subscriber data management subscriber profile management, subject to updated main and green CI. Batches 23-29 cover the 42 T4 records; no batch 30 is authorized.
 - **T5-T10:** per-record status in `tranche-register.csv`; other tranches retain the reviewed-to-date counts shown above.
-- All owner decisions remain `not_decided`; every shared external-identifier collision, including ERI-MS-001 across Mobility Registration Update, Paging, Registration & Authentication; NKC-MS-001 across Mobility Registration Update, Paging, Registration & Authentication; ZTE-MS-001 across Mobility Registration Update, Paging, Registration & Authentication, requires maintainer/owner review.
+- All owner decisions remain `not_decided`; every shared external-identifier collision, including ERI-PC-002 across Charging Policy Control, Policy Reporting, Sponsorship Policy, policy control usage quota enforcement; HWE-PC-002 across Charging Policy Control, Policy Reporting, Sponsorship Policy, policy control usage quota enforcement; NKC-PC-002 across Charging Policy Control, Policy Reporting, Sponsorship Policy, policy control usage quota enforcement, requires maintainer/owner review.
 
