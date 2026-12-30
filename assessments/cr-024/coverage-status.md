@@ -65,9 +65,10 @@
 | Mobile core and RAN Tranche 4 batch 25: session establishment, charging policy control, policy decision delivery, policy reporting, qos policy enforcement, sponsorship policy | 6 | 18 |
 | Mobile core and RAN Tranche 4 batch 26: usage quota enforcement, authentication vector provisioning, consent management, family & group subscription, subscriber data replication, subscriber profile management | 6 | 18 |
 | Mobile core and RAN Tranche 4 batch 27: subscription change, admission control policy, carrier aggregation, cell capacity reporting, cell configuration, load balancing | 6 | 18 |
-| **Total** | **182** | **546** |
+| Mobile core and RAN Tranche 4 batch 28: radio bearer admission, radio resource scheduling, coverage kpi, handover execution, handover parameter optimization, mobility robustness | 6 | 18 |
+| **Total** | **188** | **564** |
 
-The 182 reviewed records are:
+The 188 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -250,15 +251,21 @@ The 182 reviewed records are:
 - `dea:integration-interface-radio-access-network-ran-cell-radio-resource-management-cell-capacity-reporting`
 - `dea:integration-interface-radio-access-network-ran-cell-radio-resource-management-cell-configuration`
 - `dea:integration-interface-radio-access-network-ran-cell-radio-resource-management-load-balancing`
+- `dea:integration-interface-radio-access-network-ran-cell-radio-resource-management-radio-bearer-admission`
+- `dea:integration-interface-radio-access-network-ran-cell-radio-resource-management-radio-resource-scheduling`
+- `dea:integration-interface-radio-access-network-ran-handover-mobility-optimization-coverage-kpi`
+- `dea:integration-interface-radio-access-network-ran-handover-mobility-optimization-handover-execution`
+- `dea:integration-interface-radio-access-network-ran-handover-mobility-optimization-handover-parameter-optimization`
+- `dea:integration-interface-radio-access-network-ran-handover-mobility-optimization-mobility-robustness`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 182 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 30 Tranche 4 batch records |
-| Not yet reviewed | 445 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 546 | One row per declared vendor/project reference in the 182 reviewed records |
+| Boundary-reviewed records | 188 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 36 Tranche 4 batch records |
+| Not yet reviewed | 439 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 564 | One row per declared vendor/project reference in the 188 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -316,8 +323,12 @@ The 182 reviewed records are:
 | Source reads excluded from claim support (Tranche 4 batch 27) | 2 | Truncated reads do not support vendor-row claims or imply a missing operation |
 | Product-mapping qualifications (Tranche 4 batch 27) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 | Shared external identifiers (Tranche 4 batch 27) | 3 | ERI-RR-002 across Admission Control Policy, Carrier Aggregation, Cell Capacity Reporting, cell radio resource management radio bearer admission; HWR-RR-002 across Admission Control Policy, Carrier Aggregation, Cell Capacity Reporting, cell radio resource management radio bearer admission; NOK-RR-002 across Admission Control Policy, Carrier Aggregation, Cell Capacity Reporting, cell radio resource management radio bearer admission. The batch has 18 rows and 12 unique identifiers |
+| Source pages unavailable or unusable (Tranche 4 batch 28) | 2 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 4 batch 28) | 1 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Product-mapping qualifications (Tranche 4 batch 28) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Shared external identifiers (Tranche 4 batch 28) | 6 | ERI-HM-001 across Coverage KPI, Handover Execution, Mobility Robustness; ERI-RR-002 across cell radio resource management admission control policy, cell radio resource management carrier aggregation, cell radio resource management cell capacity reporting, Radio Bearer Admission; HWR-HM-001 across Coverage KPI, Handover Execution, Mobility Robustness; HWR-RR-002 across cell radio resource management admission control policy, cell radio resource management carrier aggregation, cell radio resource management cell capacity reporting, Radio Bearer Admission; NOK-RR-002 across cell radio resource management admission control policy, cell radio resource management carrier aggregation, cell radio resource management cell capacity reporting, Radio Bearer Admission; ZTE-HM-001 across Coverage KPI, Handover Execution, Mobility Robustness. The batch has 18 rows and 12 unique identifiers |
 
-The 182 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 182 reviewed records.
+The 188 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 188 reviewed records.
 
 ## Current recommendations
 
@@ -505,6 +516,12 @@ The 182 reviewed records have complete boundary assessment rows. This does not m
 | Cell Capacity Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson provides partial cell-capacity insight, Huawei and Nokia are capability-only, and no common cell-utilization and headroom event-stream contract is established | Not decided |
 | Cell Configuration | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and Nokia provide partial cell or carrier configuration evidence, Huawei is capability-only, and no common internal-machine REST configuration contract is established | Not decided |
 | Load Balancing | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and Nokia provide partial load-balancing evidence, Huawei is capability-only, and no common internal-machine REST cross-cell load-balancing contract is established | Not decided |
+| Radio Bearer Admission | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers are capability-only for radio-bearer admission, and no common internal-machine REST admission-decision contract is established | Not decided |
+| Radio Resource Scheduling | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers are capability-only for cross-user radio-resource scheduling, and no common internal-machine REST scheduling contract is established | Not decided |
+| Coverage KPI | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and ZTE provide partial KPI or mobility-measurement evidence, Huawei is capability-only, and no common mobility-KPI event-stream contract is established | Not decided |
+| Handover Execution | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and ZTE provide partial handover-execution evidence, Huawei is capability-only, and no common internal-machine REST handover-execution contract is established | Not decided |
+| Handover Parameter Optimization | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson provides partial handover-parameter optimization evidence, Huawei and ZTE are capability-only, and no common statistics file-transfer batch contract is established | Not decided |
+| Mobility Robustness | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson provides partial handover-failure-type evidence, Huawei and ZTE are capability-only, and no common mobility-failure event-stream contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -512,12 +529,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 445 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 439 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 30/42 reviewed: mobile core 25/25 and RAN 5/17. Batch 28 is next with six T4 records: cell radio resource management radio bearer admission, cell radio resource management radio resource scheduling, handover mobility optimization coverage kpi, handover mobility optimization handover execution, handover mobility optimization handover parameter optimization, handover mobility optimization mobility robustness, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 36/42 reviewed: mobile core 25/25 and RAN 11/17. Batch 29 is next with six T4 records: handover mobility optimization neighbor relation, self organizing network anomaly detection, self organizing network cell self configuration, self organizing network coverage capacity optimization, self organizing network energy saving, self organizing network interference mitigation, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
