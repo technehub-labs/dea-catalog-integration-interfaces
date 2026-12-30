@@ -61,9 +61,10 @@
 | Telecom BSS/OSS Tranche 3 batch 21: invoice generation, revenue assurance, usage rating, threshold breach detection, activation audit, bulk provisioning | 6 | 18 |
 | Telecom OSS Tranche 3 batch 22: network element configuration, provisioning rollback, provisioning validation, service activation | 4 | 12 |
 | Mobile core and RAN Tranche 4 batch 23: balance management, charging data record generation, charging mediation, online charging authorization, quota reservation, rating engine interface | 6 | 18 |
-| **Total** | **158** | **474** |
+| Mobile core and RAN Tranche 4 batch 24: bearer & pdu continuity, detach management, handover execution, mobility registration update, paging, registration & authentication | 6 | 18 |
+| **Total** | **164** | **492** |
 
-The 158 reviewed records are:
+The 164 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -222,15 +223,21 @@ The 158 reviewed records are:
 - `dea:integration-interface-mobile-core-network-epc-5gc-charging-function-online-charging-authorization`
 - `dea:integration-interface-mobile-core-network-epc-5gc-charging-function-quota-reservation`
 - `dea:integration-interface-mobile-core-network-epc-5gc-charging-function-rating-engine-interface`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-bearer-pdu-continuity`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-detach-management`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-handover-execution`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-mobility-registration-update`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-paging`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-registration-authentication`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 158 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 6 Tranche 4 batch records |
-| Not yet reviewed | 469 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 474 | One row per declared vendor/project reference in the 158 reviewed records |
+| Boundary-reviewed records | 164 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 12 Tranche 4 batch records |
+| Not yet reviewed | 463 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 492 | One row per declared vendor/project reference in the 164 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -275,8 +282,11 @@ The 158 reviewed records are:
 | Product-mapping qualifications (Tranche 4 batch 23) | 18 | Every row uses named product and release material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 | Shared external identifiers (Tranche 4 batch 23) | 3 | NKC/ERI/MXX-OC-001 complete a four-record collision review across Balance Management, Charging Mediation, Online Charging Authorization and Rating Engine Interface. The batch has 18 rows and 9 unique identifiers |
 | Matrixx ownership qualification (Tranche 4 batch 23) | 6 | All six Matrixx rows use Amdocs-owned product evidence and count as one publisher independent from Nokia and Ericsson. No separate Amdocs reference exists in these records, so there is no double count |
+| Source reads excluded from claim support (Tranche 4 batch 24) | 4 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Product-mapping qualifications (Tranche 4 batch 24) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Shared external identifiers (Tranche 4 batch 24) | 3 | ERI-MS-001 across Mobility Registration Update, Paging, Registration & Authentication; NKC-MS-001 across Mobility Registration Update, Paging, Registration & Authentication; ZTE-MS-001 across Mobility Registration Update, Paging, Registration & Authentication. The batch has 18 rows and 12 unique identifiers |
 
-The 158 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 158 reviewed records.
+The 164 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 164 reviewed records.
 
 ## Current recommendations
 
@@ -440,6 +450,12 @@ The 158 reviewed records have complete boundary assessment rows. This does not m
 | Online Charging Authorization | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial online-charging evidence, and no common internal-machine REST session-authorization contract is established | Not decided |
 | Quota Reservation | `remediate_vendor_evidence` and `remediate_boundary_definition`; Nokia and Matrixx provide partial quota evidence, Ericsson is capability-only, and no common internal-machine REST reserve-and-deduct contract is established | Not decided |
 | Rating Engine Interface | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial rating evidence, and no common internal-machine REST usage-event and price-determination contract is established | Not decided |
+| Bearer & PDU Continuity | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and ZTE provide partial continuity evidence, Nokia is capability-only, and no common internal-machine REST bearer and PDU-continuity contract is established | Not decided |
+| Detach Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers are capability-only for inactive-UE detach, and no common internal-machine REST detach contract is established | Not decided |
+| Handover Execution | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and ZTE provide partial handover evidence, Nokia is capability-only, and no common internal-machine REST handover-execution contract is established | Not decided |
+| Mobility Registration Update | `remediate_vendor_evidence` and `remediate_boundary_definition`; ZTE provides partial registration evidence, Nokia and Ericsson are capability-only, and no common internal-machine REST registration-area update contract is established | Not decided |
+| Paging | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and ZTE provide partial paging evidence, Nokia is capability-only, and no common internal-machine REST idle-device paging contract is established | Not decided |
+| Registration & Authentication | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial registration or authorization evidence, and no common internal-machine REST authentication-and-registration contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -447,12 +463,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 469 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 463 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 6/42 reviewed: mobile core 6/25 and RAN 0/17. Batch 24 is next with T4 register records 7-12 in the authorized batches 20-29 sequence, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 12/42 reviewed: mobile core 12/25 and RAN 0/17. Batch 25 is next with six T4 records: mobility session management session establishment, policy control charging policy control, policy control policy decision delivery, policy control policy reporting, policy control qos policy enforcement, policy control sponsorship policy, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
