@@ -62,9 +62,10 @@
 | Telecom OSS Tranche 3 batch 22: network element configuration, provisioning rollback, provisioning validation, service activation | 4 | 12 |
 | Mobile core and RAN Tranche 4 batch 23: balance management, charging data record generation, charging mediation, online charging authorization, quota reservation, rating engine interface | 6 | 18 |
 | Mobile core and RAN Tranche 4 batch 24: bearer & pdu continuity, detach management, handover execution, mobility registration update, paging, registration & authentication | 6 | 18 |
-| **Total** | **164** | **492** |
+| Mobile core and RAN Tranche 4 batch 25: session establishment, charging policy control, policy decision delivery, policy reporting, qos policy enforcement, sponsorship policy | 6 | 18 |
+| **Total** | **170** | **510** |
 
-The 164 reviewed records are:
+The 170 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -229,15 +230,21 @@ The 164 reviewed records are:
 - `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-mobility-registration-update`
 - `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-paging`
 - `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-registration-authentication`
+- `dea:integration-interface-mobile-core-network-epc-5gc-mobility-session-management-session-establishment`
+- `dea:integration-interface-mobile-core-network-epc-5gc-policy-control-charging-policy-control`
+- `dea:integration-interface-mobile-core-network-epc-5gc-policy-control-policy-decision-delivery`
+- `dea:integration-interface-mobile-core-network-epc-5gc-policy-control-policy-reporting`
+- `dea:integration-interface-mobile-core-network-epc-5gc-policy-control-qos-policy-enforcement`
+- `dea:integration-interface-mobile-core-network-epc-5gc-policy-control-sponsorship-policy`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 164 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 12 Tranche 4 batch records |
-| Not yet reviewed | 463 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 492 | One row per declared vendor/project reference in the 164 reviewed records |
+| Boundary-reviewed records | 170 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 18 Tranche 4 batch records |
+| Not yet reviewed | 457 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 510 | One row per declared vendor/project reference in the 170 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -285,8 +292,12 @@ The 164 reviewed records are:
 | Source reads excluded from claim support (Tranche 4 batch 24) | 4 | Truncated reads do not support vendor-row claims or imply a missing operation |
 | Product-mapping qualifications (Tranche 4 batch 24) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 | Shared external identifiers (Tranche 4 batch 24) | 3 | ERI-MS-001 across Mobility Registration Update, Paging, Registration & Authentication; NKC-MS-001 across Mobility Registration Update, Paging, Registration & Authentication; ZTE-MS-001 across Mobility Registration Update, Paging, Registration & Authentication. The batch has 18 rows and 12 unique identifiers |
+| Source pages unavailable or unusable (Tranche 4 batch 25) | 3 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 4 batch 25) | 3 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Product-mapping qualifications (Tranche 4 batch 25) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Shared external identifiers (Tranche 4 batch 25) | 3 | ERI-PC-002 across Charging Policy Control, Policy Reporting, Sponsorship Policy, policy control usage quota enforcement; HWE-PC-002 across Charging Policy Control, Policy Reporting, Sponsorship Policy, policy control usage quota enforcement; NKC-PC-002 across Charging Policy Control, Policy Reporting, Sponsorship Policy, policy control usage quota enforcement. The batch has 18 rows and 12 unique identifiers |
 
-The 164 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 164 reviewed records.
+The 170 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 170 reviewed records.
 
 ## Current recommendations
 
@@ -456,6 +467,12 @@ The 164 reviewed records have complete boundary assessment rows. This does not m
 | Mobility Registration Update | `remediate_vendor_evidence` and `remediate_boundary_definition`; ZTE provides partial registration evidence, Nokia and Ericsson are capability-only, and no common internal-machine REST registration-area update contract is established | Not decided |
 | Paging | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and ZTE provide partial paging evidence, Nokia is capability-only, and no common internal-machine REST idle-device paging contract is established | Not decided |
 | Registration & Authentication | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial registration or authorization evidence, and no common internal-machine REST authentication-and-registration contract is established | Not decided |
+| Session Establishment | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial session-establishment evidence, but session release and a common internal-machine REST contract remain unverified | Not decided |
+| Charging Policy Control | `remediate_vendor_evidence` and `remediate_boundary_definition`; Nokia and Ericsson provide partial charging-policy evidence, Huawei is capability-only, and no common internal-machine REST charging-treatment contract is established | Not decided |
+| Policy Decision Delivery | `remediate_vendor_evidence` and `remediate_boundary_definition`; Nokia provides partial policy-rule evidence, Ericsson and Huawei are capability-only for delivery, and no common internal-machine REST decision-delivery contract is established | Not decided |
+| Policy Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers are capability-only for policy reporting, and no batch file-transfer report of policy rule usage and enforcement is established | Not decided |
+| QoS Policy Enforcement | `remediate_vendor_evidence` and `remediate_boundary_definition`; Nokia and Ericsson provide partial QoS-policy evidence, Huawei is capability-only, and no common internal-machine REST per-subscription enforcement contract is established | Not decided |
+| Sponsorship Policy | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers are capability-only for sponsored-data policy, and no common internal-machine REST sponsorship contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -463,12 +480,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 463 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 457 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 12/42 reviewed: mobile core 12/25 and RAN 0/17. Batch 25 is next with six T4 records: mobility session management session establishment, policy control charging policy control, policy control policy decision delivery, policy control policy reporting, policy control qos policy enforcement, policy control sponsorship policy, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is complete at 51/51 reviewed (17 pilots + 34 batch records); BSS is 28/28 and OSS is 23/23. T4 mobile core and RAN is 18/42 reviewed: mobile core 18/25 and RAN 0/17. Batch 26 is next with six T4 records: policy control usage quota enforcement, subscriber data management authentication vector provisioning, subscriber data management consent management, subscriber data management family group subscription, subscriber data management subscriber data replication, subscriber data management subscriber profile management, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
