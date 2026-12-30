@@ -71,9 +71,10 @@
 | ERP Tranche 5 batch 31: consolidation, cost accounting, credit master data, customer payment posting, expense management, and financial dimension validation | 6 | 18 |
 | ERP Tranche 5 batch 32: financial statement reporting, fixed asset accounting, general ledger posting, intercompany accounting, invoice to pay workflow, and ledger balancing currency | 6 | 18 |
 | ERP Tranche 5 batch 33: outbound payment file, payment approval and release, payment run, period-end close, profit center accounting, and project accounting and billing | 6 | 18 |
-| **Total** | **218** | **654** |
+| ERP Tranche 5 batch 34: revenue recognition, standards-based integration, statutory reporting, supplier invoice capture, tax determination and reporting, and three-way matching | 6 | 18 |
+| **Total** | **224** | **672** |
 
-The 218 reviewed records are:
+The 224 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -292,15 +293,21 @@ The 218 reviewed records are:
 - `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-period-end-close`
 - `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-profit-center-accounting`
 - `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-project-accounting-billing`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-revenue-recognition`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-standards-based-integration`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-statutory-reporting`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-supplier-invoice-capture`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-tax-determination-reporting`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-financial-accounting-three-way-matching`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 218 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 24 Tranche 5 batch records |
-| Not yet reviewed | 409 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 654 | One row per declared vendor/project reference in the 218 reviewed records |
+| Boundary-reviewed records | 224 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 30 Tranche 5 batch records |
+| Not yet reviewed | 403 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 672 | One row per declared vendor/project reference in the 224 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -395,8 +402,14 @@ The 218 reviewed records are:
 | Out-of-scope reads excluded from claim support (Tranche 5 batch 33) | 1 | Adjacent or different-scope material was not selected for claims and does not imply absence |
 | Other excluded reads (Tranche 5 batch 33) | 1 | Excluded material does not support claims and does not imply absence |
 | Product-mapping qualifications (Tranche 5 batch 33) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Source pages unavailable or unusable (Tranche 5 batch 34) | 18 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 5 batch 34) | 5 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading-only reads excluded from claim support (Tranche 5 batch 34) | 5 | Loading-only reads are not document-body evidence and do not imply absence |
+| Out-of-scope reads excluded from claim support (Tranche 5 batch 34) | 2 | Older-version or different-product material was not selected for claims and does not imply absence |
+| Other excluded reads (Tranche 5 batch 34) | 1 | Excluded material does not support claims and does not imply absence |
+| Product-mapping qualifications (Tranche 5 batch 34) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 218 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 218 reviewed records.
+The 224 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 224 reviewed records.
 
 ## Current recommendations
 
@@ -620,6 +633,12 @@ The 218 reviewed records have complete boundary assessment rows. This does not m
 | Period-End Close | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial period-close evidence with explicit module, activation, country, deployment and monitoring qualifications, but no common internal-application file-transfer batch close contract is established | Not decided |
 | Profit Center Accounting | `remediate_vendor_evidence` and `remediate_boundary_definition`; SAP provides partial scoped profit-center evidence, Microsoft and Oracle provide only adjacent capability evidence, and no common internal-analyst file-transfer batch profit-center posting contract is established | Not decided |
 | Project Accounting & Billing | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial project accounting and billing evidence with product, scope, third-party-export and currency qualifications, but no common internal-application file-transfer batch contract is established | Not decided |
+| Revenue Recognition | `remediate_vendor_evidence` and `remediate_boundary_definition`; Oracle and SAP provide partial scoped revenue-recognition evidence, Microsoft provides only deprecated-feature evidence, and no common internal-application file-transfer batch revenue contract is established | Not decided |
+| Standards-Based Integration | `remediate_vendor_evidence` and `remediate_boundary_definition`; Workday and Microsoft provide partial generic integration evidence, SAP provides only product-master IDoc evidence, and no common internal-machine REST financial-accounting integration contract is established | Not decided |
+| Statutory Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; SAP and Microsoft provide partial statutory-reporting evidence, Oracle provides only general reporting and SOX-control evidence, and no common internal-analyst file-transfer batch statutory contract is established | Not decided |
+| Supplier Invoice Capture | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial supplier-invoice capture evidence with error-specific, attachment and channel qualifications, but no common internal-application REST capture-and-post contract is established | Not decided |
+| Tax Determination & Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial tax determination and reporting evidence with protocol, country, partner and release qualifications, but no common internal-application file-transfer batch tax contract is established | Not decided |
+| Three-Way Matching | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial three-way matching evidence with procurement, policy and tolerance qualifications, but no common internal-application REST matching contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -627,12 +646,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 409 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 403 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 in progress 24/98; T6 in progress 0/56; T7 in progress 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. T4 is complete at 42/42. Batch 34 is next with 6 T5 records: revenue recognition, standards-based integration, statutory reporting, supplier invoice capture, tax determination and reporting, three-way matching, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 in progress 30/98; T6 in progress 0/56; T7 in progress 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 35 is next with 6 T5 records: benefits enrollment, employee master data, employee self-service portal, leave and accrual administration, organization assignment, payroll accounting interface, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
