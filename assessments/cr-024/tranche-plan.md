@@ -18,7 +18,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | Tranche | Domain | System classes | Records | Reviewed to date | Remaining |
 |---|---|---|---:|---:|---:|
 | T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 49 | 0 |
-| T2 | Core banking | `core-banking-system` | 46 | 36 | 10 |
+| T2 | Core banking | `core-banking-system` | 46 | 42 | 4 |
 | T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 17 | 34 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 0 | 42 |
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 0 | 98 |
@@ -28,7 +28,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches (4 card-payment-network, 28 payment-processing-platform and 11 financial-messaging-network records), and Tranche 2 batches 9-14 (36 core-banking-system records), reviewed 2026-12-29 through 2026-12-30.
+Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches (4 card-payment-network, 28 payment-processing-platform and 11 financial-messaging-network records), and Tranche 2 batches 9-15 (42 core-banking-system records), reviewed 2026-12-29 through 2026-12-30.
 
 ## Batch execution protocol
 
@@ -50,7 +50,7 @@ Rules:
 ## Current status
 
 - **T1 (complete):** card-payment-network 8/8, payment-processing-platform 29/29 (1 pilot + 28 batch records) and financial-messaging-network 12/12 (1 pilot + 11 batch records) fully reviewed. Remaining in T1: 0.
-- **T2 (in progress):** 36/46 core-banking-system records reviewed in batches 9-14; 10 remaining. Payments-financial-messaging is 7/8 and trade-finance-treasury is 0/9.
+- **T2 (in progress):** 42/46 core-banking-system records reviewed in batches 9-15; 4 remaining. Payments-financial-messaging is complete at 8/8 and trade-finance-treasury is 5/9.
 - **T3-T10:** not started; per-record status in `tranche-register.csv`.
-- Next batch: remaining 10 T2 core-banking-system records, beginning with sepa-ach-payment-file and the three TRF-003 records (fx-deal-capture, guarantee-avalisation and treasury-position-risk-reporting) to complete that collision assessment, then the remaining trade-finance-treasury records, then T3. The three TRF-003 records remain `not_reviewed` until their substantive review.
+- Next batch: the four remaining T2 core-banking-system records: fx-netting-settlement, letter-of-credit-issuance, money-market-placement and treasury-end-of-period-batch, then T3. TRF-003 is now fully reviewed across FX Deal Capture, Guarantee & Avalisation and Treasury Position & Risk Reporting; the four batch-16 records remain `not_reviewed` until their substantive review.
 
