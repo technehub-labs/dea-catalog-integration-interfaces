@@ -21,14 +21,14 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T2 | Core banking | `core-banking-system` | 46 | 46 | 0 |
 | T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 51 | 0 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 42 | 0 |
-| T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 0 | 98 |
+| T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 6 | 92 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 0 | 56 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 0 | 93 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 1 | 47 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches, Tranche 2 batches 9-16 (46 core-banking-system records), Tranche 3 batches 17-22 (34 telecom batch records), and Tranche 4 batches 23-29 (six records per batch), reviewed 2026-12-29 through 2026-12-30. Tranche 3 also includes 17 pilots, giving 51/51 reviewed and completing T3.
+Reviewed-to-date includes the 29 pilot records and review batches 1-30, reviewed 2026-12-29 through 2026-12-30. Batch 30 adds 6 T5 records. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -49,10 +49,15 @@ Rules:
 
 ## Current status
 
-- **T1 (complete):** card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 fully reviewed. Remaining in T1: 0.
-- **T2 (complete):** 46/46 core-banking-system records reviewed in batches 9-16; 0 remaining. Payments-financial-messaging is complete at 8/8 and trade-finance-treasury is complete at 9/9.
-- **T3 (complete):** 51/51 reviewed (17 pilots + 34 batch records). Telecom BSS is 28/28 and telecom OSS is 23/23. No `exact_boundary` claim is verified.
-- **T4 (complete):** 42/42 reviewed. Mobile core is 25/25 and RAN is 17/17. T4 is complete after this batch; no batch 30 is authorized. Batches 23-29 cover the 42 T4 records; no batch 30 is authorized.
-- **T5-T10:** per-record status in `tranche-register.csv`; other tranches retain the reviewed-to-date counts shown above.
-- All owner decisions remain `not_decided`; every shared external-identifier collision, including ERI-SO-003 across Anomaly Detection, Energy Saving, Interference Mitigation; HWR-SO-003 across Anomaly Detection, Energy Saving, Interference Mitigation; NOK-SO-003 across Anomaly Detection, Energy Saving, Interference Mitigation, requires maintainer/owner review.
+- **T1 (complete):** 49/49 reviewed; 0 remaining.
+- **T2 (complete):** 46/46 reviewed; 0 remaining.
+- **T3 (complete):** 51/51 reviewed; 0 remaining.
+- **T4 (complete):** 42/42 reviewed; 0 remaining.
+- **T5 (in progress):** 6/98 reviewed; 92 remaining. Current groups: enterprise-resource-planning-erp-system 6/98. Batch 31 is next with 6 T5 records: financial accounting consolidation, financial accounting cost accounting, financial accounting credit master data, financial accounting customer payment posting, financial accounting expense management, financial accounting financial dimension validation, subject to updated main and green CI.
+- **T6 (in progress):** 0/56 reviewed; 56 remaining.
+- **T7 (in progress):** 0/93 reviewed; 93 remaining.
+- **T8 (in progress):** 1/48 reviewed; 47 remaining.
+- **T9 (in progress):** 2/71 reviewed; 69 remaining.
+- **T10 (in progress):** 3/73 reviewed; 70 remaining.
+- All owner decisions remain `not_decided`; every shared external-identifier collision, including D3-FI-022 across Accounting Document Audit, Cash Position & Forecasting, financial accounting payment approval release; OFU-FI-022 across Accounting Document Audit, Cash Position & Forecasting, financial accounting payment approval release; S4-FI-022 across Accounting Document Audit, Cash Position & Forecasting, financial accounting payment approval release, requires maintainer/owner review. Payment Approval Release is outside batch 30 and remains unreviewed, so all three FI-022 collision reviews remain open.
 
