@@ -19,7 +19,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 |---|---|---|---:|---:|---:|
 | T1 | Payments & financial messaging | `card-payment-network`, `payment-processing-platform`, `financial-messaging-network` | 49 | 49 | 0 |
 | T2 | Core banking | `core-banking-system` | 46 | 46 | 0 |
-| T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 41 | 10 |
+| T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 47 | 4 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 0 | 42 |
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 0 | 98 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 0 | 56 |
@@ -28,7 +28,7 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches (4 card-payment-network, 28 payment-processing-platform and 11 financial-messaging-network records), Tranche 2 batches 9-16 (46 core-banking-system records), and Tranche 3 batches 17-20 (24 telecom-BSS records), reviewed 2026-12-29 through 2026-12-30.
+Reviewed-to-date includes the 29 pilot records, eight Tranche 1 batches (4 card-payment-network, 28 payment-processing-platform and 11 financial-messaging-network records), Tranche 2 batches 9-16 (46 core-banking-system records), and Tranche 3 batches 17-21 (30 telecom batch records), reviewed 2026-12-29 through 2026-12-30. Tranche 3 also includes 17 pilots, giving 47/51 reviewed.
 
 ## Batch execution protocol
 
@@ -51,7 +51,7 @@ Rules:
 
 - **T1 (complete):** card-payment-network 8/8, payment-processing-platform 29/29 (1 pilot + 28 batch records) and financial-messaging-network 12/12 (1 pilot + 11 batch records) fully reviewed. Remaining in T1: 0.
 - **T2 (complete):** 46/46 core-banking-system records reviewed in batches 9-16; 0 remaining. Payments-financial-messaging is complete at 8/8 and trade-finance-treasury is complete at 9/9.
-- **T3 (in progress):** 41/51 reviewed (17 pilots + 24 batch records), with 10 remaining. Telecom BSS is 25/28 and telecom OSS is 16/23. Batch 20 reviewed Product Lifecycle and five Rating & Billing records; no `exact_boundary` claim is verified.
+- **T3 (in progress):** 47/51 reviewed (17 pilots + 30 batch records), with 4 remaining. Telecom BSS is 28/28 and telecom OSS is 19/23. Batch 21 reviewed three Rating & Billing records and three OSS performance/provisioning records; no `exact_boundary` claim is verified.
 - **T4-T10:** per-record status in `tranche-register.csv`; other tranches retain the reviewed-to-date counts shown above.
-- Next batch: batch 21 with six remaining T3 records in the authorized batches 20-29 sequence, subject to updated main and green CI. T2 remains complete at 46/46 and no core-banking records remain `not_reviewed`. All owner decisions remain `not_decided`; the Amdocs/Matrixx ownership correction candidate, MC-001, OM-001, PC-002 and five-record RB-002 collisions require maintainer/owner review.
+- Next batch: batch 22 with the final four remaining T3 records in the authorized batches 20-29 sequence, subject to updated main and green CI. T2 remains complete at 46/46 and no core-banking records remain `not_reviewed`. All owner decisions remain `not_decided`; the Amdocs/Matrixx ownership correction candidate, MC-001, OM-001, PC-002, five-record RB-002 and three-record PA-002 collisions require maintainer/owner review.
 
