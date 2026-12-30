@@ -58,9 +58,10 @@
 | Telecom BSS Tranche 3 batch 18: order capture, order decomposition, order fallout management, order milestone tracking, order SLA, order status notification | 6 | 18 |
 | Telecom BSS Tranche 3 batch 19: quote-to-order, catalog publication, catalog search, offer composition, pricing setup, product catalog | 6 | 18 |
 | Telecom BSS Tranche 3 batch 20: product lifecycle, balance & payment processing, billing adjustment, billing inquiry, collection & dunning, discount & promotion | 6 | 18 |
-| **Total** | **142** | **426** |
+| Telecom BSS/OSS Tranche 3 batch 21: invoice generation, revenue assurance, usage rating, threshold breach detection, activation audit, bulk provisioning | 6 | 18 |
+| **Total** | **148** | **444** |
 
-The 142 reviewed records are:
+The 148 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -203,15 +204,21 @@ The 142 reviewed records are:
 - `dea:integration-interface-telecom-business-support-system-bss-rating-billing-billing-inquiry`
 - `dea:integration-interface-telecom-business-support-system-bss-rating-billing-collection-dunning`
 - `dea:integration-interface-telecom-business-support-system-bss-rating-billing-discount-promotion`
+- `dea:integration-interface-telecom-business-support-system-bss-rating-billing-invoice-generation`
+- `dea:integration-interface-telecom-business-support-system-bss-rating-billing-revenue-assurance`
+- `dea:integration-interface-telecom-business-support-system-bss-rating-billing-usage-rating`
+- `dea:integration-interface-telecom-operations-support-system-oss-performance-management-threshold-breach-detection`
+- `dea:integration-interface-telecom-operations-support-system-oss-service-provisioning-activation-activation-audit`
+- `dea:integration-interface-telecom-operations-support-system-oss-service-provisioning-activation-bulk-provisioning`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 142 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 24 Tranche 3 batch records |
-| Not yet reviewed | 485 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 426 | One row per declared vendor/project reference in the 142 reviewed records |
+| Boundary-reviewed records | 148 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 30 Tranche 3 batch records |
+| Not yet reviewed | 479 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 444 | One row per declared vendor/project reference in the 148 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -242,8 +249,12 @@ The 142 reviewed records are:
 | Source reads excluded from claim support (Tranche 3 batch 20) | 5 | The Amdocs AWS PDF and Ericsson Appledore page were truncated, with the Appledore page also secondary analysis. Three Oracle reads were truncated: REST Endpoints, account package POST and batch-refund validation POST. None supports a vendor row claim |
 | Product-mapping qualifications (Tranche 3 batch 20) | 18 | Every row uses named product, release or customer-case material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 | Shared external identifiers (Tranche 3 batch 20) | 6 | AMB/ERI/OCO-RB-002 are each shared by Billing Adjustment, Billing Inquiry, Collection & Dunning, Discount & Promotion and the still-unreviewed Revenue Assurance record. PC-003 and RB-004 identifiers are unique to their intended records; the batch has 18 rows but 9 unique identifiers |
+| Source pages unavailable or unusable (Tranche 3 batch 21) | 14 | Four Oracle failure shells, one Nokia failure shell, eight unavailable or unusable Huawei reads including 404s and garbled OceanStor content, and one Netcracker 404 are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 3 batch 21) | 6 | Four Oracle reads, one Nokia NSP PDF and one Netcracker inventory PDF were truncated. None supports a vendor-row claim or implies a missing operation |
+| Product-mapping qualifications (Tranche 3 batch 21) | 18 | Every row uses named product, release, conceptual or customer-case material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Shared external identifiers (Tranche 3 batch 21) | 6 | AMB/ERI/OCO-RB-002 complete a five-record collision review across batches 20-21. ERO/NOK/NCK-PA-002 are shared by Activation Audit, Bulk Provisioning and the still-unreviewed Service Activation record. The batch has 18 rows but 15 unique identifiers |
 
-The 142 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 142 reviewed records.
+The 148 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 148 reviewed records.
 
 ## Current recommendations
 
@@ -391,6 +402,12 @@ The 142 reviewed records have complete boundary assessment rows. This does not m
 | Billing Inquiry | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial bill-inquiry evidence, but no common external-customer REST contract is established; RB-002 is shared across five records | Not decided |
 | Collection & Dunning | `remediate_vendor_evidence` and `remediate_boundary_definition`; located REST, product and customer-case evidence does not verify the declared external-customer file-transfer batch boundary; RB-002 is shared across five records | Not decided |
 | Discount & Promotion | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial configuration/data evidence, but no common external-customer charge-application REST contract is established; RB-002 is shared across five records | Not decided |
+| Invoice Generation | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial invoice generation or distribution evidence, but no common external-customer file-transfer batch contract is established | Not decided |
+| Revenue Assurance | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial revenue-assurance evidence, but no common internal-analyst batch-file contract is established; RB-002 is shared across five records | Not decided |
+| Usage Rating | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide partial usage-rating evidence, but no common internal-machine REST request-response contract is established | Not decided |
+| Threshold Breach Detection | `remediate_vendor_evidence` and `remediate_boundary_definition`; Nokia provides partial threshold-alarm notification evidence, Ericsson and Huawei are capability-only, and no common internal-machine message-topic event-push contract is established | Not decided |
+| Activation Audit | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and Nokia provide partial assurance or consistency-audit evidence, Netcracker is capability-only, and no common internal-analyst activation-audit file contract is established; PA-002 is shared across three records | Not decided |
+| Bulk Provisioning | `remediate_vendor_evidence` and `remediate_boundary_definition`; Ericsson and Nokia provide partial high-volume or bulk provisioning evidence, Netcracker is capability-only, and no common internal-machine fleet-parameter file-transfer batch contract is established; PA-002 is shared across three records | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -398,12 +415,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 485 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 479 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is in progress at 41/51 reviewed (17 pilots + 24 batch records), with 10 remaining; BSS is 25/28 and OSS is 16/23. Batch 21 is next in the authorized batches 20-29 sequence, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche 1 (payments & financial messaging, 49 records) is complete: card-payment-network 8/8, payment-processing-platform 29/29 and financial-messaging-network 12/12 are fully reviewed. Tranche 2 core banking (46 records) is complete at 46/46; payments-financial-messaging is complete at 8/8, and trade-finance-treasury is complete at 9/9. T3 telecom OSS & BSS is in progress at 47/51 reviewed (17 pilots + 30 batch records), with 4 remaining; BSS is 28/28 and OSS is 19/23. Batch 22 is next in the authorized batches 20-29 sequence, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
