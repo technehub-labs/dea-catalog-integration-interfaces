@@ -83,9 +83,10 @@
 | ERP Tranche 5 batch 43: credit limit check, customer master and pricing data, delivery and picking, intercompany sales, output determination, and pricing determination | 6 | 18 |
 | ERP Tranche 5 batch 44: product availability, sales analytics dashboard, sales information system, sales order creation, demand signal collaboration, and inbound receiving | 6 | 18 |
 | ERP Tranche 5 batch 45: inventory accounting, inventory replenishment planning, lot and serial genealogy, order orchestration, shipping and transportation planning, and supplier collaboration portal | 6 | 18 |
-| **Total** | **290** | **870** |
+| ERP Tranche 5 batch 46: supply chain control tower and supply planning | 2 | 6 |
+| **Total** | **292** | **876** |
 
-The 290 reviewed records are:
+The 292 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -376,15 +377,17 @@ The 290 reviewed records are:
 - `dea:integration-interface-enterprise-resource-planning-erp-system-supply-chain-management-order-orchestration`
 - `dea:integration-interface-enterprise-resource-planning-erp-system-supply-chain-management-shipping-transportation-planning`
 - `dea:integration-interface-enterprise-resource-planning-erp-system-supply-chain-management-supplier-collaboration-portal`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-supply-chain-management-supply-chain-control-tower`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-supply-chain-management-supply-planning`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 290 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 96 Tranche 5 batch records |
-| Not yet reviewed | 337 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 870 | One row per declared vendor/project reference in the 290 reviewed records |
+| Boundary-reviewed records | 292 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records |
+| Not yet reviewed | 335 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 876 | One row per declared vendor/project reference in the 292 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -561,8 +564,15 @@ The 290 reviewed records are:
 | Out-of-scope reads excluded from claim support (Tranche 5 batch 45) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
 | Other excluded reads (Tranche 5 batch 45) | 14 | Excluded material does not support claims and does not imply absence |
 | Product-mapping qualifications (Tranche 5 batch 45) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Source pages unavailable or unusable (Tranche 5 batch 46) | 7 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 5 batch 46) | 2 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading-only reads excluded from claim support (Tranche 5 batch 46) | 2 | Loading-only reads are not document-body evidence and do not imply absence |
+| Secondary reads excluded from claim support (Tranche 5 batch 46) | 0 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out-of-scope reads excluded from claim support (Tranche 5 batch 46) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
+| Other excluded reads (Tranche 5 batch 46) | 5 | Excluded material does not support claims and does not imply absence |
+| Product-mapping qualifications (Tranche 5 batch 46) | 6 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 290 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 290 reviewed records.
+The 292 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 292 reviewed records.
 
 ## Current recommendations
 
@@ -858,6 +868,8 @@ The 290 reviewed records have complete boundary assessment rows. This does not m
 | Order Orchestration | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped order orchestration evidence, but no common mixed rest-api request-response contract is established | Not decided |
 | Shipping & Transportation Planning | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped shipping & transportation planning evidence, but no common internal-application file-transfer batch contract is established | Not decided |
 | Supplier Collaboration Portal | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped supplier collaboration portal evidence, but no common external-partner rest-api request-response contract is established | Not decided |
+| Supply Chain Control Tower | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped monitoring or visibility evidence, but no common internal-analyst REST request-response control-tower contract is established | Not decided |
+| Supply Planning | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped supply-planning evidence, but no common internal-application file-transfer batch collect-and-plan contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -865,12 +877,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 337 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 335 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 in progress 96/98; T6 not started 0/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 46 is next with 2 T5 records: supply chain control tower, supply planning, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 complete 98/98; T6 not started 0/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Authorized T5 scope is complete; no batch 47 or T6 work is started. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
