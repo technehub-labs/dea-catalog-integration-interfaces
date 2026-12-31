@@ -21,14 +21,14 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T2 | Core banking | `core-banking-system` | 46 | 46 | 0 |
 | T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 51 | 0 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 42 | 0 |
-| T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 42 | 56 |
+| T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 48 | 50 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 0 | 56 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 0 | 93 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 1 | 47 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-36, reviewed 2026-12-29 through 2026-12-31. Batch 36 adds 6 T5 records. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-37, reviewed 2026-12-29 through 2026-12-31. Batch 37 adds 6 T5 records. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -53,11 +53,11 @@ Rules:
 - **T2 (complete):** 46/46 reviewed; 0 remaining.
 - **T3 (complete):** 51/51 reviewed; 0 remaining.
 - **T4 (complete):** 42/42 reviewed; 0 remaining.
-- **T5 (in progress):** 42/98 reviewed; 56 remaining. Current groups: enterprise-resource-planning-erp-system 42/98. Batch 37 is next with 6 T5 records: goods receipt, invoice verification, material master data, mrp run, physical inventory, pricing conditions, subject to updated main and green CI.
-- **T6 (in progress):** 0/56 reviewed; 56 remaining.
-- **T7 (in progress):** 0/93 reviewed; 93 remaining.
+- **T5 (in progress):** 48/98 reviewed; 50 remaining. Current groups: enterprise-resource-planning-erp-system 48/98. Batch 38 is next with 6 T5 records: purchase order, purchase requisition, purchasing analytics, rfq and sourcing, source determination, subcontracting and consignment, subject to updated main and green CI.
+- **T6 (not started):** 0/56 reviewed; 56 remaining.
+- **T7 (not started):** 0/93 reviewed; 93 remaining.
 - **T8 (in progress):** 1/48 reviewed; 47 remaining.
 - **T9 (in progress):** 2/71 reviewed; 69 remaining.
 - **T10 (in progress):** 3/73 reviewed; 70 remaining.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 36 has 15 unique identifiers across 18 vendor rows. S4-HCM-005, OFU-HCM-005 and WD-HCM-005 are each shared by five T5 records and were not rewritten; the other 12 identifiers are unique in the 98-record T5 preflight.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 37 has 18 unique identifiers across 18 vendor rows, and all 18 are unique in the 98-record T5 preflight; no identifier was rewritten.
 
