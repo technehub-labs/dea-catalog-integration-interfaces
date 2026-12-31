@@ -78,9 +78,10 @@
 | ERP Tranche 5 batch 38: purchase order, purchase requisition, purchasing analytics, RFQ and sourcing, source determination, and subcontracting and consignment | 6 | 18 |
 | ERP Tranche 5 batch 39: supplier evaluation, vendor master data, batch and serial determination, BOM management, capacity planning, and demand planning | 6 | 18 |
 | ERP Tranche 5 batch 40: MRP finished goods, order confirmation, process and production orders, production scheduling, and shop-floor data collection | 6 | 18 |
-| **Total** | **260** | **780** |
+| ERP Tranche 5 batch 41: WIP and variance calculation, milestone billing, project collaboration, cost planning, definition, and portfolio reporting | 6 | 18 |
+| **Total** | **266** | **798** |
 
-The 260 reviewed records are:
+The 266 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -341,15 +342,21 @@ The 260 reviewed records are:
 - `dea:integration-interface-enterprise-resource-planning-erp-system-production-planning-production-order`
 - `dea:integration-interface-enterprise-resource-planning-erp-system-production-planning-production-scheduling-board`
 - `dea:integration-interface-enterprise-resource-planning-erp-system-production-planning-shop-floor-data-collection`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-production-planning-wip-variance-calculation`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-project-management-milestone-billing`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-project-management-project-collaboration`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-project-management-project-cost-planning`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-project-management-project-definition`
+- `dea:integration-interface-enterprise-resource-planning-erp-system-project-management-project-portfolio-reporting`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 260 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 66 Tranche 5 batch records |
-| Not yet reviewed | 367 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 780 | One row per declared vendor/project reference in the 260 reviewed records |
+| Boundary-reviewed records | 266 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 72 Tranche 5 batch records |
+| Not yet reviewed | 361 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 798 | One row per declared vendor/project reference in the 266 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -491,8 +498,15 @@ The 260 reviewed records are:
 | Out-of-scope reads excluded from claim support (Tranche 5 batch 40) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
 | Other excluded reads (Tranche 5 batch 40) | 2 | Excluded material does not support claims and does not imply absence |
 | Product-mapping qualifications (Tranche 5 batch 40) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Source pages unavailable or unusable (Tranche 5 batch 41) | 7 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 5 batch 41) | 1 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading-only reads excluded from claim support (Tranche 5 batch 41) | 3 | Loading-only reads are not document-body evidence and do not imply absence |
+| Secondary reads excluded from claim support (Tranche 5 batch 41) | 0 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out-of-scope reads excluded from claim support (Tranche 5 batch 41) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
+| Other excluded reads (Tranche 5 batch 41) | 2 | Excluded material does not support claims and does not imply absence |
+| Product-mapping qualifications (Tranche 5 batch 41) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 260 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 260 reviewed records.
+The 266 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 266 reviewed records.
 
 ## Current recommendations
 
@@ -758,6 +772,12 @@ The 260 reviewed records have complete boundary assessment rows. This does not m
 | Production Order | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped production order evidence, but no common internal-application rest-api request-response contract is established | Not decided |
 | Production Scheduling Board | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped production scheduling board evidence, but no common internal-application rest-api request-response contract is established | Not decided |
 | Shop Floor Data Collection | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped shop floor data collection evidence, but no common internal-machine rest-api request-response contract is established | Not decided |
+| WIP & Variance Calculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped wip & variance calculation evidence, but no common internal-analyst file-transfer batch contract is established | Not decided |
+| Milestone Billing | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped milestone billing evidence, but no common external-customer file-transfer batch contract is established | Not decided |
+| Project Collaboration | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped project collaboration evidence, but no common internal-application rest-api request-response contract is established | Not decided |
+| Project Cost Planning | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped project cost planning evidence, but no common internal-application rest-api request-response contract is established | Not decided |
+| Project Definition | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped project definition evidence, but no common internal-application rest-api request-response contract is established | Not decided |
+| Project Portfolio Reporting | `remediate_vendor_evidence` and `remediate_boundary_definition`; all three publishers provide scoped project portfolio reporting evidence, but no common internal-analyst rest-api request-response contract is established | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -765,12 +785,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 367 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 361 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 in progress 66/98; T6 not started 0/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 41 is next with 6 T5 records: wip and variance calculation, milestone billing, project collaboration, project cost planning, project definition, project portfolio reporting, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 in progress 72/98; T6 not started 0/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 42 is next with 6 T5 records: project procurement integration, project progress analysis, project resource planning, project settlement, billing document, contract and scheduling agreement, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
