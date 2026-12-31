@@ -466,3 +466,17 @@ Coverage becomes 284 reviewed / 343 unreviewed / 852 vendor rows; T5 is 90/98, w
 6 T5 records reviewed (inventory accounting, inventory replenishment planning, lot and serial genealogy, order orchestration, shipping and transportation planning, supplier collaboration portal); see `vendor-source-evidence-t5-erp-inventory-genealogy-orchestration-transport-supplier-batch45.csv`, `interface-boundary-assessment-t5-erp-inventory-genealogy-orchestration-transport-supplier-batch45.csv` and `t5-erp-inventory-genealogy-orchestration-transport-supplier-batch45-findings.md`. The 18 vendor rows comprise 18 partial / 0 capability_only / 0 contradictory / 0 unsupported / 0 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 55 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts.
 
 Coverage becomes 290 reviewed / 337 unreviewed / 870 vendor rows; T5 is 96/98, with enterprise-resource-planning-erp-system 96/98. Batch 46 is next with 2 T5 records: supply chain control tower, supply planning, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+### Tranche 5 batch 46: ERP supply-chain control-tower and supply-planning boundaries (2026-12-31)
+
+2 T5 records reviewed (supply chain control tower, supply planning); see `vendor-source-evidence-t5-erp-control-tower-supply-planning-batch46.csv`, `interface-boundary-assessment-t5-erp-control-tower-supply-planning-batch46.csv` and `t5-erp-control-tower-supply-planning-batch46-findings.md`. The 6 vendor rows comprise 6 partial / 0 capability_only / 0 contradictory / 0 unsupported / 0 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 26 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts.
+
+Coverage becomes 292 reviewed / 335 unreviewed / 876 vendor rows; T5 is 98/98, with enterprise-resource-planning-erp-system 98/98. Authorized T5 scope is complete; no batch 47 or T6 work is started. No catalogue record, relationship, lifecycle or approval state was changed.
+
+OFU-SCM-001, S4-SCM-001 and D3-SCM-001 complete their four-record collision review across Demand Signal Collaboration (batch 44), Order Orchestration and Supplier Collaboration Portal (batch 45), and Supply Chain Control Tower (this batch). No identifier was rewritten; maintainer/owner review remains required and owner decisions remain not_decided.
+
+OFU-SCM-006, S4-SCM-006 and D3-SCM-006 are unique in the 98-record T5 preflight; no identifier was rewritten.
+
+SAP SCCT evidence is for SAP IBP and explicitly says SCCT is not middleware; Microsoft control-tower evidence is a dated composable-vision blog with preview references; Oracle control-tower evidence is planning-centric. These limitations do not imply capability absence.
+
+Oracle Supply Planning evidence includes plan monitoring and planned-order release or file export but not the full declared collect-and-plan file-transfer boundary; SAP MRP Live and Microsoft master planning evidence likewise do not establish that common boundary.
