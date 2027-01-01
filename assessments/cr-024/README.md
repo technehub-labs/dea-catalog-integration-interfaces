@@ -546,3 +546,19 @@ P4-VIS-004, FKT-VIS-004 and SPO-VIS-004 each retain four T6 memberships across B
 First-party evidence is product- and page-specific. The project44 connectNG normalization source is dated 2017-01-31, the eBOL evidence is product-specific REST API v4 material rather than the declared batch file boundary, and FourKites and Shippeo product pages do not establish generic declared-system or cross-vendor contracts.
 
 The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01. Truncated, unavailable, loading-only and not-selected reads support no claim and imply no capability absence.
+
+### Tranche 6 batch 52: T6 supply chain and manufacturing batch 52 (2026-12-31)
+
+6 T6 records reviewed (supply chain control tower, track-and-trace event ingestion, carrier master and rate, carrier performance, dangerous goods compliance, delivery appointment); see `vendor-source-evidence-t6-supply-chain-manufacturing-batch52.csv`, `interface-boundary-assessment-t6-supply-chain-manufacturing-batch52.csv` and `t6-supply-chain-manufacturing-batch52-findings.md`. The 18 vendor rows comprise 14 partial / 2 capability_only / 0 contradictory / 0 unsupported / 2 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 57 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 328 reviewed / 299 unreviewed / 984 vendor rows; T6 is 36/56. Batch 53 is next with 6 T6 records: freight charge calculation, freight order, freight settlement, load tender, shipment tracking, transport optimization, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+P4-VIS-004, FKT-VIS-004 and SPO-VIS-004 each retain four T6 memberships across Bill of Lading Automation, ETA Sharing, Exception Alerting and Supply Chain Control Tower. Batch 52 reviews Supply Chain Control Tower and completes the batch-level collision review; no identifier was rewritten and maintainer/owner review remains required.
+
+TM-TRP-008, OFU-TRP-008 and BYJ-TRP-008 each retain three T6 memberships across Carrier Performance, Delivery Appointment and Freight Charge Calculation. Batch 52 reviews the first two; collision review remains open for Freight Charge Calculation in batch 53. No identifier was rewritten and maintainer/owner review remains required.
+
+First-party evidence is product, release and page specific. SAP carrier-performance and master-data evidence uses legacy TM 9.2 and 9.3 pages; SAP appointment evidence is SAP EWM, not SAP TM; Oracle scorecard evidence is a Transportation Intelligence dashboard; Blue Yonder evidence is a German procurement page. No generic declared-system or cross-vendor contract is inferred.
+
+The complete Blue Yonder procurement read supports carrier-rate and adjacent performance evidence only. It does not establish dangerous-goods compliance or delivery-appointment capability; those rows are unavailable evidence assessments, not findings of capability absence. Truncated, loading-only, duplicate and unusable captures support no claim.
+
+The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01. Reused complete reads retain their original retrieval dates and received exact phrase checks for the new scoped claims.
