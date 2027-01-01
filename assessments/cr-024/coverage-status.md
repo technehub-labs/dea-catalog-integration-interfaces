@@ -85,9 +85,10 @@
 | ERP Tranche 5 batch 45: inventory accounting, inventory replenishment planning, lot and serial genealogy, order orchestration, shipping and transportation planning, and supplier collaboration portal | 6 | 18 |
 | ERP Tranche 5 batch 46: supply chain control tower and supply planning | 2 | 6 |
 | IoT Tranche 6 batch 47: device certificate lifecycle, fleet index search, provisioning attestation, device-to-cloud telemetry, device twin synchronization, and direct method invocation | 6 | 18 |
-| **Total** | **298** | **894** |
+| Tranche 6 batch 48: edge gateway, fleet deployment, iot analytics, message routing and rules, mqtt message delivery, ota firmware update | 6 | 18 |
+| **Total** | **304** | **912** |
 
-The 298 reviewed records are:
+The 304 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -386,15 +387,21 @@ The 298 reviewed records are:
 - `dea:integration-interface-iot-device-management-platform-device-connectivity-device-to-cloud-telemetry`
 - `dea:integration-interface-iot-device-management-platform-device-connectivity-device-twin-synchronization`
 - `dea:integration-interface-iot-device-management-platform-device-connectivity-direct-method-invocation`
+- `dea:integration-interface-iot-device-management-platform-device-connectivity-edge-gateway`
+- `dea:integration-interface-iot-device-management-platform-device-connectivity-fleet-deployment`
+- `dea:integration-interface-iot-device-management-platform-device-connectivity-iot-analytics`
+- `dea:integration-interface-iot-device-management-platform-device-connectivity-message-routing-rules`
+- `dea:integration-interface-iot-device-management-platform-device-connectivity-mqtt-message-delivery`
+- `dea:integration-interface-iot-device-management-platform-device-connectivity-ota-firmware-update`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 298 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 6 Tranche 6 batch records |
-| Not yet reviewed | 329 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 894 | One row per declared vendor/project reference in the 298 reviewed records |
+| Boundary-reviewed records | 304 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 12 Tranche 6 batch records |
+| Not yet reviewed | 323 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 912 | One row per declared vendor/project reference in the 304 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -585,8 +592,15 @@ The 298 reviewed records are:
 | Out-of-scope reads excluded from claim support (Tranche 6 batch 47) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
 | Other excluded reads (Tranche 6 batch 47) | 0 | Excluded material does not support claims and does not imply absence |
 | Product-mapping qualifications (Tranche 6 batch 47) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Source pages unavailable or unusable (Tranche 6 batch 48) | 6 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 6 batch 48) | 8 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading-only reads excluded from claim support (Tranche 6 batch 48) | 2 | Loading-only reads are not document-body evidence and do not imply absence |
+| Secondary reads excluded from claim support (Tranche 6 batch 48) | 2 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out-of-scope reads excluded from claim support (Tranche 6 batch 48) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
+| Other excluded reads (Tranche 6 batch 48) | 0 | Excluded material does not support claims and does not imply absence |
+| Product-mapping qualifications (Tranche 6 batch 48) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 298 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 298 reviewed records.
+The 304 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 304 reviewed records.
 
 ## Current recommendations
 
@@ -890,6 +904,12 @@ The 298 reviewed records have complete boundary assessment rows. This does not m
 | Device-to-Cloud Telemetry | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine event-stream streaming device-to-cloud telemetry contract is established; scoped evidence and explicit evidence limitations require remediation | Not decided |
 | Device Twin Synchronization | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine rest-api request-response device twin synchronization contract is established; scoped evidence and explicit evidence limitations require remediation | Not decided |
 | Direct Method Invocation | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine rest-api request-response direct method invocation contract is established; scoped evidence and explicit evidence limitations require remediation | Not decided |
+| Edge Gateway | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine event-stream streaming edge gateway contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Fleet Deployment | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine file-transfer batch fleet deployment contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| IoT Analytics | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-analyst file-transfer batch iot analytics contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Message Routing & Rules | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine rest-api request-response message routing and rules contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| MQTT Message Delivery | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine message-topic event-subscribe mqtt message delivery contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| OTA Firmware Update | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine file-transfer batch ota firmware update contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -897,12 +917,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 329 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 323 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 complete 98/98; T6 in progress 6/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 48 is next with 6 T6 records: edge gateway, fleet deployment, iot analytics, message routing and rules, mqtt message delivery, ota firmware update, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 complete 98/98; T6 in progress 12/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 49 is next with 6 T6 records: bom handover, compliance label printing, dispatch scheduling, downtime tracking, genealogy and traceability, nonconformance and capa, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
