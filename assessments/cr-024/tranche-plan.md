@@ -22,13 +22,13 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T3 | Telecom OSS & BSS | `telecom-operations-support-system-oss`, `telecom-business-support-system-bss` | 51 | 51 | 0 |
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 42 | 0 |
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 98 | 0 |
-| T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 24 | 32 |
+| T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 30 | 26 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 0 | 93 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 1 | 47 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 2 | 69 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-50, reviewed 2026-12-29 through 2026-12-31. Batch 50 adds 6 T6 records. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-51, reviewed 2026-12-29 through 2026-12-31. Batch 51 adds 6 T6 records. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -54,10 +54,10 @@ Rules:
 - **T3 (complete):** 51/51 reviewed; 0 remaining.
 - **T4 (complete):** 42/42 reviewed; 0 remaining.
 - **T5 (complete):** 98/98 reviewed; 0 remaining.
-- **T6 (in progress):** 24/56 reviewed; 32 remaining. Batch 51 is next with 6 T6 records: bill of lading automation, carrier data normalization, customs status, eta sharing, exception alerting, shipment delay prediction, subject to updated main and green CI.
+- **T6 (in progress):** 30/56 reviewed; 26 remaining. Batch 52 is next with 6 T6 records: supply chain control tower, track-and-trace event ingestion, carrier master and rate, carrier performance, dangerous goods compliance, delivery appointment, subject to updated main and green CI.
 - **T7 (not started):** 0/93 reviewed; 93 remaining.
 - **T8 (in progress):** 1/48 reviewed; 47 remaining.
 - **T9 (in progress):** 2/71 reviewed; 69 remaining.
 - **T10 (in progress):** 3/73 reviewed; 70 remaining.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 50 has 15 unique identifiers across 18 vendor rows. 3 shared identifiers retain their exact preflight memberships (membership sizes [3]); no identifier was rewritten and maintainer/owner review remains required.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 51 has 12 unique identifiers across 18 vendor rows. 3 shared identifiers retain their exact preflight memberships (membership sizes [4]); no identifier was rewritten and maintainer/owner review remains required.
 
