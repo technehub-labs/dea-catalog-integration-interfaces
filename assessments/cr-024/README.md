@@ -562,3 +562,17 @@ First-party evidence is product, release and page specific. SAP carrier-performa
 The complete Blue Yonder procurement read supports carrier-rate and adjacent performance evidence only. It does not establish dangerous-goods compliance or delivery-appointment capability; those rows are unavailable evidence assessments, not findings of capability absence. Truncated, loading-only, duplicate and unusable captures support no claim.
 
 The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01. Reused complete reads retain their original retrieval dates and received exact phrase checks for the new scoped claims.
+
+### Tranche 6 batch 53: T6 supply chain and manufacturing batch 53 (2026-12-31)
+
+6 T6 records reviewed (freight charge calculation, freight order, freight settlement, load tender, shipment tracking, transport optimization); see `vendor-source-evidence-t6-supply-chain-manufacturing-batch53.csv`, `interface-boundary-assessment-t6-supply-chain-manufacturing-batch53.csv` and `t6-supply-chain-manufacturing-batch53-findings.md`. The 18 vendor rows comprise 13 partial / 1 capability_only / 0 contradictory / 0 unsupported / 4 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 45 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 334 reviewed / 293 unreviewed / 1002 vendor rows; T6 is 42/56. Batch 54 is next with 6 T6 records: cross-dock, cycle counting, dock scheduling, inbound receiving, labor standards, outbound manifest, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+TM-TRP-008, OFU-TRP-008 and BYJ-TRP-008 each retain three T6 memberships across Carrier Performance, Delivery Appointment and Freight Charge Calculation. Batch 53 reviews Freight Charge Calculation and completes the batch-level collision review; no identifier was rewritten and maintainer/owner review remains required.
+
+First-party evidence is product, release and page specific. SAP evidence uses complete legacy TM 9.3 pages and Oracle evidence uses 26A online help; the readable Blue Yonder source is a German procurement page. No generic declared-system or cross-vendor contract is inferred.
+
+The complete Blue Yonder procurement read supports awarded-rate activation and procurement tendering only. Freight Order, Freight Settlement, Shipment Tracking and Transport Optimization are unavailable evidence assessments for Blue Yonder, not findings of capability absence. Truncated, loading-only, duplicate and unusable captures support no claim.
+
+The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01. The reused complete Blue Yonder read retains its original retrieval date and received exact phrase checks for the new scoped claims.

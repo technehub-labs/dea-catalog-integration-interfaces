@@ -90,9 +90,10 @@
 | Tranche 6 batch 50: oee metrics, operator instruction, process order recipe, quality inspection, spc control chart, work order release | 6 | 18 |
 | Tranche 6 batch 51: bill of lading automation, carrier data normalization, customs status, eta sharing, exception alerting, shipment delay prediction | 6 | 18 |
 | Tranche 6 batch 52: supply chain control tower, track-and-trace event ingestion, carrier master and rate, carrier performance, dangerous goods compliance, delivery appointment | 6 | 18 |
-| **Total** | **328** | **984** |
+| Tranche 6 batch 53: freight charge calculation, freight order, freight settlement, load tender, shipment tracking, transport optimization | 6 | 18 |
+| **Total** | **334** | **1002** |
 
-The 328 reviewed records are:
+The 334 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -421,15 +422,21 @@ The 328 reviewed records are:
 - `dea:integration-interface-transportation-management-system-tms-transportation-freight-carrier-performance`
 - `dea:integration-interface-transportation-management-system-tms-transportation-freight-dangerous-goods-compliance`
 - `dea:integration-interface-transportation-management-system-tms-transportation-freight-delivery-appointment`
+- `dea:integration-interface-transportation-management-system-tms-transportation-freight-freight-charge-calculation`
+- `dea:integration-interface-transportation-management-system-tms-transportation-freight-freight-order`
+- `dea:integration-interface-transportation-management-system-tms-transportation-freight-freight-settlement`
+- `dea:integration-interface-transportation-management-system-tms-transportation-freight-load-tender`
+- `dea:integration-interface-transportation-management-system-tms-transportation-freight-shipment-tracking`
+- `dea:integration-interface-transportation-management-system-tms-transportation-freight-transport-optimization`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 328 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 36 Tranche 6 batch records |
-| Not yet reviewed | 299 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 984 | One row per declared vendor/project reference in the 328 reviewed records |
+| Boundary-reviewed records | 334 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 42 Tranche 6 batch records |
+| Not yet reviewed | 293 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 1002 | One row per declared vendor/project reference in the 334 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -659,8 +666,16 @@ The 328 reviewed records are:
 | Duplicate captures excluded from claim support (Tranche 6 batch 52) | 2 | Duplicate captures support no separate claim and do not imply absence |
 | Other excluded reads (Tranche 6 batch 52) | 4 | Excluded material does not support claims and does not imply absence |
 | Product-mapping qualifications (Tranche 6 batch 52) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Source pages unavailable or unusable (Tranche 6 batch 53) | 1 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Source reads excluded from claim support (Tranche 6 batch 53) | 11 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading-only reads excluded from claim support (Tranche 6 batch 53) | 0 | Loading-only reads are not document-body evidence and do not imply absence |
+| Secondary reads excluded from claim support (Tranche 6 batch 53) | 0 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out-of-scope reads excluded from claim support (Tranche 6 batch 53) | 0 | Different-product or different-topic material was not selected for claims and does not imply absence |
+| Duplicate captures excluded from claim support (Tranche 6 batch 53) | 0 | Duplicate captures support no separate claim and do not imply absence |
+| Other excluded reads (Tranche 6 batch 53) | 6 | Excluded material does not support claims and does not imply absence |
+| Product-mapping qualifications (Tranche 6 batch 53) | 18 | Every row uses named product, release or conceptual material against generic declared system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 328 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 328 reviewed records.
+The 334 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 334 reviewed records.
 
 ## Current recommendations
 
@@ -994,6 +1009,12 @@ The 328 reviewed records have complete boundary assessment rows. This does not m
 | Carrier Performance | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-analyst rest-api request-response carrier performance contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Dangerous Goods Compliance | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response dangerous goods compliance contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Delivery Appointment | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-customer rest-api request-response delivery appointment contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Freight Charge Calculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response freight charge calculation contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Freight Order | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response freight order contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Freight Settlement | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application file-transfer batch freight settlement contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Load Tender | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-partner rest-api request-response load tender contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Shipment Tracking | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application event-stream streaming shipment tracking contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Transport Optimization | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-analyst file-transfer batch transport optimization contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -1001,12 +1022,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 299 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 293 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 complete 98/98; T6 in progress 36/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 53 is next with 6 T6 records: freight charge calculation, freight order, freight settlement, load tender, shipment tracking, transport optimization, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T1 complete 49/49; T2 complete 46/46; T3 complete 51/51; T4 complete 42/42; T5 complete 98/98; T6 in progress 42/56; T7 not started 0/93; T8 in progress 1/48; T9 in progress 2/71; T10 in progress 3/73. Batch 54 is next with 6 T6 records: cross-dock, cycle counting, dock scheduling, inbound receiving, labor standards, outbound manifest, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
