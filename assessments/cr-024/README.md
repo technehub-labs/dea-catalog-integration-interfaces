@@ -480,3 +480,19 @@ OFU-SCM-006, S4-SCM-006 and D3-SCM-006 are unique in the 98-record T5 preflight;
 SAP SCCT evidence is for SAP IBP and explicitly says SCCT is not middleware; Microsoft control-tower evidence is a dated composable-vision blog with preview references; Oracle control-tower evidence is planning-centric. These limitations do not imply capability absence.
 
 Oracle Supply Planning evidence includes plan monitoring and planned-order release or file export but not the full declared collect-and-plan file-transfer boundary; SAP MRP Live and Microsoft master planning evidence likewise do not establish that common boundary.
+
+### Tranche 6 batch 47: IoT device-connectivity core boundaries (2026-12-31)
+
+6 T6 records reviewed (device certificate lifecycle, device fleet index and search, device provisioning and attestation, device-to-cloud telemetry, device twin synchronization, direct method invocation); see `vendor-source-evidence-t6-iot-device-connectivity-core-batch47.csv`, `interface-boundary-assessment-t6-iot-device-connectivity-core-batch47.csv` and `t6-iot-device-connectivity-core-batch47-findings.md`. The 18 vendor rows comprise 10 partial / 1 capability_only / 0 contradictory / 0 unsupported / 7 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 46 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 298 reviewed / 329 unreviewed / 894 vendor rows; T6 is 6/56. Batch 48 is next with 6 T6 records: edge gateway, fleet deployment, iot analytics, message routing and rules, mqtt message delivery, ota firmware update, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+AWI-AWD-002, AIH-AWD-002 and PTC-AWD-002 each retain five T6 memberships across Device Certificate Lifecycle, Edge Gateway, IoT Analytics, MQTT Message Delivery and OTA Firmware Update. The other four records remain for batch 48; no identifier was rewritten and maintainer/owner review remains required.
+
+The other 15 batch identifiers are unique in the 56-record T6 preflight; no identifier was rewritten.
+
+AWS device-to-cloud telemetry evidence is unavailable for claim support because the saved MQTT read is truncated. The complete AWS remote-operations read is used only to document that limitation, not as telemetry proof.
+
+No scoped PTC capability claim is made. The complete official PTC read returned a blog index, while truncated, loading-only, secondary, redirected or unusable PTC reads are excluded and imply no capability absence.
+
+Azure X.509 authentication evidence expressly says it is superseded by Azure Device Registry certificate management; this currency limitation is preserved. AWS Jobs evidence is adjacent remote-action capability, not proof of a direct-method request-response contract.
