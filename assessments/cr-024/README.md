@@ -534,3 +534,15 @@ OC-MEX-008, RKT-MEX-008 and DSL-MEX-008 retain three T6 memberships across Downt
 First-party evidence is product- and page-specific. The saved Rockwell FactoryTalk Metrics page states that the product will be discontinued and unavailable after September 2028 and recommends migration to PLEX MES; no current-release or generic declared-system contract is inferred.
 
 The review date remains 2026-12-31. This batch reuses complete saved first-party reads retrieved in full on 2027-01-01 and adds exact phrase checks for the new scoped claims. No excluded or duplicate capture supports a claim, and evidence limitations imply no capability absence.
+
+### Tranche 6 batch 51: T6 supply chain and manufacturing batch 51 (2026-12-31)
+
+6 T6 records reviewed (bill of lading automation, carrier data normalization, customs status, eta sharing, exception alerting, shipment delay prediction); see `vendor-source-evidence-t6-supply-chain-manufacturing-batch51.csv`, `interface-boundary-assessment-t6-supply-chain-manufacturing-batch51.csv` and `t6-supply-chain-manufacturing-batch51-findings.md`. The 18 vendor rows comprise 16 partial / 2 capability_only / 0 contradictory / 0 unsupported / 0 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 36 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 322 reviewed / 305 unreviewed / 966 vendor rows; T6 is 30/56. Batch 52 is next with 6 T6 records: supply chain control tower, track-and-trace event ingestion, carrier master and rate, carrier performance, dangerous goods compliance, delivery appointment, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+P4-VIS-004, FKT-VIS-004 and SPO-VIS-004 each retain four T6 memberships across Bill of Lading Automation, ETA Sharing, Exception Alerting and Supply Chain Control Tower. Batch 51 reviews the first three; collision review remains open for Supply Chain Control Tower in batch 52. No identifier was rewritten and maintainer/owner review remains required.
+
+First-party evidence is product- and page-specific. The project44 connectNG normalization source is dated 2017-01-31, the eBOL evidence is product-specific REST API v4 material rather than the declared batch file boundary, and FourKites and Shippeo product pages do not establish generic declared-system or cross-vendor contracts.
+
+The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01. Truncated, unavailable, loading-only and not-selected reads support no claim and imply no capability absence.
