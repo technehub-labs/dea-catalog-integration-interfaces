@@ -510,3 +510,15 @@ The saved AWS MQTT read is truncated and supports no claim. Complete alternate r
 No scoped PTC capability claim is made. The complete official PTC read returned a blog index, and excluded reads imply no capability absence.
 
 Azure telemetry routing, job queries, direct-method topics and twin workflows are qualified against the declared edge, deployment, analytics, routing, MQTT and file-transfer boundaries; none establishes a common cross-vendor contract.
+
+### Tranche 6 batch 49: T6 supply chain and manufacturing batch 49 (2026-12-31)
+
+6 T6 records reviewed (bom handover, compliance label printing, dispatch scheduling, downtime tracking, genealogy and traceability, nonconformance and capa); see `vendor-source-evidence-t6-supply-chain-manufacturing-batch49.csv`, `interface-boundary-assessment-t6-supply-chain-manufacturing-batch49.csv` and `t6-supply-chain-manufacturing-batch49-findings.md`. The 18 vendor rows comprise 12 partial / 5 capability_only / 0 contradictory / 0 unsupported / 1 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 37 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 310 reviewed / 317 unreviewed / 930 vendor rows; T6 is 18/56. Batch 50 is next with 6 T6 records: oee metrics, operator instruction, process order recipe, quality inspection, spc control chart, work order release, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+OC-MEX-008, RKT-MEX-008 and DSL-MEX-008 retain three T6 memberships across Downtime Tracking, OEE Metrics and Operator Instruction. Batch 49 reviews only Downtime Tracking; collision review remains open for batch 50. No identifier was rewritten and maintainer/owner review remains required.
+
+First-party evidence is product- and page-specific. Siemens Opcenter Specification and OEE, Rockwell FactoryTalk Metrics and the dated 2015 Quality Management announcement, and DELMIA product pages or customer examples do not establish suite-wide, current-release or generic declared-system contracts.
+
+The review date remains 2026-12-31; the new saved first-party reads were retrieved in full on 2027-01-01. The unused DELMIA documentation index and duplicate Production capture support no additional claim, and exclusions imply no capability absence.
