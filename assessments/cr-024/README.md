@@ -496,3 +496,17 @@ AWS device-to-cloud telemetry evidence is unavailable for claim support because 
 No scoped PTC capability claim is made. The complete official PTC read returned a blog index, while truncated, loading-only, secondary, redirected or unusable PTC reads are excluded and imply no capability absence.
 
 Azure X.509 authentication evidence expressly says it is superseded by Azure Device Registry certificate management; this currency limitation is preserved. AWS Jobs evidence is adjacent remote-action capability, not proof of a direct-method request-response contract.
+
+### Tranche 6 batch 48: T6 supply chain and manufacturing batch 48 (2026-12-31)
+
+6 T6 records reviewed (edge gateway, fleet deployment, iot analytics, message routing and rules, mqtt message delivery, ota firmware update); see `vendor-source-evidence-t6-supply-chain-manufacturing-batch48.csv`, `interface-boundary-assessment-t6-supply-chain-manufacturing-batch48.csv` and `t6-supply-chain-manufacturing-batch48-findings.md`. The 18 vendor rows comprise 4 partial / 5 capability_only / 0 contradictory / 0 unsupported / 9 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 25 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 304 reviewed / 323 unreviewed / 912 vendor rows; T6 is 12/56. Batch 49 is next with 6 T6 records: bom handover, compliance label printing, dispatch scheduling, downtime tracking, genealogy and traceability, nonconformance and capa, subject to updated main and green CI. No catalogue record, relationship, lifecycle or approval state was changed.
+
+AWI-AWD-002, AIH-AWD-002 and PTC-AWD-002 complete their five-record collision review across Device Certificate Lifecycle in batch 47 and Edge Gateway, IoT Analytics, MQTT Message Delivery and OTA Firmware Update in this batch. No identifier was rewritten; maintainer/owner review remains required and owner decisions remain not_decided.
+
+The saved AWS MQTT read is truncated and supports no claim. Complete alternate reads are used only for the scoped claims and explicit limitations recorded in each row.
+
+No scoped PTC capability claim is made. The complete official PTC read returned a blog index, and excluded reads imply no capability absence.
+
+Azure telemetry routing, job queries, direct-method topics and twin workflows are qualified against the declared edge, deployment, analytics, routing, MQTT and file-transfer boundaries; none establishes a common cross-vendor contract.
