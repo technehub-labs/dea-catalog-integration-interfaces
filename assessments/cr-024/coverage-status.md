@@ -96,9 +96,10 @@
 | Tranche 6 batch 56: wave planning, yard management | 2 | 6 |
 | T8 register batch 57 | 6 | 18 |
 | T8+T9 register batch 58 | 6 | 18 |
-| **Total** | **360** | **1080** |
+| T9 register batch 59 | 6 | 18 |
+| **Total** | **366** | **1098** |
 
-The 360 reviewed records are:
+The 366 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -459,15 +460,21 @@ The 360 reviewed records are:
 - `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-data-share-publication`
 - `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-elastic-query-execution`
 - `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-query-result-cache`
+- `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-role-based-access-grant`
+- `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-secure-view-masking-policy`
+- `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-table-maintenance`
+- `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-task-stream-pipeline-scheduling`
+- `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-time-travel-restore`
+- `dea:integration-interface-cloud-data-warehouse-cloud-data-warehouse-warehouse-usage-metering`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 360 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 56 Tranche 6 batch records + 8 Tranche 8 batch records + 4 Tranche 9 batch records |
-| Not yet reviewed | 267 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 1080 | One row per declared vendor/project reference in the 360 reviewed records |
+| Boundary-reviewed records | 366 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 56 Tranche 6 batch records + 8 Tranche 8 batch records + 10 Tranche 9 batch records |
+| Not yet reviewed | 261 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 1098 | One row per declared vendor/project reference in the 366 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -751,8 +758,19 @@ The 360 reviewed records are:
 | Not selected (T8+T9 register batch 58) | 0 | Excluded material does not support claims and does not imply absence |
 | Semantic positive candidates downgraded (T8+T9 register batch 58) | 0 | Weak automatic positive matches are unsupported; no capability absence is inferred |
 | Product-mapping qualifications (T8+T9 register batch 58) | 18 | Every row uses named-product evidence against generic declared-system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Unavailable or unusable (T9 register batch 59) | 0 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Truncated (T9 register batch 59) | 0 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading only (T9 register batch 59) | 0 | Loading-only reads are not document-body evidence and do not imply absence |
+| Wrong product (T9 register batch 59) | 0 | Wrong-product reads are excluded by URL and title identity rules and do not imply absence |
+| User generated (T9 register batch 59) | 0 | User-generated forum or community material supports no first-party capability claim |
+| Duplicate (T9 register batch 59) | 0 | Duplicate captures support no separate claim and do not imply absence |
+| Secondary (T9 register batch 59) | 0 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out of scope (T9 register batch 59) | 0 | Out-of-scope material does not support claims and does not imply absence |
+| Not selected (T9 register batch 59) | 0 | Excluded material does not support claims and does not imply absence |
+| Semantic positive candidates downgraded (T9 register batch 59) | 0 | Weak automatic positive matches are unsupported; no capability absence is inferred |
+| Product-mapping qualifications (T9 register batch 59) | 18 | Every row uses named-product evidence against generic declared-system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 360 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 360 reviewed records.
+The 366 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 366 reviewed records.
 
 ## Current recommendations
 
@@ -1118,6 +1136,12 @@ The 360 reviewed records have complete boundary assessment rows. This does not m
 | Data Share Publication | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-partner message-topic event-subscribe data share publication contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Elastic Query Execution | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response elastic query execution contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Query Result Cache | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response query result cache contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Role-Based Access Grant | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response role-based access grant contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Secure View & Masking Policy | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response secure view and masking policy contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Table Maintenance | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine file-transfer batch table maintenance contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Task & Stream Pipeline Scheduling | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-machine file-transfer batch task and stream pipeline scheduling contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Time Travel Restore | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application file-transfer batch time travel restore contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Warehouse Usage Metering | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-analyst file-transfer batch warehouse usage metering contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -1125,12 +1149,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 267 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 261 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T7 not started 0/93; T8 in progress 9/48; T9 in progress 6/71; T10 in progress 3/73. Batch 59 is next with 6 records in register order: Role-Based Access Grant, Secure View & Masking Policy, Table Maintenance, Task & Stream Pipeline Scheduling, Time Travel Restore, Warehouse Usage Metering, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T7 not started 0/93; T8 in progress 9/48; T9 in progress 12/71; T10 in progress 3/73. Batch 60 is next with 6 records in register order: Block & File Storage Provisioning, Compute Instance Provisioning, Load Balancing & Traffic Routing, Managed Database Backup & Restore, Managed DNS Resolution, Managed Message Queue, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
