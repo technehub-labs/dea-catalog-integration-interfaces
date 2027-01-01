@@ -610,3 +610,19 @@ Manhattan pack and cartonization is capability_only because the Locus page place
 The pinned Returns Authorization offering also repeats Calculate labor standards and performance wording. This assessment preserves the pinned source and reviews the returns-authorization scope; maintainer/owner review must resolve that source anomaly without an unapproved catalogue edit.
 
 0 repeated capture(s) of the same URL were deduplicated and support no separate claim. The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01, and reused complete reads retain their original retrieval dates.
+
+### Tranche 6 batch 56: T6 supply chain and manufacturing batch 56 (2026-12-31)
+
+2 T6 records reviewed (wave planning, yard management); see `vendor-source-evidence-t6-supply-chain-manufacturing-batch56.csv`, `interface-boundary-assessment-t6-supply-chain-manufacturing-batch56.csv` and `t6-supply-chain-manufacturing-batch56-findings.md`. The 6 vendor rows comprise 3 partial / 1 capability_only / 0 contradictory / 0 unsupported / 2 unavailable / 0 exact_boundary assessments; no `exact_boundary` claim is recorded. All cited vendor claims come from saved full first-party reads and passed 35 normalized exact-phrase checks. Named product, release and conceptual evidence does not establish generic declared-system or cross-vendor contracts; unavailable rows make no capability claim.
+
+Coverage becomes 348 reviewed / 279 unreviewed / 1044 vendor rows; T6 is 56/56. Authorized T6 scope is complete; no batch 57 or T7 work is started. No catalogue record, relationship, lifecycle or approval state was changed.
+
+MA-WHO-002, BYJ-WHO-002 and S4-WHO-002 each retain five T6 memberships across Dock Scheduling, Labor Standards, Putaway, Wave Planning and Yard Management. Batch 56 reviews the final two; all five T6 memberships are now reviewed. The collisions still require maintainer/owner review, no identifier was rewritten, and no T6 membership remains unreviewed.
+
+First-party evidence is product, release and page specific. SAP evidence uses complete legacy EWM 9.0 wave documentation and ESM EWM 7.02 dock-appointment business-object documentation; Manhattan evidence uses current developer documentation and a 2023 yard capability brief. No generic declared-system or cross-vendor contract is inferred.
+
+No complete first-party Blue Yonder WMS read was saved for this batch. Both Blue Yonder rows are unavailable evidence assessments, not findings of capability absence. The reused complete Transportation Procurement read documents source scope only and supports no WMS claim; new truncated and loading-only captures support no claim.
+
+Manhattan wave planning is capability_only because the Locus developer page proves adjacent work release and task-priority messages, not consolidated wave planning or a batch-file contract. Manhattan yard management is partial for product-specific trailer and dock coordination, not a generic REST boundary. Neither row implies suite-wide or current-release proof.
+
+Authorized T6 scope is complete after this batch. Do not start batch 57 or T7. No duplicate batch-56 URL captures were found (0). The review date remains 2026-12-31; new saved first-party reads were retrieved in full on 2027-01-01, and reused complete reads retain their original retrieval dates.
