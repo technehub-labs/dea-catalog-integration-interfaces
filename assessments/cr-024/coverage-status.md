@@ -121,9 +121,10 @@
 | T7+T8 register batch 81 | 6 | 18 |
 | T8 register batch 82 | 6 | 18 |
 | T8 register batch 83 | 6 | 18 |
-| **Total** | **510** | **1530** |
+| T8 register batch 84 | 6 | 18 |
+| **Total** | **516** | **1548** |
 
-The 510 reviewed records are:
+The 516 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -634,15 +635,21 @@ The 510 reviewed records are:
 - `dea:integration-interface-electronic-health-record-ehr-system-clinical-management-radiology-scheduling`
 - `dea:integration-interface-electronic-health-record-ehr-system-patient-engagement-population-health-appointment-self-scheduling`
 - `dea:integration-interface-electronic-health-record-ehr-system-patient-engagement-population-health-care-team-messaging`
+- `dea:integration-interface-electronic-health-record-ehr-system-patient-engagement-population-health-patient-education-content`
+- `dea:integration-interface-electronic-health-record-ehr-system-patient-engagement-population-health-patient-portal-messaging`
+- `dea:integration-interface-electronic-health-record-ehr-system-patient-engagement-population-health-patient-questionnaire-e-visit`
+- `dea:integration-interface-electronic-health-record-ehr-system-patient-engagement-population-health-population-health-registry-update`
+- `dea:integration-interface-electronic-health-record-ehr-system-revenue-cycle-charge-capture`
+- `dea:integration-interface-electronic-health-record-ehr-system-revenue-cycle-charge-routing`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 510 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 56 Tranche 6 batch records + 86 Tranche 7 batch records + 24 Tranche 8 batch records + 52 Tranche 9 batch records |
-| Not yet reviewed | 117 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 1530 | One row per declared vendor/project reference in the 510 reviewed records |
+| Boundary-reviewed records | 516 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 56 Tranche 6 batch records + 86 Tranche 7 batch records + 30 Tranche 8 batch records + 52 Tranche 9 batch records |
+| Not yet reviewed | 111 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 1548 | One row per declared vendor/project reference in the 516 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -1201,8 +1208,19 @@ The 510 reviewed records are:
 | Not selected (T8 register batch 83) | 0 | Excluded material does not support claims and does not imply absence |
 | Semantic positive candidates downgraded (T8 register batch 83) | 0 | Weak automatic positive matches are unsupported; no capability absence is inferred |
 | Product-mapping qualifications (T8 register batch 83) | 18 | Every row uses named-product evidence against generic declared-system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Unavailable or unusable (T8 register batch 84) | 0 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Truncated (T8 register batch 84) | 0 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading only (T8 register batch 84) | 0 | Loading-only reads are not document-body evidence and do not imply absence |
+| Wrong product (T8 register batch 84) | 0 | Wrong-product reads are excluded by URL and title identity rules and do not imply absence |
+| User generated (T8 register batch 84) | 1 | User-generated forum or community material supports no first-party capability claim |
+| Duplicate (T8 register batch 84) | 0 | Duplicate captures support no separate claim and do not imply absence |
+| Secondary (T8 register batch 84) | 0 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out of scope (T8 register batch 84) | 0 | Out-of-scope material does not support claims and does not imply absence |
+| Not selected (T8 register batch 84) | 0 | Excluded material does not support claims and does not imply absence |
+| Semantic positive candidates downgraded (T8 register batch 84) | 0 | Weak automatic positive matches are unsupported; no capability absence is inferred |
+| Product-mapping qualifications (T8 register batch 84) | 18 | Every row uses named-product evidence against generic declared-system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 510 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 510 reviewed records.
+The 516 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 516 reviewed records.
 
 ## Current recommendations
 
@@ -1718,6 +1736,12 @@ The 510 reviewed records have complete boundary assessment rows. This does not m
 | Radiology Scheduling | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response radiology scheduling contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Appointment Self-Scheduling | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-customer rest-api request-response appointment self-scheduling contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Care Team Messaging | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application message-topic event-push care team messaging contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Patient Education Content | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-customer rest-api request-response patient education content contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Patient Portal Messaging | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-customer rest-api request-response patient portal messaging contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Patient Questionnaire & E-Visit | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-customer rest-api request-response patient questionnaire and e-visit contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Population Health Registry Update | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-analyst file-transfer batch population health registry update contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Charge Capture | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response charge capture contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Charge Routing | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application file-transfer batch charge routing contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -1725,12 +1749,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 117 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 111 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T7 in progress 86/93; T8 in progress 25/48; T9 in progress 54/71; T10 in progress 3/73. Batch 84 is next with 6 records in register order: Patient Education Content, Patient Portal Messaging, Patient Questionnaire & E-Visit, Population Health Registry Update, Charge Capture, Charge Routing, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T7 in progress 86/93; T8 in progress 31/48; T9 in progress 54/71; T10 in progress 3/73. Batch 85 is next with 6 records in register order: Claims Scrubbing, Denial Management, Eligibility & Benefits Verification, Encounter Coding & Classification, Patient Billing & Statements, Prior Authorization, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
