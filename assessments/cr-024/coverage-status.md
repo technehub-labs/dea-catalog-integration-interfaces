@@ -127,9 +127,10 @@
 | T7+T9 register batch 87 | 6 | 18 |
 | T9+T10 register batch 88 | 6 | 18 |
 | T10 register batch 89 | 6 | 18 |
-| **Total** | **546** | **1638** |
+| T10 register batch 90 | 6 | 18 |
+| **Total** | **552** | **1656** |
 
-The 546 reviewed records are:
+The 552 reviewed records are:
 - `dea:integration-interface-card-payment-network-authorization-clearing-settlement-bin-account-range-resolution`
 - `dea:integration-interface-identity-broker-public`
 - `dea:integration-interface-employee-portal-internal`
@@ -676,15 +677,21 @@ The 546 reviewed records are:
 - `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-onboarding-offboarding-workflow`
 - `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-organization-position-management`
 - `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-payroll-calculation`
+- `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-payroll-costing-interface`
+- `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-payroll-self-service`
+- `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-performance-goal-management`
+- `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-security-group-provisioning`
+- `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-skills-certification`
+- `dea:integration-interface-human-capital-management-hcm-system-human-capital-management-statutory-compliance-records`
 
 ## Coverage status
 
 | Measure | Count | Interpretation |
 |---|---:|---|
 | Population records | 627 | Immutable baseline |
-| Boundary-reviewed records | 546 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 56 Tranche 6 batch records + 93 Tranche 7 batch records + 37 Tranche 8 batch records + 60 Tranche 9 batch records + 8 Tranche 10 batch records |
-| Not yet reviewed | 81 | No substantive vendor/boundary review recorded in these pilots |
-| Vendor source rows reviewed | 1638 | One row per declared vendor/project reference in the 546 reviewed records |
+| Boundary-reviewed records | 552 | 29 pilot records + 43 Tranche 1 batch records + 46 Tranche 2 batch records + 34 Tranche 3 batch records + 42 Tranche 4 batch records + 98 Tranche 5 batch records + 56 Tranche 6 batch records + 93 Tranche 7 batch records + 37 Tranche 8 batch records + 60 Tranche 9 batch records + 14 Tranche 10 batch records |
+| Not yet reviewed | 75 | No substantive vendor/boundary review recorded in these pilots |
+| Vendor source rows reviewed | 1656 | One row per declared vendor/project reference in the 552 reviewed records |
 | Source pages unavailable in this pilot | 0 | All source pages reviewed were retrievable; ACI technical ACK/NACK evidence was not publicly located |
 | Source pages unavailable / not publicly located (Tranche 1 batch) | 11 | Visa Developer VROL capability page blocked automated retrieval; Visa VSS first-party public documentation not located (member-confidential); dated secondary copies used and explicitly flagged. Six additional SWIFT technical pages/PDF editions blocked automated retrieval in batch 7 and three additional SWIFT pages blocked retrieval in batch 8 (GSS Sanction Screening API, Standards MT General Information 2025 and Payment Anomaly Detection API); all are listed in the batch findings and none is treated as verified contract evidence |
 | Source pages unavailable (Tranche 2 batch 11) | 1 | ACI Payments Hub blocked direct automated retrieval; targeted first-party search excerpts used only for capability-only context, not exact contract evidence. The Temenos pricing page succeeded on retry and is not counted as unavailable |
@@ -1309,8 +1316,19 @@ The 546 reviewed records are:
 | Not selected (T10 register batch 89) | 0 | Excluded material does not support claims and does not imply absence |
 | Semantic positive candidates downgraded (T10 register batch 89) | 1 | Weak automatic positive matches are unsupported; no capability absence is inferred |
 | Product-mapping qualifications (T10 register batch 89) | 18 | Every row uses named-product evidence against generic declared-system references. Suite-wide, current-release and cross-vendor proof is not inferred |
+| Unavailable or unusable (T10 register batch 90) | 2 | Unavailable or unusable reads are not relied on. No capability absence is inferred |
+| Truncated (T10 register batch 90) | 2 | Truncated reads do not support vendor-row claims or imply a missing operation |
+| Loading only (T10 register batch 90) | 1 | Loading-only reads are not document-body evidence and do not imply absence |
+| Wrong product (T10 register batch 90) | 0 | Wrong-product reads are excluded by URL and title identity rules and do not imply absence |
+| User generated (T10 register batch 90) | 0 | User-generated forum or community material supports no first-party capability claim |
+| Duplicate (T10 register batch 90) | 0 | Duplicate captures support no separate claim and do not imply absence |
+| Secondary (T10 register batch 90) | 0 | Secondary reads do not support first-party vendor claims and do not imply absence |
+| Out of scope (T10 register batch 90) | 0 | Out-of-scope material does not support claims and does not imply absence |
+| Not selected (T10 register batch 90) | 0 | Excluded material does not support claims and does not imply absence |
+| Semantic positive candidates downgraded (T10 register batch 90) | 0 | Weak automatic positive matches are unsupported; no capability absence is inferred |
+| Product-mapping qualifications (T10 register batch 90) | 18 | Every row uses named-product evidence against generic declared-system references. Suite-wide, current-release and cross-vendor proof is not inferred |
 
-The 546 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 546 reviewed records.
+The 552 reviewed records have complete boundary assessment rows. This does not mean their vendor evidence is complete or their interfaces are suitable for approval. The findings identify material boundary/evidence gaps across the 552 reviewed records.
 
 ## Current recommendations
 
@@ -1862,6 +1880,12 @@ The 546 reviewed records have complete boundary assessment rows. This does not m
 | Onboarding & Offboarding Workflow | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response onboarding and offboarding workflow contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Organization & Position Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response organization and position management contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 | Payroll Calculation | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application file-transfer batch payroll calculation contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Payroll Costing Interface | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application file-transfer batch payroll costing interface contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Payroll Self-Service | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common external-customer rest-api request-response payroll self-service contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Performance & Goal Management | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response performance and goal management contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Security Group Provisioning | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response security group provisioning contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Skills & Certification | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response skills and certification contract is established; scoped evidence and explicit limitations require remediation | Not decided |
+| Statutory Compliance Records | `remediate_vendor_evidence` and `remediate_boundary_definition`; no common internal-application rest-api request-response statutory compliance records contract is established; scoped evidence and explicit limitations require remediation | Not decided |
 
 Recommendations are not approvals. No source catalogue record has been modified by these assessment batches.
 
@@ -1869,12 +1893,12 @@ Recommendations are not approvals. No source catalogue record has been modified 
 
 The pinned baseline contains 627 records with `lifecycle_status: active` and `governance.approval_status: proposed`. Under the owner-confirmed conjunctive admission rule, zero are eligible for new normative consumer references at that revision.
 
-All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 81 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
+All 627 records therefore remain non-admitted for new normative references unless and until a record-specific owner decision and validated catalogue revision establish otherwise. The 75 unreviewed records are not implicitly approved, rejected, or assessed by this sample.
 
 Issue [#12](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/12) remains the controlling owner-governed admission decision. Issue [#16](https://github.com/technehub-labs/dea-catalog-integration-interfaces/issues/16) tracks the independent evidence-review workstream.
 
 
 ## Tranche program (from 2026-12-29, updated 2026-12-30)
 
-The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T7 complete 93/93; T8 in progress 38/48; T9 in progress 62/71; T10 in progress 11/73. Batch 90 is next with 6 records in register order: Payroll Costing Interface, Payroll Self-Service, Performance & Goal Management, Security Group Provisioning, Skills & Certification, Statutory Compliance Records, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
+The remaining backlog is scheduled in 10 domain tranches; see `tranche-plan.md` for the program and `tranche-register.csv` for the machine-readable per-record assignment and review status across all 627 records. Tranche status: T7 complete 93/93; T8 in progress 38/48; T9 in progress 62/71; T10 in progress 17/73. Batch 91 is next with 6 records in register order: Total Rewards Statement, Worker Hire Business Process, Worker Records Administration, Workforce Analytics, Access Review Campaign, API Token Management, subject to updated main and green CI. Reviewer recommendations only; issue #12 remains the controlling owner-governed admission decision and issue #16 the review workstream.
 
