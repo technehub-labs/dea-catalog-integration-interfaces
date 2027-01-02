@@ -23,12 +23,12 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T4 | Mobile core & RAN | `mobile-core-network-epc-5gc`, `radio-access-network-ran` | 42 | 42 | 0 |
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 98 | 0 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 56 | 0 |
-| T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 72 | 21 |
+| T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 78 | 15 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 9 | 39 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 54 | 17 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-78, reviewed 2026-12-29 through 2027-01-02. Batch 78 adds 6 records across T7. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-79, reviewed 2026-12-29 through 2027-01-02. Batch 79 adds 6 records across T7. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -55,10 +55,10 @@ Rules:
 - **T4 (complete):** 42/42 reviewed; 0 remaining.
 - **T5 (complete):** 98/98 reviewed; 0 remaining.
 - **T6 (complete):** 56/56 reviewed; 0 remaining.
-- **T7 (in progress):** 72/93 reviewed; 21 remaining.
+- **T7 (in progress):** 78/93 reviewed; 15 remaining.
 - **T8 (in progress):** 9/48 reviewed; 39 remaining.
 - **T9 (in progress):** 54/71 reviewed; 17 remaining.
 - **T10 (in progress):** 3/73 reviewed; 70 remaining.
-- Next handoff: Batch 79 is next with 6 records in register order: Shipment Creation, Storefront Cart & Checkout, Storefront Search & Recommendations, Subscription Billing, API Extension Hook, Cart Persistence, subject to updated main and green CI.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 78 has 18 unique identifiers across 18 vendor rows.
+- Next handoff: Batch 80 is next with 6 records in register order: Cart Pricing & Discount, Category Tree Navigation, Channel Publishing, GraphQL Storefront API, Inventory Reservation, Product Projection Publishing, subject to updated main and green CI.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 79 has 18 unique identifiers across 18 vendor rows.
 
