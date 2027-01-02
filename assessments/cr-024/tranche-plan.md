@@ -24,11 +24,11 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T5 | ERP | `enterprise-resource-planning-erp-system` | 98 | 98 | 0 |
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 56 | 0 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 86 | 7 |
-| T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 19 | 29 |
+| T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 25 | 23 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 54 | 17 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-82, reviewed 2026-12-29 through 2027-01-02. Batch 82 adds 6 records across T8. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-83, reviewed 2026-12-29 through 2027-01-02. Batch 83 adds 6 records across T8. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -56,9 +56,9 @@ Rules:
 - **T5 (complete):** 98/98 reviewed; 0 remaining.
 - **T6 (complete):** 56/56 reviewed; 0 remaining.
 - **T7 (in progress):** 86/93 reviewed; 7 remaining.
-- **T8 (in progress):** 19/48 reviewed; 29 remaining.
+- **T8 (in progress):** 25/48 reviewed; 23 remaining.
 - **T9 (in progress):** 54/71 reviewed; 17 remaining.
 - **T10 (in progress):** 3/73 reviewed; 70 remaining.
-- Next handoff: Batch 83 is next with 6 records in register order: Patient Admission Discharge Transfer, Pharmacy Verification, Population Health Registry, Radiology Scheduling, Appointment Self-Scheduling, Care Team Messaging, subject to updated main and green CI.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 82 has 18 unique identifiers across 18 vendor rows.
+- Next handoff: Batch 84 is next with 6 records in register order: Patient Education Content, Patient Portal Messaging, Patient Questionnaire & E-Visit, Population Health Registry Update, Charge Capture, Charge Routing, subject to updated main and green CI.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 83 has 15 unique identifiers across 18 vendor rows.
 
