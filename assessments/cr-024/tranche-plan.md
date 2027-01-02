@@ -26,9 +26,9 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 93 | 0 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 48 | 0 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 71 | 0 |
-| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 64 | 9 |
+| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 70 | 3 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-101, reviewed 2026-12-29 through 2027-01-02. Batch 101 adds 6 records across T8+T10. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-102, reviewed 2026-12-29 through 2027-01-02. Batch 102 adds 6 records across T10. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -58,7 +58,7 @@ Rules:
 - **T7 (complete):** 93/93 reviewed; 0 remaining.
 - **T8 (complete):** 48/48 reviewed; 0 remaining.
 - **T9 (complete):** 71/71 reviewed; 0 remaining.
-- **T10 (in progress):** 64/73 reviewed; 9 remaining.
-- Next handoff: Batch 102 is next with 6 records in register order: Backfill, Concurrency Throttling, Configuration as Code, DAG Scheduling, Dataset Lineage, Task Execution, subject to updated main and green CI.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 101 has 15 unique identifiers across 18 vendor rows.
+- **T10 (in progress):** 70/73 reviewed; 3 remaining.
+- Next handoff: Batch 103 is next with 3 records in register order: Task Retry & SLA, Workflow API, Workflow Monitoring, subject to updated main and green CI.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 102 has 12 unique identifiers across 18 vendor rows.
 
