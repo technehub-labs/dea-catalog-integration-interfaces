@@ -25,10 +25,10 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 56 | 0 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 93 | 0 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 38 | 10 |
-| T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 62 | 9 |
-| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 35 | 38 |
+| T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 65 | 6 |
+| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 38 | 35 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-93, reviewed 2026-12-29 through 2027-01-02. Batch 93 adds 6 records across T10. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-94, reviewed 2026-12-29 through 2027-01-02. Batch 94 adds 6 records across T9+T10. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -57,8 +57,8 @@ Rules:
 - **T6 (complete):** 56/56 reviewed; 0 remaining.
 - **T7 (complete):** 93/93 reviewed; 0 remaining.
 - **T8 (in progress):** 38/48 reviewed; 10 remaining.
-- **T9 (in progress):** 62/71 reviewed; 9 remaining.
-- **T10 (in progress):** 35/73 reviewed; 38 remaining.
-- Next handoff: Batch 94 is next with 6 records in register order: Session Management, Identity API, Identity, Apply & Reconcile, Drift Detection, Environment Workspace, subject to updated main and green CI.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 93 has 12 unique identifiers across 18 vendor rows.
+- **T9 (in progress):** 65/71 reviewed; 6 remaining.
+- **T10 (in progress):** 38/73 reviewed; 35 remaining.
+- Next handoff: Batch 95 is next with 6 records in register order: Module Registry, Plan & Preview, Policy-as-Code, Remote State, Secret Injection, API Gateway Public, subject to updated main and green CI.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 94 has 15 unique identifiers across 18 vendor rows.
 
