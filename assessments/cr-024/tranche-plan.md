@@ -26,9 +26,9 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 93 | 0 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 38 | 10 |
 | T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 71 | 0 |
-| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 44 | 29 |
+| T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 50 | 23 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-96, reviewed 2026-12-29 through 2027-01-02. Batch 96 adds 6 records across T10. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-97, reviewed 2026-12-29 through 2027-01-02. Batch 97 adds 6 records across T10. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -58,7 +58,7 @@ Rules:
 - **T7 (complete):** 93/93 reviewed; 0 remaining.
 - **T8 (in progress):** 38/48 reviewed; 10 remaining.
 - **T9 (complete):** 71/71 reviewed; 0 remaining.
-- **T10 (in progress):** 44/73 reviewed; 29 remaining.
-- Next handoff: Batch 97 is next with 6 records in register order: Roadmap, Saved-Search Index, Webhook Event, Workflow Transition, Asset Lifecycle, Change Advisory, subject to updated main and green CI.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 96 has 12 unique identifiers across 18 vendor rows.
+- **T10 (in progress):** 50/73 reviewed; 23 remaining.
+- Next handoff: Batch 98 is next with 6 records in register order: CMDB Discovery, Event Correlation, Incident Management, Incident SLA, Knowledge Suggestion, Performance Analytics KPI, subject to updated main and green CI.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 97 has 18 unique identifiers across 18 vendor rows.
 
