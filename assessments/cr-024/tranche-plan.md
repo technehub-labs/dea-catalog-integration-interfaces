@@ -25,10 +25,10 @@ The 627 records are grouped into 10 tranches by business domain. Tranches are ex
 | T6 | Supply chain, logistics & manufacturing | `supply-chain-visibility-platform`, `transportation-management-system-tms`, `warehouse-management-system-wms`, `iot-device-management-platform`, `manufacturing-execution-system-mes` | 56 | 56 | 0 |
 | T7 | CRM & digital customer engagement | `customer-relationship-management-crm-system`, `customer-service-ticketing-platform`, `communications-platform-cpaas`, `email-delivery-platform`, `e-commerce-platform` | 93 | 61 | 32 |
 | T8 | Health & insurance | `electronic-health-record-ehr-system`, `claims-management-system`, `policy-administration-system` | 48 | 9 | 39 |
-| T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 47 | 24 |
+| T9 | Cloud, data & platform engineering | `cloud-data-warehouse`, `cloud-infrastructure-platform`, `data-lakehouse-platform`, `event-streaming-platform`, `integration-platform`, `container-orchestration-platform`, `continuous-integration-continuous-delivery-ci-cd-platform`, `infrastructure-as-code-iac-platform` | 71 | 53 | 18 |
 | T10 | Workplace, identity & IT operations | `human-capital-management-hcm-system`, `identity-and-access-management-iam-platform`, `employee-portal-platform`, `agent-orchestration-platform`, `issue-tracking-platform`, `it-service-management-itsm-platform`, `workflow-orchestration-platform` | 73 | 3 | 70 |
 
-Reviewed-to-date includes the 29 pilot records and review batches 1-75, reviewed 2026-12-29 through 2027-01-02. Batch 75 adds 6 records across T7+T9. All owner decisions remain `not_decided`.
+Reviewed-to-date includes the 29 pilot records and review batches 1-76, reviewed 2026-12-29 through 2027-01-02. Batch 76 adds 6 records across T9. All owner decisions remain `not_decided`.
 
 ## Batch execution protocol
 
@@ -57,8 +57,8 @@ Rules:
 - **T6 (complete):** 56/56 reviewed; 0 remaining.
 - **T7 (in progress):** 61/93 reviewed; 32 remaining.
 - **T8 (in progress):** 9/48 reviewed; 39 remaining.
-- **T9 (in progress):** 47/71 reviewed; 24 remaining.
+- **T9 (in progress):** 53/71 reviewed; 18 remaining.
 - **T10 (in progress):** 3/73 reviewed; 70 remaining.
-- Next handoff: Batch 76 is next with 6 records in register order: Model Registry & Deployment, Notebook Job Scheduling, Serverless Notebook, SQL Warehouse Query, Structured Streaming, Table Optimization, subject to updated main and green CI.
-- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 75 has 12 unique identifiers across 18 vendor rows.
+- Next handoff: Batch 77 is next with 6 records in register order: Unity Catalog Governance, Abandoned Checkout Recovery, Customer Account, Discount Code, Inventory Adjustment, Multi-Channel Order Intake, subject to updated main and green CI.
+- All owner decisions remain `not_decided`; every shared external-identifier collision requires maintainer/owner review. Batch 76 has 18 unique identifiers across 18 vendor rows.
 
